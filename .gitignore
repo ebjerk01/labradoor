@@ -8,3 +8,6 @@ release-out/
 module-out/
 public-out/
 public-out.report.json
+
+# phase 0 spike output (may hold account details)
+tools/dev/results/

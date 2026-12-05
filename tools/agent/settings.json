@@ -1,0 +1,45 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "WebFetch",
+      "WebSearch",
+      "TodoWrite",
+      "Task",
+      "NotebookEdit",
+      "MultiEdit",
+      "BashOutput",
+      "KillShell",
+      "Monitor",
+      "TaskOutput",
+      "TaskStop",
+      "Agent",
+      "Skill",
+      "ToolSearch",
+      "LSP"
+    ],
+    "defaultMode": "acceptEdits"
+  },
+  "env": {
+    "DISABLE_AUTOUPDATER": "1"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$HOME/lab/.claude/guard.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

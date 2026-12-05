@@ -55,6 +55,7 @@ The installer creates a small Debian container, and a first-run page lets you cr
 | [docs/modules.md](docs/modules.md) | writing a module: the manifest (config, backend, routes, settings) and the security model |
 | [docs/sdk.md](docs/sdk.md) | the browser-side module SDK: `ctx`, hooks, components |
 | [docs/design.md](docs/design.md) | the UI look: colours, type, layout rules |
+| [docs/agent.md](docs/agent.md) | optional add-on: an AI agent (Claude Code / Codex) in a VM of its own that acts on the homelab, with safeguards |
 
 ## Roadmap
 

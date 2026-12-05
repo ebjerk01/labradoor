@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# ask-codex "question": a second opinion from Codex on the ChatGPT subscription. Read-only sandbox, no network,
+# working dir ~/lab. Prints Codex's answer. Every exchange is kept in ~/lab/codex-log/. Exit 3 on a usage limit.
+# ask-codex --design "task": Codex as designer (it is better at making things look good). It may write files, but
+# only in ~/design (sandbox workspace-write there, no network, never asks). Claude copies input files there first
+# and deploys the result itself, under the guard. ~/design is outside ~/lab, so drafts don't land in the vault.
+set -uo pipefail
+MODE=read-only; DIR="$HOME/lab"; ROLE="You are advising a homelab sysadmin agent (Claude). Answer concisely and concretely."
+if [ "${1:-}" = --design ]; then
+  shift; MODE=workspace-write; DIR="$HOME/design"; mkdir -p "$DIR"
+  ROLE="You are the designer for a homelab sysadmin agent (Claude). Write your files only in the current folder
+($DIR); input files may already be there. Make it look genuinely good: clear hierarchy, consistent spacing,
+accessible contrast, works on phones. End with a short list of the files you wrote and what each is."
+fi
+[ $# -ge 1 ] && [ -n "$1" ] || { echo 'usage: ask-codex [--design] "question"' >&2; exit 2; }
+export PATH="$HOME/.local/bin:$PATH"
+LOG="$HOME/lab/codex-log"; mkdir -p "$LOG"; ID="$(date +%Y%m%d-%H%M%S)-$$"
+PROMPT="$ROLE Do not open credential files (~/.config/labagent, ~/.ssh, ~/.claude, ~/.codex).
+
+$1"
+printf '%s\n' "$1" > "$LOG/$ID.question"
+LM=chatgpt; if grep -qx 'AUTH=apikey' "$HOME/.config/labagent/agent.conf" 2>/dev/null; then LM=api; fi   # the setup's sign-in
+env -i HOME="$HOME" PATH="$PATH" USER="$(id -un)" LANG=C.UTF-8 TERM=dumb \
+  timeout 900 codex exec --json -s "$MODE" --skip-git-repo-check -c model_provider=openai \
+  -c forced_login_method="$LM" -c sandbox_workspace_write.network_access=false \
+  -C "$DIR" "$PROMPT" </dev/null >"$LOG/$ID.jsonl" 2>"$LOG/$ID.err"
+RC=$?
+if grep -qi 'usage limit' "$LOG/$ID.err" "$LOG/$ID.jsonl" 2>/dev/null; then
+  echo "Codex usage limit reached ($(grep -ohi 'try again at [^.]*' "$LOG/$ID.err" "$LOG/$ID.jsonl" | head -1)). Continue without Codex."
+  exit 3
+fi
+# the LAST agent message, whole (it is multi-line; stray non-JSON lines are skipped)
+ANS="$(jq -Rrs '[split("\n")[] | fromjson? | select(.type=="item.completed" and .item.type=="agent_message") | .item.text] | last // empty' "$LOG/$ID.jsonl" 2>/dev/null)"
+[ -n "$ANS" ] || { echo "Codex gave no answer (exit $RC): $(head -c 300 "$LOG/$ID.err")"; exit 1; }
+printf '%s\n' "$ANS" | tee "$LOG/$ID.answer"

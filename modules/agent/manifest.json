@@ -1,0 +1,28 @@
+{
+  "manifest": 2,
+  "id": "agent",
+  "name": "AI agent",
+  "version": "0.1.0",
+  "kind": "community",
+  "category": "tools",
+  "icon": "shell",
+  "description": "The optional AI agent VM (Claude Code / Codex): its state, which AI and mode, the extras that are on.",
+  "min_core": "0.1.0",
+  "requires": [{ "id": "proxmox", "optional": true }],
+  "config": {
+    "fields": [
+      { "key": "url", "type": "url", "label": "Agent status address", "required": true, "placeholder": "http://agent-vm:8377",
+        "help": "Filled in by the agent installer (install-agent.sh, extra 'labradoor'). By hand: the agent VM's address, port 8377, and the key from: lab-admin keygen agent" }
+    ],
+    "validate": { "method": "GET", "path": "/api/status", "expect": [200] }
+  },
+  "backend": { "url": "{url}", "health": "/api/status", "timeout": 10 },
+  "access": { "roles": ["owner", "admin"], "groups": [] },
+  "routes": [
+    { "method": "GET", "path": "/api/status", "query_keys": [] }
+  ],
+  "settings": [
+    { "key": "app_url", "type": "text", "default": "https://claude.ai/code", "label": "\"Open in Claude app\" link",
+      "help": "where the Claude app lists the agent's sessions (shown when the extra 'app' is on)" }
+  ]
+}

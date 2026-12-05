@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# pve-new-vm NAME [CORES=2] [MEM_MB=2048] [DISK_GB=16]: new Debian 13 VM from the template, in pool `agent`.
+# First free VMID in VMID_MIN..VMID_MAX, full clone, user `agent` (passwordless sudo) with the agent's ssh key, tags
+# set after the clone (PVE checks tag rights outside the pool). Address: the first free static IP in GUEST_IPS (from
+# install-agent.sh; free = in no guest's config and not answering ping), or DHCP if GUEST_IPS=dhcp. Prints: VMID IP
+set -euo pipefail
+. "$HOME/.config/labagent/env"
+NAME="${1:-}"; CORES="${2:-2}"; MEM="${3:-2048}"; DISK="${4:-16}"
+[[ "$CORES$MEM$DISK" =~ ^[0-9]+$ ]] || { echo "CORES, MEM_MB, DISK_GB must be numbers" >&2; exit 2; }
+[ "$DISK" -ge 8 ] || { echo "DISK_GB must be at least 8 (the template's disk; disks only grow)" >&2; exit 2; }
+[[ "$NAME" =~ ^[a-z0-9][a-z0-9-]{0,39}$ ]] || { echo "usage: pve-new-vm NAME [CORES] [MEM_MB] [DISK_GB] (name: a-z 0-9 -)" >&2; exit 2; }
+KEY="$HOME/.ssh/labagent_ed25519.pub"; [ -r "$KEY" ] || { echo "no agent key $KEY (re-run install-agent.sh)" >&2; exit 1; }
+N="/nodes/$PVE_NODE"
+wait_task() { local u; u="$(jq -rn --arg u "$1" '$u|@uri')"
+  for _ in $(seq 1 300); do
+    local r; r="$(pve get "$N/tasks/$u/status")"
+    [ "$(jq -r .data.status <<<"$r")" = stopped ] && { [ "$(jq -r .data.exitstatus <<<"$r")" = OK ] && return 0
+      echo "task failed: $(jq -r .data.exitstatus <<<"$r")" >&2; return 1; }
+    sleep 2; done; echo "task timeout" >&2; return 1; }
+
+ID=""; for n in $(seq "${VMID_MIN:-300}" "${VMID_MAX:-399}"); do pve get /cluster/nextid vmid="$n" >/dev/null 2>&1 && { ID="$n"; break; }; done
+[ -n "$ID" ] || { echo "no free VMID in ${VMID_MIN:-300}-${VMID_MAX:-399}" >&2; exit 1; }
+echo "cloning template $TEMPLATE_VMID -> $ID ($NAME)" >&2
+wait_task "$(pve post "$N/qemu/$TEMPLATE_VMID/clone" newid="$ID" name="$NAME" pool=agent full=1 | jq -r .data)"
+SSHK="$(jq -rn --arg k "$(cat "$KEY")" '$k|@uri')"   # PVE wants sshkeys URL-encoded inside the value
+IPCFG=ip=dhcp; NS=(); STATIC=""
+if [ -n "${GUEST_IPS:-}" ] && [ "$GUEST_IPS" != dhcp ]; then
+  # addresses already configured on any guest (VMs: ipconfigN, containers: netN ip=)
+  USED="$(pve get /cluster/resources type=vm | jq -r '.data[]|"\(.type) \(.vmid) \(.node)"' | while read -r t v nd; do
+    pve get "/nodes/$nd/$t/$v/config" 2>/dev/null | jq -r '.data|to_entries[]|select(.key|test("^(ipconfig|net)[0-9]+$"))|.value' ; done \
+    | grep -o 'ip=[0-9.]*' | cut -d= -f2 | sort -u)"
+  R1="${GUEST_IPS%%-*}"; R2="${GUEST_IPS#*-}"; BASE="${R1%.*}"; FROM="${R1##*.}"; TO="${R2##*.}"
+  for h in $(seq "$FROM" "$TO"); do
+    c="$BASE.$h"; grep -qx "$c" <<<"$USED" && continue
+    ping -c 1 -W 1 "$c" >/dev/null 2>&1 && continue
+    STATIC="$c"; break; done
+  [ -n "$STATIC" ] || { echo "no free address in $GUEST_IPS (VM $ID was cloned; remove it or widen the range)" >&2; exit 1; }
+  IPCFG="ip=$STATIC/${PREFIX:-24},gw=$GATEWAY"; [ -n "${DNS:-}" ] && NS=(nameserver="$DNS")
+  echo "address $STATIC" >&2
+fi
+pve put "$N/qemu/$ID/config" cores="$CORES" memory="$MEM" ciuser=agent sshkeys="$SSHK" ipconfig0="$IPCFG" \
+  "${NS[@]}" onboot=1 tags=agent >/dev/null
+pve put "$N/qemu/$ID/resize" disk=scsi0 size="${DISK}G" >/dev/null
+wait_task "$(pve post "$N/qemu/$ID/status/start" | jq -r .data)"
+echo "started; waiting for its address (first boot installs the guest agent, 1-3 min)" >&2
+IP="$STATIC"; [ -n "$IP" ] || for _ in $(seq 1 90); do
+  IP="$(pve get "$N/qemu/$ID/agent/network-get-interfaces" 2>/dev/null | jq -r \
+    '[.data.result[]?|select(.name!="lo")|."ip-addresses"[]?|select(."ip-address-type"=="ipv4")|."ip-address"]|first // empty' 2>/dev/null || true)"
+  [ -n "$IP" ] && break; sleep 4; done
+[ -n "$IP" ] || { echo "VM $ID started but no address after 6 min (check: pve get $N/qemu/$ID/status/current)" >&2; echo "$ID"; exit 1; }
+# A static address was proved free above (in no guest's config, no answer to ping), so a host key remembered for it
+# belongs to a guest that is gone: forget it, or ssh refuses the new VM ("host identification has changed").
+[ -z "$STATIC" ] || ssh-keygen -R "$STATIC" >/dev/null 2>&1 || true
+for _ in $(seq 1 30); do
+  if ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=accept-new "agent@$IP" true 2>/dev/null; then echo "$ID $IP"; exit 0; fi
+  sleep 4; done
+echo "VM $ID at $IP does not accept ssh as agent after 2 min (cloud-init log: console of VM $ID)" >&2; echo "$ID $IP"; exit 1

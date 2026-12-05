@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# pve METHOD PATH [key=value ...]: the agent's Proxmox API client (token + CA from ~/.config/labagent).
+#   pve get /cluster/resources type=vm
+#   pve post /nodes/pve/qemu/9000/clone newid=301 name=n8n pool=agent
+#   pve put /nodes/pve/qemu/301/config tags=agent
+# Prints the JSON response; exit 22 on HTTP errors (the body still prints). The token never appears on the command
+# line (process list) or in output.
+set -euo pipefail
+ENVF="${LABAGENT_ENV:-$HOME/.config/labagent/env}"
+[ -r "$ENVF" ] || { echo "pve: $ENVF missing (run install-agent.sh on the Proxmox host)" >&2; exit 1; }
+. "$ENVF"
+[ $# -ge 2 ] || { sed -n '2,7p' "$0" >&2; exit 2; }
+M="$(tr '[:lower:]' '[:upper:]' <<<"$1")"; P="$2"; shift 2
+ARGS=(); for kv in "$@"; do ARGS+=(--data-urlencode "$kv"); done
+# GET and DELETE take their parameters in the URL (Proxmox answers 501 to a DELETE with a body)
+{ [ "$M" = GET ] || [ "$M" = DELETE ]; } && [ ${#ARGS[@]} -gt 0 ] && ARGS=(-G "${ARGS[@]}")
+exec curl -sS --fail-with-body --cacert "$PVE_CACERT" -X "$M" \
+  -H @<(printf 'Authorization: PVEAPIToken=%s\n' "$(head -1 "$TOKEN_FILE")") "${ARGS[@]}" "$PVE_URL/api2/json$P"

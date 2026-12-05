@@ -55,6 +55,8 @@ Release (verified with the pinned signing key before anything runs):
                          trust modules published by the Labradoor project (the key that signs its releases), so its
                          module catalog can be installed from Settings → Modules [asked on a fresh install; no with --yes]
   --reinstall            install the release again into an existing Labradoor container
+  --agent                also add the optional AI agent (Claude Code / Codex in a VM of its own; docs/agent.md)
+                         [asked after a fresh install; no with --yes]
   --yes, -y              no questions: defaults + options
   --help
 EOF
@@ -68,6 +70,7 @@ CTID="${LAB_CTID:-}" HOSTNAME_="${LAB_HOSTNAME:-labradoor}" STORAGE="${LAB_STORA
 VLAN="" IP="${LAB_IP:-dhcp}" GW="" CORES=1 MEMORY=512 POOL="" TSTORAGE=local SSH_KEY=""
 INDEX="${LAB_RELEASE_INDEX:-$DEFAULT_INDEX}" VERSION="" RELEASE_URL="" RELEASE_FILE="" PUBFILE=""
 ALLOW_HTTP="${LAB_INSTALL_ALLOW_HTTP:-0}" PUBLIC_URL="" PUBLIC_URL_GIVEN=0 INDEX_GIVEN=0 REINSTALL=0 YES=0 UNINSTALL=0 TRUST_MODULES=0
+ADD_AGENT=0   # the optional AI agent add-on (--agent, or the question at the end)
 need_arg() { [ $# -ge 2 ] && [ -n "$2" ] || die "$1 needs a value (see --help)"; }
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -93,6 +96,7 @@ while [ $# -gt 0 ]; do
     --public-url) need_arg "$@"; PUBLIC_URL="${2%/}"; PUBLIC_URL_GIVEN=1; shift 2 ;;
     --trust-labradoor-modules) TRUST_MODULES=1; shift ;;
     --reinstall) REINSTALL=1; shift ;;
+    --agent) ADD_AGENT=1; shift ;;
     --uninstall) UNINSTALL=1; shift ;;
     --yes|-y) YES=1; shift ;;
     -h|--help) usage; exit 0 ;;
@@ -435,5 +439,34 @@ if [ "$NEW_IP_DHCP" = 1 ]; then
   echo "  note: $CTIP came from DHCP: reserve it in your router (or use --ip); if it changes, re-run with --public-url"
 fi
 [ "$SECURE" = 1 ] || echo "  note: served over plain http — put it behind an HTTPS reverse proxy and re-run with --public-url https://… (docs/install.md)"
+
+# --- optional add-on: the AI agent (docs/agent.md) ------------------------------------------------------------------
+# One question, default no. Without a yes (or --agent) nothing below runs and Labradoor is exactly as installed above.
+# The agent's installer is taken from the release this run verified (signature + sha256), never out of the container.
+AGENT_DIR=/root/.labradoor-agent/installer
+if [ "$ADD_AGENT" != 1 ] && [ "$FRESH" = 1 ] && [ -n "$TTY" ]; then
+  echo
+  echo "Optional: an AI agent (Claude Code and/or Codex) in a VM of its own that can act on this homelab, with safeguards."
+  read -r -u 3 -p "Add the AI agent? [y/N]: " ans || true
+  case "$ans" in y|Y|yes|YES) ADD_AGENT=1 ;; esac
+fi
+if [ "$ADD_AGENT" = 1 ]; then
+  if [ -f "$WORK/release.tar.gz" ] && tar -tzf "$WORK/release.tar.gz" "labradoor-$VERSION/install-agent.sh" >/dev/null 2>&1; then
+    rm -rf "$AGENT_DIR.new"; mkdir -p -m 700 "$AGENT_DIR.new"
+    tar -xzf "$WORK/release.tar.gz" -C "$AGENT_DIR.new" --strip-components=1 --no-same-owner --no-same-permissions \
+      "labradoor-$VERSION/install-agent.sh" "labradoor-$VERSION/tools" "labradoor-$VERSION/sdk/python/labauth.py"
+    rm -rf "$AGENT_DIR"; mv "$AGENT_DIR.new" "$AGENT_DIR"
+    say "AI agent: installer from release $VERSION in $AGENT_DIR"
+  fi
+  if [ -f "$AGENT_DIR/install-agent.sh" ]; then
+    agent_args=(); [ "$YES" != 1 ] || agent_args=(-y)
+    bash "$AGENT_DIR/install-agent.sh" "${agent_args[@]}" || warn "the AI agent setup did not finish (Labradoor itself is fine): bash $AGENT_DIR/install-agent.sh"
+    [ -z "$LINK" ] || echo "  Labradoor's first-run link is further up, above the agent setup"
+  elif [ -f "$WORK/release.tar.gz" ]; then
+    warn "release $VERSION has no AI agent installer: nothing added"
+  else
+    warn "the AI agent installer comes with a release, and this run downloaded none (Labradoor was installed already): re-run with --reinstall --agent"
+  fi
+fi
 exit 0
 }
