@@ -29,6 +29,7 @@ export function verdict(module, method, path) {
 // gets one entry that opens the shell's generated module page (objects + tiles + alerts), id `mod-<module>`.
 export const CATEGORIES = ['infrastructure', 'network', 'monitoring', 'identity', 'media', 'apps', 'tools'];
 export const CORE = {
+  links: { label: 'Links', icon: 'house' },
   overview: { label: 'Overview', icon: 'overview' }, wall: { label: 'Wall', icon: 'wall' }, map: { label: 'Map', icon: 'map' },
   log: { label: 'Log', icon: 'log' }, people: { label: 'People', icon: 'people' }, settings: { label: 'Settings', icon: 'wrench' },
 };
@@ -83,7 +84,7 @@ export function buildNav(modules, role = 'guest', core = Object.keys(CORE)) {
   }));
   return {
     entries, groups, byId,
-    top: ['overview', 'wall', 'map'].filter((c) => core.includes(c)).map((c) => byId.get(c)),
+    top: ['links', 'overview', 'wall', 'map'].filter((c) => core.includes(c)).map((c) => byId.get(c)),
     bottom: ['log', 'people', 'settings'].filter((c) => core.includes(c)).map((c) => byId.get(c)),
     // hash segment → view id (view ids, short routes and module ids all work); undefined if unknown
     resolve: (seg) => (byId.has(seg) ? seg : byRoute.get(seg) || alias.get(seg)),

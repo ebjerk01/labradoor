@@ -93,7 +93,7 @@
 {#if lab.role === 'owner'}
   <section>
     <div class="sh">
-      <span class="cap">~/updates</span>
+      <span class="cap"><span class="tl">~/</span>updates</span>
       <span class="mono dim">owner only · signed releases, verified before they are installed</span>
     </div>
     {#if info}

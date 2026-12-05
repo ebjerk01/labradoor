@@ -16,7 +16,7 @@
 </script>
 
 <div class="rc">
-  <span class="cap">~/recovery codes · {codes.length}</span>
+  <span class="cap"><span class="tl">~/</span>recovery codes · {codes.length}</span>
   <p class="dim small">Each code logs you in once in place of a 2FA code. Keep them somewhere safe (a password manager): they are not shown again.</p>
   <div class="codes mono">{#each codes as c}<span>{c}</span>{/each}</div>
   <div class="row">

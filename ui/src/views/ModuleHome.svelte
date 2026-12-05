@@ -44,7 +44,7 @@
 
     {#if alerts.length}
       <section>
-        <div class="sh"><span class="cap">~/alerts · {alerts.length}</span></div>
+        <div class="sh"><span class="cap"><span class="tl">~/</span>alerts · {alerts.length}</span></div>
         {#each alerts as a (a.key)}
           <div class="al row">
             <Glyph status={a.status} />
@@ -69,7 +69,7 @@
     {/if}
 
     <section>
-      <div class="sh"><span class="cap">~/objects · {objects.length}</span>
+      <div class="sh"><span class="cap"><span class="tl">~/</span>objects · {objects.length}</span>
         {#if objects.length > 8}<input class="field mono f" placeholder="$ grep objects…" bind:value={q} aria-label="Filter objects" />{/if}</div>
       {#if objects.length}
         <div class="scroll-x">

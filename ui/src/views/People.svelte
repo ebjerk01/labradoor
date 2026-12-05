@@ -48,7 +48,7 @@
 
 <div class="ppl fade">
   <div class="head">
-    <span class="cap">~/people · {users.length}</span>
+    <span class="cap"><span class="tl">~/</span>people · {users.length}</span>
     <input class="field mono s" placeholder="$ grep people…" bind:value={q} aria-label="Filter people" />
     {#if owner}<button class="btn" onclick={() => (adding = !adding)}>{adding ? 'cancel' : '+ local account'}</button>{/if}
   </div>

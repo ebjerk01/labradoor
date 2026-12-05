@@ -10,7 +10,7 @@
 
 {#if lab.drawer === 'approvals'}
   <div class="drawer" role="dialog" aria-label="Approvals">
-    <div class="h"><span class="cap">~/approvals</span><button class="btn" aria-label="Close" onclick={() => (lab.drawer = null)}><Icon name="close" size={12} /></button></div>
+    <div class="h"><span class="cap"><span class="tl">~/</span>approvals</span><button class="btn" aria-label="Close" onclick={() => (lab.drawer = null)}><Icon name="close" size={12} /></button></div>
     {#if lab.role === 'owner'}
       <p class="mono dim intro">admins ask for one-time approval of owner-only actions</p>
     {:else}

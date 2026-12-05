@@ -10,6 +10,7 @@
   import Setup from './shell/Setup.svelte';
   import Enrol from './shell/Enrol.svelte';
   import Overview from './views/Overview.svelte';
+  import Links from './views/Links.svelte';
   import Wall from './views/Wall.svelte';
   import Map from './views/Map.svelte';
   import Log from './views/Log.svelte';
@@ -53,6 +54,7 @@
       <div class="body">
         <div class="view">
           {#if lab.view === 'overview'}<Overview />
+          {:else if lab.view === 'links'}<Links />
           {:else if lab.view === 'wall'}<Wall />
           {:else if lab.view === 'map'}<div class="scroll-x"><Map /></div>
           {:else if lab.view === 'log'}<Log />

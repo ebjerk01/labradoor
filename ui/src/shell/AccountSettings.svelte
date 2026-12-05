@@ -27,7 +27,7 @@
 
 {#if acc}
   <section>
-    <div class="sh"><span class="cap">~/account</span><span class="mono dim">{acc.username} · {acc.via === 'oidc' ? 'logged in with SSO' : 'local login'}</span></div>
+    <div class="sh"><span class="cap"><span class="tl">~/</span>account</span><span class="mono dim">{acc.username} · {acc.via === 'oidc' ? 'logged in with SSO' : 'local login'}</span></div>
     <div class="grid">
       {#if acc.local}
         <span class="k">password</span>

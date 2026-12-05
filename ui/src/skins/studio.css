@@ -1,0 +1,67 @@
+/* studio skin — opt-in (Settings → ~/you → skin). Same tokens, same purple; what changes is hierarchy:
+   real titles instead of 11px labels, each section its own card with air between, sub-headings that read as such.
+   Everything is scoped to :root[data-skin="studio"], so the classic look is untouched. No markup depends on it. */
+:root[data-skin="studio"] {
+  --card: var(--panel); --card-head: color-mix(in srgb, var(--raise) 55%, var(--panel));
+  --gap: 16px; --r: 8px;
+}
+:root[data-skin="studio"][data-theme="dark"], :root[data-skin="studio"]:not([data-theme="light"]) { --cardline: #2E2A42; }
+:root[data-skin="studio"][data-theme="light"] { --cardline: #D6D0E4; }
+@media (prefers-color-scheme: light) { :root[data-skin="studio"]:not([data-theme="dark"]) { --cardline: #D6D0E4; } }
+
+/* --- page title in the top bar: "~ / settings" becomes a title --------------------------------------------- */
+:root[data-skin="studio"] .top .path { font-size: 13px; }
+:root[data-skin="studio"] .top .path .sig { font: 600 18px/1 "Geist Variable", system-ui, sans-serif; letter-spacing: -.01em;
+  color: var(--ink); text-transform: capitalize; }
+
+/* --- section headers everywhere (.sh = settings/overview/module pages, .sec = facets) ----------------------- */
+:root[data-skin="studio"] .sh { padding: 14px 18px; gap: 12px; border-bottom: 1px solid var(--cardline); background: var(--card-head);
+  font-size: 12px; }
+:root[data-skin="studio"] .sh > .cap:first-child,
+:root[data-skin="studio"] .bar > .cap:first-child,
+:root[data-skin="studio"] .sec > .head > .cap {
+  font: 600 15px/1.2 "Geist Variable", system-ui, sans-serif; letter-spacing: -.005em; color: var(--ink);
+}
+:root[data-skin="studio"] .sh > .mono.dim { font-size: 12px; }
+:root[data-skin="studio"] .sec { padding: 16px 18px; gap: 12px; }
+:root[data-skin="studio"] .sec > .head { padding-bottom: 8px; border-bottom: 1px solid var(--q); }
+
+/* sub-headings inside a section ("policy", "roll back", "available · 3") */
+:root[data-skin="studio"] .sub.mono { font: 600 13px/1.3 "Geist Variable", system-ui, sans-serif; color: var(--ink);
+  margin: 10px 18px 2px; padding: 14px 0 6px; border-top: 1px dashed var(--cardline); }
+
+/* --- settings: each block is a card ------------------------------------------------------------------------- */
+:root[data-skin="studio"] .st { padding: var(--gap) 20px 40px; display: flex; flex-direction: column; gap: var(--gap); max-width: 1180px; }
+:root[data-skin="studio"] .st > section, :root[data-skin="studio"] .st > * > section:only-child {
+  background: var(--card); border: 1px solid var(--cardline); border-radius: var(--r); padding-bottom: 6px; overflow: hidden;
+}
+:root[data-skin="studio"] .st .grid { padding: 14px 18px 12px; row-gap: 12px; }
+:root[data-skin="studio"] .st .k { color: var(--ink); opacity: .78; }
+:root[data-skin="studio"] .st .mod { padding: 6px 18px 6px 12px; }
+:root[data-skin="studio"] .st .body { background: var(--bg); }
+
+/* --- overview / module home / wall / log / people: same card treatment for their blocks ---------------------- */
+:root[data-skin="studio"] .ov { padding: var(--gap) 20px; }
+:root[data-skin="studio"] .ov .kpis { border: 1px solid var(--cardline); border-radius: var(--r); background: var(--card); overflow: hidden; margin-bottom: var(--gap); }
+:root[data-skin="studio"] .ov .cols { gap: var(--gap); }
+:root[data-skin="studio"] .ov .main, :root[data-skin="studio"] .ov .side {
+  border: 1px solid var(--cardline); border-radius: var(--r); background: var(--card); overflow: hidden;
+}
+:root[data-skin="studio"] .wall .tile, :root[data-skin="studio"] .tiles > * { border-radius: var(--r); }
+
+/* --- rail: group names read as headings ---------------------------------------------------------------------- */
+:root[data-skin="studio"] .rail .cat { font: 600 11.5px/1.2 "Geist Variable", system-ui, sans-serif; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--dim); padding-top: 16px; }
+
+/* --- quieter chrome ------------------------------------------------------------------------------------------ */
+:root[data-skin="studio"] .top { background: var(--panel); }
+:root[data-skin="studio"] body { background: var(--bg); }
+
+/* titles drop the "~/" prefix (markup: <span class="cap"><span class="tl">~/</span>you</span>) and start upper-case */
+:root[data-skin="studio"] .cap .tl { display: none; }
+:root[data-skin="studio"] .sh > .cap:first-child, :root[data-skin="studio"] .bar > .cap:first-child,
+:root[data-skin="studio"] .sec > .head > .cap { display: inline-block; }
+:root[data-skin="studio"] .sh > .cap:first-child::first-letter, :root[data-skin="studio"] .bar > .cap:first-child::first-letter,
+:root[data-skin="studio"] .sec > .head > .cap::first-letter, :root[data-skin="studio"] .sub.mono::first-letter { text-transform: uppercase; }
+:root[data-skin="studio"] .sh + .sub.mono { border-top: none; padding-top: 6px; }
+:root[data-skin="studio"] .sub.mono .dim { font-weight: 400; }

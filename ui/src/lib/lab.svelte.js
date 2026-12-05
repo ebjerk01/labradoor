@@ -49,6 +49,9 @@ class Lab {
   drawer = $state(null);
   toast = $state(null);
   theme = $state(localGet('lab.theme', 'auto'));
+  // optional skin (skins/*.css): 'classic' = the stock look; 'studio' = bigger titles, card sections, no ticker by
+  // default, plus the Links page. Saved to the account (pref `skin`), cached per device so the first paint matches.
+  skin = $state(localGet('lab.skin', 'classic'));
   now = $state(Date.now() / 1000);
   hist = $state({}); // object id -> last ~40 cpu samples (one per refresh), for sparklines
   lastRefresh = $state(0);
@@ -68,12 +71,15 @@ class Lab {
     .map((m) => ({ id: m.id, name: m.name, icon: m.icon || 'node', views: this.moduleViews.filter((v) => v.module === m.id) })));
   // the rail / start page / Ctrl-K / router model: modules grouped by category, unique labels, module pages (routes.js)
   nav = $derived(buildNav(this.active.map((m) => ({ id: m.id, name: m.name, icon: m.icon, category: m.category, views: m.ui.views })),
-    this.role, this.role === 'guest' ? ['wall', 'settings'] : ['overview', 'wall', 'map', 'log', 'people', 'settings']));
+    this.role, [...(this.skin === 'studio' ? ['links'] : []),
+      ...(this.role === 'guest' ? ['wall', 'settings'] : ['overview', 'wall', 'map', 'log', 'people', 'settings'])]));
   views = $derived([...this.nav.top, ...this.nav.entries, ...this.nav.bottom].map((e) => e.id));
   objects = $derived(this.#buildObjects());
   alerts = $derived(this.#collect('alerts').sort((a, b) => RANK[b.status] - RANK[a.status] || (a.since || 0) - (b.since || 0)));
   kpis = $derived(this.#collect('kpis'));
-  ticker = $derived(this.prefs.ticker === false ? [] : [...this.#collect('ticker'), ...this.audit.slice(0, 8).map((a) => ({
+  // the ticker: on unless switched off; the studio skin starts with it off (pref `ticker: true` turns it back on)
+  tickerOn = $derived(this.skin === 'studio' ? this.prefs.ticker === true : this.prefs.ticker !== false);
+  ticker = $derived(!this.tickerOn ? [] : [...this.#collect('ticker'), ...this.audit.slice(0, 8).map((a) => ({
     g: '●', c: 'var(--sig)', s: a.module || 'lab', m: `${a.username || '-'} · ${a.action}${a.target ? ' ' + a.target : ''}`,
     audit: true, open: a.target || undefined,  // the ticker opens the target object (or the log)
   }))]);
@@ -247,6 +253,9 @@ class Lab {
     const [prefs] = await Promise.allSettled([api.get('/api/prefs'),
       this.role !== 'guest' ? api.get('/api/topology').then((t) => (this.topology = t)) : null]);
     if (prefs.status === 'fulfilled') this.prefs = prefs.value.prefs || {};
+    if (['classic', 'studio'].includes(this.prefs.skin) && this.prefs.skin !== this.skin) {
+      this.skin = this.prefs.skin; localSet('lab.skin', this.skin); this.applyTheme();
+    }
     if (!location.hash && this.prefs.home && this.views.includes(this.prefs.home)) this.view = this.prefs.home;
     { const v = this.nav.resolve(this.view); this.view = v && this.views.includes(v) ? v : this.views[0]; }
     if (new URLSearchParams(location.search).get('approvals')) this.drawer = 'approvals';
@@ -419,6 +428,15 @@ class Lab {
   applyTheme() {
     if (this.theme === 'auto') delete document.documentElement.dataset.theme;
     else document.documentElement.dataset.theme = this.theme;
+    if (this.skin === 'classic') delete document.documentElement.dataset.skin;
+    else document.documentElement.dataset.skin = this.skin;
+  }
+
+  setSkin(s) {
+    this.skin = s;
+    localSet('lab.skin', s);
+    this.applyTheme();
+    this.savePref('skin', s);
   }
 
   async savePref(key, value) {

@@ -115,7 +115,7 @@
 </div>
 {#if unplaced.length}
   <div class="unplaced mono" aria-label="Machines not on the map" style:width="{avail}px">
-    <span class="cap">~/unplaced</span>
+    <span class="cap"><span class="tl">~/</span>unplaced</span>
     {#each unplaced as o (o.id)}
       <button class="lnk up" onclick={() => lab.open(o.id)}><span style:color={lensColor(o)}>●</span> {o.name}</button>
     {/each}

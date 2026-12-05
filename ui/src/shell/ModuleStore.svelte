@@ -106,7 +106,7 @@
 {#if lab.role === 'owner'}
   <section>
     <div class="sh">
-      <span class="cap">~/catalogs</span>
+      <span class="cap"><span class="tl">~/</span>catalogs</span>
       <span class="mono dim">owner only · modules from signed catalogs; only publishers the host's root trusts</span>
     </div>
     {#if info}

@@ -110,7 +110,7 @@
     </div>
 
     <aside class="side" aria-label="Alerts">
-      <div class="sh"><span class="cap">~/alerts</span>
+      <div class="sh"><span class="cap"><span class="tl">~/</span>alerts</span>
         <span class="mono dim">{lab.alerts.filter((a) => a.status === 'bad').length} ■ {lab.alerts.filter((a) => a.status === 'warn').length} ▲</span></div>
       {#each lab.alerts.slice(0, 40) as a (a.module + a.key)}
         <div class="al row" class:snz={a.snoozed}>

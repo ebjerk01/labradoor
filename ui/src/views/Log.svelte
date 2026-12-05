@@ -10,7 +10,7 @@
 </script>
 
 <div class="log fade">
-  <div class="bar"><span class="cap">~/log · audit · {shown.length}</span><input class="field mono" placeholder="$ grep …" bind:value={q} aria-label="Filter" /></div>
+  <div class="bar"><span class="cap"><span class="tl">~/</span>log · audit · {shown.length}</span><input class="field mono" placeholder="$ grep …" bind:value={q} aria-label="Filter" /></div>
   <div class="scroll-x"><table class="mono">
     <thead><tr><th>when</th><th>who</th><th>role</th><th>action</th><th>module</th><th>target</th><th>res</th><th>detail</th></tr></thead>
     <tbody>

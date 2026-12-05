@@ -45,7 +45,7 @@
 
 <div class="st fade">
   <section>
-    <div class="sh"><span class="cap">~/you</span><span class="mono dim">only you · saved to your account</span></div>
+    <div class="sh"><span class="cap"><span class="tl">~/</span>you</span><span class="mono dim">only you · saved to your account</span></div>
     <div class="grid">
       <span class="k">theme</span>
       <div class="seg" role="group" aria-label="Theme">
@@ -67,8 +67,14 @@
           <optgroup label="~/{g.label}">{#each g.entries as e (e.id)}<option value={e.id}>{e.label}</option>{/each}</optgroup>
         {/each}
       </select>
+      <span class="k">skin</span>
+      <div class="seg" role="group" aria-label="Skin">
+        {#each [['classic', 'the stock look'], ['studio', 'bigger titles, card sections, Links page, no ticker']] as [s, hint]}
+          <button aria-pressed={lab.skin === s} title={hint} onclick={() => lab.setSkin(s)}>{s}</button>
+        {/each}
+      </div>
       <span class="k">ticker</span>
-      <button class="tog mono" aria-pressed={lab.prefs.ticker !== false} onclick={() => lab.savePref('ticker', lab.prefs.ticker === false)}>{lab.prefs.ticker === false ? 'off' : 'on'}</button>
+      <button class="tog mono" aria-pressed={lab.tickerOn} onclick={() => lab.savePref('ticker', !lab.tickerOn)}>{lab.tickerOn ? 'on' : 'off'}</button>
       <span class="k">layout</span>
       <div class="row">
         <button class="btn" onclick={() => { lab.savePref('wall.order', []); lab.savePref('wall.hidden', []); }}>reset wall</button>
@@ -85,7 +91,7 @@
   {#if lab.role !== 'guest'}
     <section>
       <div class="sh">
-        <span class="cap">~/modules · {mods.length}</span>
+        <span class="cap"><span class="tl">~/</span>modules · {mods.length}</span>
         <input class="field mono s" placeholder="$ grep modules…" bind:value={q} aria-label="Filter modules" />
         <span class="mono dim">{editable ? 'owner: changes apply to everyone at once' : 'read-only — module settings are owner-only'}</span>
       </div>

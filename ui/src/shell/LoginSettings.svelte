@@ -43,7 +43,7 @@
 {#if cfg}
   <section>
     <div class="sh">
-      <span class="cap">~/login</span>
+      <span class="cap"><span class="tl">~/</span>login</span>
       <span class="mono dim">{cfg.editable ? 'owner: applies to everyone at once' : 'read-only — login settings are owner-only'}</span>
     </div>
 

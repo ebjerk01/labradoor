@@ -63,7 +63,7 @@
 </script>
 
 <div class="bar">
-  <span class="cap">~/wall · {shown.length} tiles{#if !edit} · worst first{/if}</span>
+  <span class="cap"><span class="tl">~/</span>wall · {shown.length} tiles{#if !edit} · worst first{/if}</span>
   <button class="btn" class:primary={edit} onclick={() => (edit = !edit)}><Icon name="wall" size={13} />{edit ? 'done' : 'edit'}</button>
 </div>
 <section class="wall fade" aria-label="Wall">
