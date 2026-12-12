@@ -1,0 +1,2071 @@
+{
+ "_about": "Proxmox VE demo data: fictional two-node cluster 'demo' (pve1, pve2) with nine guests. Addresses from RFC 5737 / RFC 3849, MACs from RFC 7042. pve2 runs warm on memory and local-lvm; VM 108 failed to start an hour ago and is excluded from the backup job.",
+ "config": {
+  "url": "https://pve1.example.com:8006",
+  "api_token": "demo",
+  "verify_tls": true
+ },
+ "settings": {
+  "backup_storage": "pbs"
+ },
+ "answers": [
+  {
+   "method": "GET",
+   "path": "/version",
+   "json": {
+    "data": {
+     "version": "9.1.1",
+     "release": "9.1",
+     "repoid": "demo"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/cluster/resources",
+   "json": {
+    "data": [
+     {
+      "id": "node/pve1",
+      "type": "node",
+      "node": "pve1",
+      "status": "online",
+      "cpu": 0.08,
+      "maxcpu": 16,
+      "mem": 28174985461,
+      "maxmem": 68719476736,
+      "disk": 19327352832,
+      "maxdisk": 100931731456,
+      "uptime": 2170000,
+      "level": "",
+      "cgroup-mode": 2
+     },
+     {
+      "id": "node/pve2",
+      "type": "node",
+      "node": "pve2",
+      "status": "online",
+      "cpu": 0.21,
+      "maxcpu": 12,
+      "mem": 29549374996,
+      "maxmem": 34359738368,
+      "disk": 22548578304,
+      "maxdisk": 100931731456,
+      "uptime": 1220000,
+      "level": "",
+      "cgroup-mode": 2
+     },
+     {
+      "id": "lxc/101",
+      "type": "lxc",
+      "vmid": 101,
+      "name": "dns",
+      "node": "pve1",
+      "status": "running",
+      "cpu": 0.01,
+      "maxcpu": 1,
+      "mem": 166429982,
+      "maxmem": 536870912,
+      "disk": 3521873182,
+      "maxdisk": 8589934592,
+      "uptime": 2160000,
+      "netin": 4200000000,
+      "netout": 1900000000,
+      "diskread": 0,
+      "diskwrite": 0,
+      "template": 0,
+      "tags": "infra"
+     },
+     {
+      "id": "lxc/102",
+      "type": "lxc",
+      "vmid": 102,
+      "name": "proxy",
+      "node": "pve1",
+      "status": "running",
+      "cpu": 0.02,
+      "maxcpu": 2,
+      "mem": 472446402,
+      "maxmem": 1073741824,
+      "disk": 3521873182,
+      "maxdisk": 8589934592,
+      "uptime": 2160000,
+      "netin": 4200000000,
+      "netout": 1900000000,
+      "diskread": 0,
+      "diskwrite": 0,
+      "template": 0,
+      "tags": "infra;web"
+     },
+     {
+      "id": "qemu/103",
+      "type": "qemu",
+      "vmid": 103,
+      "name": "media",
+      "node": "pve2",
+      "status": "running",
+      "cpu": 0.23,
+      "maxcpu": 4,
+      "mem": 6700148981,
+      "maxmem": 8589934592,
+      "disk": 0,
+      "maxdisk": 34359738368,
+      "uptime": 1210000,
+      "netin": 4200000000,
+      "netout": 1900000000,
+      "diskread": 0,
+      "diskwrite": 0,
+      "template": 0,
+      "tags": "media"
+     },
+     {
+      "id": "qemu/104",
+      "type": "qemu",
+      "vmid": 104,
+      "name": "backup",
+      "node": "pve2",
+      "status": "running",
+      "cpu": 0.05,
+      "maxcpu": 2,
+      "mem": 2662879723,
+      "maxmem": 4294967296,
+      "disk": 0,
+      "maxdisk": 34359738368,
+      "uptime": 1210000,
+      "netin": 4200000000,
+      "netout": 1900000000,
+      "diskread": 0,
+      "diskwrite": 0,
+      "template": 0,
+      "tags": "infra;backup"
+     },
+     {
+      "id": "qemu/105",
+      "type": "qemu",
+      "vmid": 105,
+      "name": "homeassistant",
+      "node": "pve1",
+      "status": "running",
+      "cpu": 0.06,
+      "maxcpu": 2,
+      "mem": 2362232012,
+      "maxmem": 4294967296,
+      "disk": 0,
+      "maxdisk": 34359738368,
+      "uptime": 95000,
+      "netin": 4200000000,
+      "netout": 1900000000,
+      "diskread": 0,
+      "diskwrite": 0,
+      "template": 0,
+      "tags": "home",
+      "hastate": "started"
+     },
+     {
+      "id": "lxc/106",
+      "type": "lxc",
+      "vmid": 106,
+      "name": "git",
+      "node": "pve2",
+      "status": "running",
+      "cpu": 0.01,
+      "maxcpu": 2,
+      "mem": 816043786,
+      "maxmem": 2147483648,
+      "disk": 8804682956,
+      "maxdisk": 21474836480,
+      "uptime": 180000,
+      "netin": 4200000000,
+      "netout": 1900000000,
+      "diskread": 0,
+      "diskwrite": 0,
+      "template": 0,
+      "tags": "dev"
+     },
+     {
+      "id": "lxc/107",
+      "type": "lxc",
+      "vmid": 107,
+      "name": "monitoring",
+      "node": "pve1",
+      "status": "running",
+      "cpu": 0.09,
+      "maxcpu": 2,
+      "mem": 1374389534,
+      "maxmem": 2147483648,
+      "disk": 7043746365,
+      "maxdisk": 17179869184,
+      "uptime": 2160000,
+      "netin": 4200000000,
+      "netout": 1900000000,
+      "diskread": 0,
+      "diskwrite": 0,
+      "template": 0,
+      "tags": "infra"
+     },
+     {
+      "id": "qemu/108",
+      "type": "qemu",
+      "vmid": 108,
+      "name": "win-test",
+      "node": "pve2",
+      "status": "stopped",
+      "cpu": 0,
+      "maxcpu": 4,
+      "mem": 0,
+      "maxmem": 8589934592,
+      "disk": 0,
+      "maxdisk": 68719476736,
+      "uptime": 0,
+      "netin": 0,
+      "netout": 0,
+      "diskread": 0,
+      "diskwrite": 0,
+      "template": 0,
+      "tags": "test"
+     },
+     {
+      "id": "lxc/109",
+      "type": "lxc",
+      "vmid": 109,
+      "name": "dev",
+      "node": "pve1",
+      "status": "running",
+      "cpu": 0.04,
+      "maxcpu": 4,
+      "mem": 1245540515,
+      "maxmem": 4294967296,
+      "disk": 14087492730,
+      "maxdisk": 34359738368,
+      "uptime": 600000,
+      "netin": 4200000000,
+      "netout": 1900000000,
+      "diskread": 0,
+      "diskwrite": 0,
+      "template": 0,
+      "tags": "dev"
+     },
+     {
+      "id": "storage/pve1/local",
+      "type": "storage",
+      "storage": "local",
+      "node": "pve1",
+      "status": "available",
+      "plugintype": "dir",
+      "content": "iso,vztmpl,backup",
+      "shared": 0,
+      "disk": 19327352832,
+      "maxdisk": 100931731456
+     },
+     {
+      "id": "storage/pve1/local-lvm",
+      "type": "storage",
+      "storage": "local-lvm",
+      "node": "pve1",
+      "status": "available",
+      "plugintype": "lvmthin",
+      "content": "images,rootdir",
+      "shared": 0,
+      "disk": 424772265574,
+      "maxdisk": 923417968640
+     },
+     {
+      "id": "storage/pve1/pbs",
+      "type": "storage",
+      "storage": "pbs",
+      "node": "pve1",
+      "status": "available",
+      "plugintype": "pbs",
+      "content": "backup",
+      "shared": 1,
+      "disk": 2480000000000,
+      "maxdisk": 4000000000000
+     },
+     {
+      "id": "storage/pve2/local",
+      "type": "storage",
+      "storage": "local",
+      "node": "pve2",
+      "status": "available",
+      "plugintype": "dir",
+      "content": "iso,vztmpl,backup",
+      "shared": 0,
+      "disk": 22548578304,
+      "maxdisk": 100931731456
+     },
+     {
+      "id": "storage/pve2/local-lvm",
+      "type": "storage",
+      "storage": "local-lvm",
+      "node": "pve2",
+      "status": "available",
+      "plugintype": "lvmthin",
+      "content": "images,rootdir",
+      "shared": 0,
+      "disk": 775671093657,
+      "maxdisk": 923417968640
+     },
+     {
+      "id": "storage/pve2/pbs",
+      "type": "storage",
+      "storage": "pbs",
+      "node": "pve2",
+      "status": "available",
+      "plugintype": "pbs",
+      "content": "backup",
+      "shared": 1,
+      "disk": 2480000000000,
+      "maxdisk": 4000000000000
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/cluster/status",
+   "json": {
+    "data": [
+     {
+      "type": "cluster",
+      "id": "cluster",
+      "name": "demo",
+      "nodes": 2,
+      "quorate": 1,
+      "version": 4
+     },
+     {
+      "type": "node",
+      "id": "node/pve1",
+      "name": "pve1",
+      "ip": "192.0.2.11",
+      "nodeid": 1,
+      "online": 1,
+      "local": 1,
+      "level": ""
+     },
+     {
+      "type": "node",
+      "id": "node/pve2",
+      "name": "pve2",
+      "ip": "192.0.2.12",
+      "nodeid": 2,
+      "online": 1,
+      "local": 0,
+      "level": ""
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/cluster/tasks",
+   "json": {
+    "data": [
+     {
+      "upid": "UPID:pve1:00001000:000D0000:60000000:vncproxy:105:root@pam:",
+      "node": "pve1",
+      "pid": 4096,
+      "pstart": 900000,
+      "starttime": "$now-240",
+      "type": "vncproxy",
+      "id": "105",
+      "user": "root@pam"
+     },
+     {
+      "upid": "UPID:pve2:00001001:000D0011:60000001:qmstart:108:root@pam:",
+      "node": "pve2",
+      "pid": 4109,
+      "pstart": 900001,
+      "starttime": "$now-3660",
+      "type": "qmstart",
+      "id": "108",
+      "user": "root@pam",
+      "endtime": "$now-3600",
+      "status": "start failed: QEMU exited with code 1",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve1:00001002:000D0022:60000002:vzsnapshot:109:lab@pve!labradoor:",
+      "node": "pve1",
+      "pid": 4122,
+      "pstart": 900002,
+      "starttime": "$now-7230",
+      "type": "vzsnapshot",
+      "id": "109",
+      "user": "lab@pve!labradoor",
+      "endtime": "$now-7200",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve1:00001003:000D0033:60000003:aptupdate::root@pam:",
+      "node": "pve1",
+      "pid": 4135,
+      "pstart": 900003,
+      "starttime": "$now-14460",
+      "type": "aptupdate",
+      "id": "",
+      "user": "root@pam",
+      "endtime": "$now-14400",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve2:00001004:000D0044:60000004:aptupdate::root@pam:",
+      "node": "pve2",
+      "pid": 4148,
+      "pstart": 900004,
+      "starttime": "$now-14480",
+      "type": "aptupdate",
+      "id": "",
+      "user": "root@pam",
+      "endtime": "$now-14420",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve2:00001005:000D0055:60000005:vzdump::root@pam:",
+      "node": "pve2",
+      "pid": 4161,
+      "pstart": 900005,
+      "starttime": "$now-30600",
+      "type": "vzdump",
+      "id": "",
+      "user": "root@pam",
+      "endtime": "$now-27900",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve1:00001006:000D0066:60000006:vzdump::root@pam:",
+      "node": "pve1",
+      "pid": 4174,
+      "pstart": 900006,
+      "starttime": "$now-30600",
+      "type": "vzdump",
+      "id": "",
+      "user": "root@pam",
+      "endtime": "$now-29100",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve1:00001007:000D0077:60000007:qmreboot:105:lab@pve!labradoor:",
+      "node": "pve1",
+      "pid": 4187,
+      "pstart": 900007,
+      "starttime": "$now-95100",
+      "type": "qmreboot",
+      "id": "105",
+      "user": "lab@pve!labradoor",
+      "endtime": "$now-95010",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve2:00001008:000D0088:60000008:vzstart:106:root@pam:",
+      "node": "pve2",
+      "pid": 4200,
+      "pstart": 900008,
+      "starttime": "$now-180060",
+      "type": "vzstart",
+      "id": "106",
+      "user": "root@pam",
+      "endtime": "$now-180055",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve2:00001009:000D0099:60000009:vzshutdown:106:root@pam:",
+      "node": "pve2",
+      "pid": 4213,
+      "pstart": 900009,
+      "starttime": "$now-180120",
+      "type": "vzshutdown",
+      "id": "106",
+      "user": "root@pam",
+      "endtime": "$now-180070",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve2:0000100A:000D00AA:6000000A:vzdump::root@pam:",
+      "node": "pve2",
+      "pid": 4226,
+      "pstart": 900010,
+      "starttime": "$now-117000",
+      "type": "vzdump",
+      "id": "",
+      "user": "root@pam",
+      "endtime": "$now-114400",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve1:0000100B:000D00BB:6000000B:vzdump::root@pam:",
+      "node": "pve1",
+      "pid": 4239,
+      "pstart": 900011,
+      "starttime": "$now-117000",
+      "type": "vzdump",
+      "id": "",
+      "user": "root@pam",
+      "endtime": "$now-115550",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve1:0000100C:000D00CC:6000000C:vzstart:109:root@pam:",
+      "node": "pve1",
+      "pid": 4252,
+      "pstart": 900012,
+      "starttime": "$now-600040",
+      "type": "vzstart",
+      "id": "109",
+      "user": "root@pam",
+      "endtime": "$now-600036",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve2:0000100D:000D00DD:6000000D:qmstart:103:root@pam:",
+      "node": "pve2",
+      "pid": 4265,
+      "pstart": 900013,
+      "starttime": "$now-1210100",
+      "type": "qmstart",
+      "id": "103",
+      "user": "root@pam",
+      "endtime": "$now-1210092",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve2:0000100E:000D00EE:6000000E:qmstart:104:root@pam:",
+      "node": "pve2",
+      "pid": 4278,
+      "pstart": 900014,
+      "starttime": "$now-1210130",
+      "type": "qmstart",
+      "id": "104",
+      "user": "root@pam",
+      "endtime": "$now-1210122",
+      "status": "OK",
+      "saved": "1"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/cluster/ha/status/current",
+   "json": {
+    "data": [
+     {
+      "id": "quorum",
+      "type": "quorum",
+      "node": "pve1",
+      "status": "OK",
+      "quorate": 1
+     },
+     {
+      "id": "master",
+      "type": "master",
+      "node": "pve1",
+      "status": "pve1 (active)",
+      "timestamp": "$now-5"
+     },
+     {
+      "id": "lrm:pve1",
+      "type": "lrm",
+      "node": "pve1",
+      "status": "pve1 (active)",
+      "timestamp": "$now-4"
+     },
+     {
+      "id": "lrm:pve2",
+      "type": "lrm",
+      "node": "pve2",
+      "status": "pve2 (idle)",
+      "timestamp": "$now-6"
+     },
+     {
+      "id": "service:vm:105",
+      "type": "service",
+      "sid": "vm:105",
+      "node": "pve1",
+      "state": "started",
+      "crm_state": "started",
+      "request_state": "started",
+      "status": "vm:105 (pve1, started)",
+      "max_restart": 1,
+      "max_relocate": 1
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/cluster/backup",
+   "json": {
+    "data": [
+     {
+      "id": "backup-demo-nightly",
+      "type": "vzdump",
+      "schedule": "02:00",
+      "storage": "pbs",
+      "all": 1,
+      "exclude": "108",
+      "mode": "snapshot",
+      "enabled": 1,
+      "compress": "zstd",
+      "notes-template": "{{guestname}}",
+      "comment": "nightly to PBS (tank)",
+      "next-run": "$now+50000"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/cluster/ha/resources",
+   "json": {
+    "data": [
+     {
+      "sid": "vm:105",
+      "type": "vm",
+      "state": "started",
+      "max_restart": 1,
+      "max_relocate": 1,
+      "comment": "home automation",
+      "digest": "demo"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/cluster/replication",
+   "json": {
+    "data": []
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/status",
+   "json": {
+    "data": {
+     "pveversion": "pve-manager/9.1.1/demo",
+     "kversion": "Linux 6.17.2-1-pve #1 SMP PREEMPT_DYNAMIC PMX 6.17.2-1 x86_64",
+     "uptime": 2170000,
+     "cpu": 0.08,
+     "wait": 0.002,
+     "loadavg": [
+      "0.62",
+      "0.71",
+      "0.68"
+     ],
+     "cpuinfo": {
+      "model": "Demo CPU @ 3.00GHz",
+      "cpus": 16,
+      "sockets": 1,
+      "cores": 8,
+      "mhz": "3000.000"
+     },
+     "memory": {
+      "total": 68719476736,
+      "used": 28174985461,
+      "free": 40544491274
+     },
+     "swap": {
+      "total": 8589934592,
+      "used": 0,
+      "free": 8589934592
+     },
+     "rootfs": {
+      "total": 100931731456,
+      "used": 19327352832,
+      "avail": 81604378624,
+      "free": 81604378624
+     },
+     "boot-info": {
+      "mode": "efi",
+      "secureboot": 0
+     },
+     "current-kernel": {
+      "sysname": "Linux",
+      "release": "6.17.2-1-pve",
+      "machine": "x86_64"
+     }
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/storage",
+   "json": {
+    "data": [
+     {
+      "storage": "local",
+      "type": "dir",
+      "content": "iso,vztmpl,backup",
+      "shared": 0,
+      "active": 1,
+      "enabled": 1,
+      "used": 19327352832,
+      "total": 100931731456,
+      "avail": 81604378624,
+      "used_fraction": 0.1915
+     },
+     {
+      "storage": "local-lvm",
+      "type": "lvmthin",
+      "content": "images,rootdir",
+      "shared": 0,
+      "active": 1,
+      "enabled": 1,
+      "used": 424772265574,
+      "total": 923417968640,
+      "avail": 498645703066,
+      "used_fraction": 0.46
+     },
+     {
+      "storage": "pbs",
+      "type": "pbs",
+      "content": "backup",
+      "shared": 1,
+      "active": 1,
+      "enabled": 1,
+      "used": 2480000000000,
+      "total": 4000000000000,
+      "avail": 1520000000000,
+      "used_fraction": 0.62
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/status",
+   "json": {
+    "data": {
+     "pveversion": "pve-manager/9.1.1/demo",
+     "kversion": "Linux 6.17.2-1-pve #1 SMP PREEMPT_DYNAMIC PMX 6.17.2-1 x86_64",
+     "uptime": 1220000,
+     "cpu": 0.21,
+     "wait": 0.002,
+     "loadavg": [
+      "1.84",
+      "1.66",
+      "1.52"
+     ],
+     "cpuinfo": {
+      "model": "Demo CPU @ 3.00GHz",
+      "cpus": 12,
+      "sockets": 1,
+      "cores": 6,
+      "mhz": "3000.000"
+     },
+     "memory": {
+      "total": 34359738368,
+      "used": 29549374996,
+      "free": 4810363371
+     },
+     "swap": {
+      "total": 8589934592,
+      "used": 1100000000,
+      "free": 8589934592
+     },
+     "rootfs": {
+      "total": 100931731456,
+      "used": 22548578304,
+      "avail": 78383153152,
+      "free": 78383153152
+     },
+     "boot-info": {
+      "mode": "efi",
+      "secureboot": 0
+     },
+     "current-kernel": {
+      "sysname": "Linux",
+      "release": "6.17.2-1-pve",
+      "machine": "x86_64"
+     }
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/storage",
+   "json": {
+    "data": [
+     {
+      "storage": "local",
+      "type": "dir",
+      "content": "iso,vztmpl,backup",
+      "shared": 0,
+      "active": 1,
+      "enabled": 1,
+      "used": 22548578304,
+      "total": 100931731456,
+      "avail": 78383153152,
+      "used_fraction": 0.2234
+     },
+     {
+      "storage": "local-lvm",
+      "type": "lvmthin",
+      "content": "images,rootdir",
+      "shared": 0,
+      "active": 1,
+      "enabled": 1,
+      "used": 775671093657,
+      "total": 923417968640,
+      "avail": 147746874983,
+      "used_fraction": 0.84
+     },
+     {
+      "storage": "pbs",
+      "type": "pbs",
+      "content": "backup",
+      "shared": 1,
+      "active": 1,
+      "enabled": 1,
+      "used": 2480000000000,
+      "total": 4000000000000,
+      "avail": 1520000000000,
+      "used_fraction": 0.62
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/tasks",
+   "json": {
+    "data": [
+     {
+      "upid": "UPID:pve1:000010C9:000D0D59:600000C9:vzstart:101:root@pam:",
+      "node": "pve1",
+      "pid": 5101,
+      "pstart": 800101,
+      "starttime": "$now-2160060",
+      "endtime": "$now-2160055",
+      "type": "vzstart",
+      "id": "101",
+      "user": "root@pam",
+      "status": "OK"
+     }
+    ]
+   },
+   "query": {
+    "vmid": "101"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/tasks",
+   "json": {
+    "data": [
+     {
+      "upid": "UPID:pve1:000010CA:000D0D6A:600000CA:vzstart:102:root@pam:",
+      "node": "pve1",
+      "pid": 5102,
+      "pstart": 800102,
+      "starttime": "$now-2160060",
+      "endtime": "$now-2160055",
+      "type": "vzstart",
+      "id": "102",
+      "user": "root@pam",
+      "status": "OK"
+     }
+    ]
+   },
+   "query": {
+    "vmid": "102"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/tasks",
+   "json": {
+    "data": [
+     {
+      "upid": "UPID:pve2:0000100D:000D00DD:6000000D:qmstart:103:root@pam:",
+      "node": "pve2",
+      "pid": 4265,
+      "pstart": 900013,
+      "starttime": "$now-1210100",
+      "type": "qmstart",
+      "id": "103",
+      "user": "root@pam",
+      "endtime": "$now-1210092",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve2:000010CB:000D0D7B:600000CB:qmstart:103:root@pam:",
+      "node": "pve2",
+      "pid": 5103,
+      "pstart": 800103,
+      "starttime": "$now-1210060",
+      "endtime": "$now-1210055",
+      "type": "qmstart",
+      "id": "103",
+      "user": "root@pam",
+      "status": "OK"
+     }
+    ]
+   },
+   "query": {
+    "vmid": "103"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/tasks",
+   "json": {
+    "data": [
+     {
+      "upid": "UPID:pve2:0000100E:000D00EE:6000000E:qmstart:104:root@pam:",
+      "node": "pve2",
+      "pid": 4278,
+      "pstart": 900014,
+      "starttime": "$now-1210130",
+      "type": "qmstart",
+      "id": "104",
+      "user": "root@pam",
+      "endtime": "$now-1210122",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve2:000010CC:000D0D8C:600000CC:qmstart:104:root@pam:",
+      "node": "pve2",
+      "pid": 5104,
+      "pstart": 800104,
+      "starttime": "$now-1210060",
+      "endtime": "$now-1210055",
+      "type": "qmstart",
+      "id": "104",
+      "user": "root@pam",
+      "status": "OK"
+     }
+    ]
+   },
+   "query": {
+    "vmid": "104"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/tasks",
+   "json": {
+    "data": [
+     {
+      "upid": "UPID:pve1:00001000:000D0000:60000000:vncproxy:105:root@pam:",
+      "node": "pve1",
+      "pid": 4096,
+      "pstart": 900000,
+      "starttime": "$now-240",
+      "type": "vncproxy",
+      "id": "105",
+      "user": "root@pam"
+     },
+     {
+      "upid": "UPID:pve1:00001007:000D0077:60000007:qmreboot:105:lab@pve!labradoor:",
+      "node": "pve1",
+      "pid": 4187,
+      "pstart": 900007,
+      "starttime": "$now-95100",
+      "type": "qmreboot",
+      "id": "105",
+      "user": "lab@pve!labradoor",
+      "endtime": "$now-95010",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve1:000010CD:000D0D9D:600000CD:qmstart:105:root@pam:",
+      "node": "pve1",
+      "pid": 5105,
+      "pstart": 800105,
+      "starttime": "$now-95060",
+      "endtime": "$now-95055",
+      "type": "qmstart",
+      "id": "105",
+      "user": "root@pam",
+      "status": "OK"
+     }
+    ]
+   },
+   "query": {
+    "vmid": "105"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/tasks",
+   "json": {
+    "data": [
+     {
+      "upid": "UPID:pve2:00001008:000D0088:60000008:vzstart:106:root@pam:",
+      "node": "pve2",
+      "pid": 4200,
+      "pstart": 900008,
+      "starttime": "$now-180060",
+      "type": "vzstart",
+      "id": "106",
+      "user": "root@pam",
+      "endtime": "$now-180055",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve2:00001009:000D0099:60000009:vzshutdown:106:root@pam:",
+      "node": "pve2",
+      "pid": 4213,
+      "pstart": 900009,
+      "starttime": "$now-180120",
+      "type": "vzshutdown",
+      "id": "106",
+      "user": "root@pam",
+      "endtime": "$now-180070",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve2:000010CE:000D0DAE:600000CE:vzstart:106:root@pam:",
+      "node": "pve2",
+      "pid": 5106,
+      "pstart": 800106,
+      "starttime": "$now-180060",
+      "endtime": "$now-180055",
+      "type": "vzstart",
+      "id": "106",
+      "user": "root@pam",
+      "status": "OK"
+     }
+    ]
+   },
+   "query": {
+    "vmid": "106"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/tasks",
+   "json": {
+    "data": [
+     {
+      "upid": "UPID:pve1:000010CF:000D0DBF:600000CF:vzstart:107:root@pam:",
+      "node": "pve1",
+      "pid": 5107,
+      "pstart": 800107,
+      "starttime": "$now-2160060",
+      "endtime": "$now-2160055",
+      "type": "vzstart",
+      "id": "107",
+      "user": "root@pam",
+      "status": "OK"
+     }
+    ]
+   },
+   "query": {
+    "vmid": "107"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/tasks",
+   "json": {
+    "data": [
+     {
+      "upid": "UPID:pve2:00001001:000D0011:60000001:qmstart:108:root@pam:",
+      "node": "pve2",
+      "pid": 4109,
+      "pstart": 900001,
+      "starttime": "$now-3660",
+      "type": "qmstart",
+      "id": "108",
+      "user": "root@pam",
+      "endtime": "$now-3600",
+      "status": "start failed: QEMU exited with code 1",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve2:000010D0:000D0DD0:600000D0:qmstart:108:root@pam:",
+      "node": "pve2",
+      "pid": 5108,
+      "pstart": 800108,
+      "starttime": "$now-2600060",
+      "endtime": "$now-2600055",
+      "type": "qmstart",
+      "id": "108",
+      "user": "root@pam",
+      "status": "OK"
+     }
+    ]
+   },
+   "query": {
+    "vmid": "108"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/tasks",
+   "json": {
+    "data": [
+     {
+      "upid": "UPID:pve1:00001002:000D0022:60000002:vzsnapshot:109:lab@pve!labradoor:",
+      "node": "pve1",
+      "pid": 4122,
+      "pstart": 900002,
+      "starttime": "$now-7230",
+      "type": "vzsnapshot",
+      "id": "109",
+      "user": "lab@pve!labradoor",
+      "endtime": "$now-7200",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve1:0000100C:000D00CC:6000000C:vzstart:109:root@pam:",
+      "node": "pve1",
+      "pid": 4252,
+      "pstart": 900012,
+      "starttime": "$now-600040",
+      "type": "vzstart",
+      "id": "109",
+      "user": "root@pam",
+      "endtime": "$now-600036",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve1:000010D1:000D0DE1:600000D1:vzstart:109:root@pam:",
+      "node": "pve1",
+      "pid": 5109,
+      "pstart": 800109,
+      "starttime": "$now-600060",
+      "endtime": "$now-600055",
+      "type": "vzstart",
+      "id": "109",
+      "user": "root@pam",
+      "status": "OK"
+     }
+    ]
+   },
+   "query": {
+    "vmid": "109"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/tasks",
+   "json": {
+    "data": [
+     {
+      "upid": "UPID:pve1:00001000:000D0000:60000000:vncproxy:105:root@pam:",
+      "node": "pve1",
+      "pid": 4096,
+      "pstart": 900000,
+      "starttime": "$now-240",
+      "type": "vncproxy",
+      "id": "105",
+      "user": "root@pam"
+     },
+     {
+      "upid": "UPID:pve1:00001002:000D0022:60000002:vzsnapshot:109:lab@pve!labradoor:",
+      "node": "pve1",
+      "pid": 4122,
+      "pstart": 900002,
+      "starttime": "$now-7230",
+      "type": "vzsnapshot",
+      "id": "109",
+      "user": "lab@pve!labradoor",
+      "endtime": "$now-7200",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve1:00001003:000D0033:60000003:aptupdate::root@pam:",
+      "node": "pve1",
+      "pid": 4135,
+      "pstart": 900003,
+      "starttime": "$now-14460",
+      "type": "aptupdate",
+      "id": "",
+      "user": "root@pam",
+      "endtime": "$now-14400",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve1:00001006:000D0066:60000006:vzdump::root@pam:",
+      "node": "pve1",
+      "pid": 4174,
+      "pstart": 900006,
+      "starttime": "$now-30600",
+      "type": "vzdump",
+      "id": "",
+      "user": "root@pam",
+      "endtime": "$now-29100",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve1:00001007:000D0077:60000007:qmreboot:105:lab@pve!labradoor:",
+      "node": "pve1",
+      "pid": 4187,
+      "pstart": 900007,
+      "starttime": "$now-95100",
+      "type": "qmreboot",
+      "id": "105",
+      "user": "lab@pve!labradoor",
+      "endtime": "$now-95010",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve1:0000100B:000D00BB:6000000B:vzdump::root@pam:",
+      "node": "pve1",
+      "pid": 4239,
+      "pstart": 900011,
+      "starttime": "$now-117000",
+      "type": "vzdump",
+      "id": "",
+      "user": "root@pam",
+      "endtime": "$now-115550",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve1:0000100C:000D00CC:6000000C:vzstart:109:root@pam:",
+      "node": "pve1",
+      "pid": 4252,
+      "pstart": 900012,
+      "starttime": "$now-600040",
+      "type": "vzstart",
+      "id": "109",
+      "user": "root@pam",
+      "endtime": "$now-600036",
+      "status": "OK",
+      "saved": "1"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/tasks",
+   "json": {
+    "data": [
+     {
+      "upid": "UPID:pve2:00001001:000D0011:60000001:qmstart:108:root@pam:",
+      "node": "pve2",
+      "pid": 4109,
+      "pstart": 900001,
+      "starttime": "$now-3660",
+      "type": "qmstart",
+      "id": "108",
+      "user": "root@pam",
+      "endtime": "$now-3600",
+      "status": "start failed: QEMU exited with code 1",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve2:00001004:000D0044:60000004:aptupdate::root@pam:",
+      "node": "pve2",
+      "pid": 4148,
+      "pstart": 900004,
+      "starttime": "$now-14480",
+      "type": "aptupdate",
+      "id": "",
+      "user": "root@pam",
+      "endtime": "$now-14420",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve2:00001005:000D0055:60000005:vzdump::root@pam:",
+      "node": "pve2",
+      "pid": 4161,
+      "pstart": 900005,
+      "starttime": "$now-30600",
+      "type": "vzdump",
+      "id": "",
+      "user": "root@pam",
+      "endtime": "$now-27900",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve2:00001008:000D0088:60000008:vzstart:106:root@pam:",
+      "node": "pve2",
+      "pid": 4200,
+      "pstart": 900008,
+      "starttime": "$now-180060",
+      "type": "vzstart",
+      "id": "106",
+      "user": "root@pam",
+      "endtime": "$now-180055",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve2:00001009:000D0099:60000009:vzshutdown:106:root@pam:",
+      "node": "pve2",
+      "pid": 4213,
+      "pstart": 900009,
+      "starttime": "$now-180120",
+      "type": "vzshutdown",
+      "id": "106",
+      "user": "root@pam",
+      "endtime": "$now-180070",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve2:0000100A:000D00AA:6000000A:vzdump::root@pam:",
+      "node": "pve2",
+      "pid": 4226,
+      "pstart": 900010,
+      "starttime": "$now-117000",
+      "type": "vzdump",
+      "id": "",
+      "user": "root@pam",
+      "endtime": "$now-114400",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve2:0000100D:000D00DD:6000000D:qmstart:103:root@pam:",
+      "node": "pve2",
+      "pid": 4265,
+      "pstart": 900013,
+      "starttime": "$now-1210100",
+      "type": "qmstart",
+      "id": "103",
+      "user": "root@pam",
+      "endtime": "$now-1210092",
+      "status": "OK",
+      "saved": "1"
+     },
+     {
+      "upid": "UPID:pve2:0000100E:000D00EE:6000000E:qmstart:104:root@pam:",
+      "node": "pve2",
+      "pid": 4278,
+      "pstart": 900014,
+      "starttime": "$now-1210130",
+      "type": "qmstart",
+      "id": "104",
+      "user": "root@pam",
+      "endtime": "$now-1210122",
+      "status": "OK",
+      "saved": "1"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/tasks/UPID:pve2:00001001:000D0011:60000001:qmstart:108:root@pam:/log",
+   "json": {
+    "data": [
+     {
+      "n": 1,
+      "t": "swtpm_setup: Not overwriting existing state file."
+     },
+     {
+      "n": 2,
+      "t": "kvm: -drive file=/dev/pve/vm-108-disk-0,if=none,id=drive-scsi0: Could not open '/dev/pve/vm-108-disk-0': No such device"
+     },
+     {
+      "n": 3,
+      "t": "start failed: QEMU exited with code 1"
+     },
+     {
+      "n": 4,
+      "t": "TASK ERROR: start failed: QEMU exited with code 1"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/tasks/UPID%3Apve2%3A00001001%3A000D0011%3A60000001%3Aqmstart%3A108%3Aroot@pam%3A/log",
+   "json": {
+    "data": [
+     {
+      "n": 1,
+      "t": "swtpm_setup: Not overwriting existing state file."
+     },
+     {
+      "n": 2,
+      "t": "kvm: -drive file=/dev/pve/vm-108-disk-0,if=none,id=drive-scsi0: Could not open '/dev/pve/vm-108-disk-0': No such device"
+     },
+     {
+      "n": 3,
+      "t": "start failed: QEMU exited with code 1"
+     },
+     {
+      "n": 4,
+      "t": "TASK ERROR: start failed: QEMU exited with code 1"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/*/tasks/*/status",
+   "json": {
+    "data": {
+     "status": "stopped",
+     "exitstatus": "OK",
+     "type": "vzdump",
+     "user": "root@pam",
+     "starttime": "$now-60",
+     "node": "pve1"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/*/tasks/*/log",
+   "json": {
+    "data": [
+     {
+      "n": 1,
+      "t": "INFO: starting new backup job: vzdump --all 1 --exclude 108 --storage pbs --mode snapshot --notes-template '{{guestname}}'"
+     },
+     {
+      "n": 2,
+      "t": "INFO: Starting Backup of VM 101 (lxc)"
+     },
+     {
+      "n": 3,
+      "t": "INFO: creating Proxmox Backup Server archive 'ct/101'"
+     },
+     {
+      "n": 4,
+      "t": "INFO: backup is sparse: 3.10 GiB (38%) total zero data"
+     },
+     {
+      "n": 5,
+      "t": "INFO: Finished Backup of VM 101 (00:00:41)"
+     },
+     {
+      "n": 6,
+      "t": "INFO: Backup job finished successfully"
+     },
+     {
+      "n": 7,
+      "t": "TASK OK"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/lxc/101/config",
+   "json": {
+    "data": {
+     "cores": 1,
+     "memory": 512,
+     "onboot": 1,
+     "tags": "infra",
+     "digest": "demo000000000000000000000000000000000101",
+     "arch": "amd64",
+     "hostname": "dns",
+     "ostype": "debian",
+     "swap": 512,
+     "unprivileged": 1,
+     "features": "nesting=1",
+     "net0": "name=eth0,bridge=vmbr0,firewall=1,gw=192.0.2.1,gw6=2001:db8::1,hwaddr=00:00:5E:00:53:15,ip=192.0.2.21/24,ip6=2001:db8::21/64,type=veth",
+     "nameserver": "192.0.2.21",
+     "searchdomain": "example.com",
+     "rootfs": "local-lvm:vm-101-disk-0,size=8G"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/lxc/101/snapshot",
+   "json": {
+    "data": [
+     {
+      "name": "current",
+      "description": "You are here!",
+      "running": 1
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/lxc/101/interfaces",
+   "json": {
+    "data": [
+     {
+      "name": "eth0",
+      "hwaddr": "00:00:5e:00:53:15",
+      "inet": "192.0.2.21/24",
+      "inet6": "2001:db8::21/64",
+      "ip-addresses": [
+       {
+        "ip-address": "192.0.2.21",
+        "ip-address-type": "inet",
+        "prefix": 24
+       },
+       {
+        "ip-address": "2001:db8::21",
+        "ip-address-type": "inet6",
+        "prefix": 64
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/lxc/102/config",
+   "json": {
+    "data": {
+     "cores": 2,
+     "memory": 1024,
+     "onboot": 1,
+     "tags": "infra;web",
+     "digest": "demo000000000000000000000000000000000102",
+     "arch": "amd64",
+     "hostname": "proxy",
+     "ostype": "debian",
+     "swap": 512,
+     "unprivileged": 1,
+     "features": "nesting=1",
+     "net0": "name=eth0,bridge=vmbr0,firewall=1,gw=192.0.2.1,gw6=2001:db8::1,hwaddr=00:00:5E:00:53:16,ip=192.0.2.22/24,ip6=2001:db8::22/64,type=veth",
+     "nameserver": "192.0.2.21",
+     "searchdomain": "example.com",
+     "rootfs": "local-lvm:vm-102-disk-0,size=8G"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/lxc/102/snapshot",
+   "json": {
+    "data": [
+     {
+      "name": "current",
+      "description": "You are here!",
+      "running": 1
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/lxc/102/interfaces",
+   "json": {
+    "data": [
+     {
+      "name": "eth0",
+      "hwaddr": "00:00:5e:00:53:16",
+      "inet": "192.0.2.22/24",
+      "inet6": "2001:db8::22/64",
+      "ip-addresses": [
+       {
+        "ip-address": "192.0.2.22",
+        "ip-address-type": "inet",
+        "prefix": 24
+       },
+       {
+        "ip-address": "2001:db8::22",
+        "ip-address-type": "inet6",
+        "prefix": 64
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/qemu/103/config",
+   "json": {
+    "data": {
+     "cores": 4,
+     "memory": 8192,
+     "onboot": 1,
+     "tags": "media",
+     "digest": "demo000000000000000000000000000000000103",
+     "name": "media",
+     "sockets": 1,
+     "cpu": "host",
+     "ostype": "l26",
+     "agent": "1",
+     "boot": "order=scsi0;net0",
+     "scsihw": "virtio-scsi-single",
+     "bios": "seabios",
+     "ide2": "none,media=cdrom",
+     "net0": "virtio=00:00:5E:00:53:17,bridge=vmbr0,firewall=1",
+     "smbios1": "uuid=00000000-0000-4000-8000-000000000103",
+     "vmgenid": "00000000-0000-4000-8000-000000001103",
+     "scsi0": "local-lvm:vm-103-disk-0,iothread=1,size=32G",
+     "scsi1": "local-lvm:vm-103-disk-1,iothread=1,size=500G"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/qemu/103/snapshot",
+   "json": {
+    "data": [
+     {
+      "name": "pre-jellyfin-11",
+      "snaptime": "$now-1814400",
+      "description": "before the major upgrade",
+      "vmstate": 1
+     },
+     {
+      "name": "current",
+      "description": "You are here!",
+      "running": 1,
+      "parent": "pre-jellyfin-11"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/qemu/103/migrate",
+   "json": {
+    "data": {
+     "running": true,
+     "allowed_nodes": [
+      "pve1"
+     ],
+     "not_allowed_nodes": {},
+     "local_disks": [
+      {
+       "volid": "local-lvm:vm-103-disk-0",
+       "drivename": "scsi0",
+       "size": 34359738368,
+       "is_unused": 0
+      },
+      {
+       "volid": "local-lvm:vm-103-disk-1",
+       "drivename": "scsi1",
+       "size": 536870912000,
+       "is_unused": 0
+      }
+     ],
+     "local_resources": [],
+     "mapped-resources": []
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/qemu/104/config",
+   "json": {
+    "data": {
+     "cores": 2,
+     "memory": 4096,
+     "onboot": 1,
+     "tags": "infra;backup",
+     "digest": "demo000000000000000000000000000000000104",
+     "name": "backup",
+     "sockets": 1,
+     "cpu": "host",
+     "ostype": "l26",
+     "agent": "1",
+     "boot": "order=scsi0;net0",
+     "scsihw": "virtio-scsi-single",
+     "bios": "seabios",
+     "ide2": "none,media=cdrom",
+     "net0": "virtio=00:00:5E:00:53:18,bridge=vmbr0,firewall=1",
+     "smbios1": "uuid=00000000-0000-4000-8000-000000000104",
+     "vmgenid": "00000000-0000-4000-8000-000000001104",
+     "scsi0": "local-lvm:vm-104-disk-0,iothread=1,size=32G",
+     "scsi1": "/dev/disk/by-id/ata-DEMO_DISK_0000000001,iothread=1,size=3726G,backup=0",
+     "description": "Proxmox Backup Server · datastore tank on the passthrough disk"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/qemu/104/snapshot",
+   "json": {
+    "data": [
+     {
+      "name": "current",
+      "description": "You are here!",
+      "running": 1
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/qemu/104/migrate",
+   "json": {
+    "data": {
+     "running": true,
+     "allowed_nodes": [
+      "pve1"
+     ],
+     "not_allowed_nodes": {},
+     "local_disks": [
+      {
+       "volid": "local-lvm:vm-104-disk-0",
+       "drivename": "scsi0",
+       "size": 34359738368,
+       "is_unused": 0
+      }
+     ],
+     "local_resources": [
+      "scsi1"
+     ],
+     "mapped-resources": []
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/qemu/105/config",
+   "json": {
+    "data": {
+     "cores": 2,
+     "memory": 4096,
+     "onboot": 1,
+     "tags": "home",
+     "digest": "demo000000000000000000000000000000000105",
+     "name": "homeassistant",
+     "sockets": 1,
+     "cpu": "host",
+     "ostype": "l26",
+     "agent": "1",
+     "boot": "order=scsi0;net0",
+     "scsihw": "virtio-scsi-single",
+     "bios": "seabios",
+     "ide2": "none,media=cdrom",
+     "net0": "virtio=00:00:5E:00:53:19,bridge=vmbr0,firewall=1",
+     "smbios1": "uuid=00000000-0000-4000-8000-000000000105",
+     "vmgenid": "00000000-0000-4000-8000-000000001105",
+     "scsi0": "local-lvm:vm-105-disk-0,iothread=1,size=32G"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/qemu/105/snapshot",
+   "json": {
+    "data": [
+     {
+      "name": "before-update",
+      "snaptime": "$now-777600",
+      "description": "before the monthly update"
+     },
+     {
+      "name": "current",
+      "description": "You are here!",
+      "running": 1,
+      "parent": "before-update"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/qemu/105/migrate",
+   "json": {
+    "data": {
+     "running": true,
+     "allowed_nodes": [
+      "pve2"
+     ],
+     "not_allowed_nodes": {},
+     "local_disks": [
+      {
+       "volid": "local-lvm:vm-105-disk-0",
+       "drivename": "scsi0",
+       "size": 34359738368,
+       "is_unused": 0
+      }
+     ],
+     "local_resources": [],
+     "mapped-resources": []
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/lxc/106/config",
+   "json": {
+    "data": {
+     "cores": 2,
+     "memory": 2048,
+     "onboot": 1,
+     "tags": "dev",
+     "digest": "demo000000000000000000000000000000000106",
+     "arch": "amd64",
+     "hostname": "git",
+     "ostype": "debian",
+     "swap": 512,
+     "unprivileged": 1,
+     "features": "nesting=1",
+     "net0": "name=eth0,bridge=vmbr0,firewall=1,gw=192.0.2.1,gw6=2001:db8::1,hwaddr=00:00:5E:00:53:1A,ip=192.0.2.26/24,ip6=2001:db8::26/64,type=veth",
+     "nameserver": "192.0.2.21",
+     "searchdomain": "example.com",
+     "rootfs": "local-lvm:vm-106-disk-0,size=20G"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/lxc/106/snapshot",
+   "json": {
+    "data": [
+     {
+      "name": "current",
+      "description": "You are here!",
+      "running": 1
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/lxc/106/interfaces",
+   "json": {
+    "data": [
+     {
+      "name": "eth0",
+      "hwaddr": "00:00:5e:00:53:1a",
+      "inet": "192.0.2.26/24",
+      "inet6": "2001:db8::26/64",
+      "ip-addresses": [
+       {
+        "ip-address": "192.0.2.26",
+        "ip-address-type": "inet",
+        "prefix": 24
+       },
+       {
+        "ip-address": "2001:db8::26",
+        "ip-address-type": "inet6",
+        "prefix": 64
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/lxc/107/config",
+   "json": {
+    "data": {
+     "cores": 2,
+     "memory": 2048,
+     "onboot": 1,
+     "tags": "infra",
+     "digest": "demo000000000000000000000000000000000107",
+     "arch": "amd64",
+     "hostname": "monitoring",
+     "ostype": "debian",
+     "swap": 512,
+     "unprivileged": 1,
+     "features": "nesting=1",
+     "net0": "name=eth0,bridge=vmbr0,firewall=1,gw=192.0.2.1,gw6=2001:db8::1,hwaddr=00:00:5E:00:53:1B,ip=192.0.2.27/24,ip6=2001:db8::27/64,type=veth",
+     "nameserver": "192.0.2.21",
+     "searchdomain": "example.com",
+     "rootfs": "local-lvm:vm-107-disk-0,size=16G",
+     "mp0": "local-lvm:vm-107-disk-1,size=50G,mp=/var/lib/prometheus"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/lxc/107/snapshot",
+   "json": {
+    "data": [
+     {
+      "name": "current",
+      "description": "You are here!",
+      "running": 1
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/lxc/107/interfaces",
+   "json": {
+    "data": [
+     {
+      "name": "eth0",
+      "hwaddr": "00:00:5e:00:53:1b",
+      "inet": "192.0.2.27/24",
+      "inet6": "2001:db8::27/64",
+      "ip-addresses": [
+       {
+        "ip-address": "192.0.2.27",
+        "ip-address-type": "inet",
+        "prefix": 24
+       },
+       {
+        "ip-address": "2001:db8::27",
+        "ip-address-type": "inet6",
+        "prefix": 64
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/qemu/108/config",
+   "json": {
+    "data": {
+     "cores": 4,
+     "memory": 8192,
+     "onboot": 0,
+     "tags": "test",
+     "digest": "demo000000000000000000000000000000000108",
+     "name": "win-test",
+     "sockets": 1,
+     "cpu": "host",
+     "ostype": "win11",
+     "agent": "1",
+     "boot": "order=scsi0;net0",
+     "scsihw": "virtio-scsi-single",
+     "bios": "ovmf",
+     "ide2": "none,media=cdrom",
+     "net0": "virtio=00:00:5E:00:53:1C,bridge=vmbr0,firewall=1",
+     "smbios1": "uuid=00000000-0000-4000-8000-000000000108",
+     "vmgenid": "00000000-0000-4000-8000-000000001108",
+     "scsi0": "local-lvm:vm-108-disk-0,iothread=1,size=64G"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/qemu/108/snapshot",
+   "json": {
+    "data": [
+     {
+      "name": "current",
+      "description": "You are here!",
+      "running": 1
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve2/qemu/108/migrate",
+   "json": {
+    "data": {
+     "running": false,
+     "allowed_nodes": [
+      "pve1"
+     ],
+     "not_allowed_nodes": {},
+     "local_disks": [
+      {
+       "volid": "local-lvm:vm-108-disk-0",
+       "drivename": "scsi0",
+       "size": 68719476736,
+       "is_unused": 0
+      }
+     ],
+     "local_resources": [],
+     "mapped-resources": []
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/lxc/109/config",
+   "json": {
+    "data": {
+     "cores": 4,
+     "memory": 4096,
+     "onboot": 1,
+     "tags": "dev",
+     "digest": "demo000000000000000000000000000000000109",
+     "arch": "amd64",
+     "hostname": "dev",
+     "ostype": "debian",
+     "swap": 512,
+     "unprivileged": 1,
+     "features": "nesting=1",
+     "net0": "name=eth0,bridge=vmbr0,firewall=1,gw=192.0.2.1,gw6=2001:db8::1,hwaddr=00:00:5E:00:53:1D,ip=192.0.2.29/24,ip6=2001:db8::29/64,type=veth",
+     "nameserver": "192.0.2.21",
+     "searchdomain": "example.com",
+     "rootfs": "local-lvm:vm-109-disk-0,size=32G"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/lxc/109/snapshot",
+   "json": {
+    "data": [
+     {
+      "name": "clean",
+      "snaptime": "$now-3456000",
+      "description": "fresh install"
+     },
+     {
+      "name": "lab-pre-upgrade",
+      "snaptime": "$now-7200",
+      "description": "lab · demo-owner",
+      "parent": "clean"
+     },
+     {
+      "name": "current",
+      "description": "You are here!",
+      "running": 1,
+      "parent": "lab-pre-upgrade"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/pve1/lxc/109/interfaces",
+   "json": {
+    "data": [
+     {
+      "name": "eth0",
+      "hwaddr": "00:00:5e:00:53:1d",
+      "inet": "192.0.2.29/24",
+      "inet6": "2001:db8::29/64",
+      "ip-addresses": [
+       {
+        "ip-address": "192.0.2.29",
+        "ip-address-type": "inet",
+        "prefix": 24
+       },
+       {
+        "ip-address": "2001:db8::29",
+        "ip-address-type": "inet6",
+        "prefix": 64
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/nodes/*/storage/pbs/content",
+   "json": {
+    "data": []
+   }
+  }
+ ]
+}

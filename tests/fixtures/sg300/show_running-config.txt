@@ -1,0 +1,61 @@
+# representative, not recorded from the owner's unit: SG300-10PP, firmware 1.4.x layout per the Sx300 CLI guide 1.4
+# and public 1.4.11.5 captures. Placeholder names/MACs. Lines starting with "# " at the top are this header, not output.
+config-file-header
+switch-a
+v1.4.11.5 / R800_NIK_1_4_202_008
+CLI v1.0
+set system mode switch
+
+file SSD indicator encrypted
+@
+ssd-control-start
+ssd config
+ssd file passphrase control unrestricted
+no ssd file integrity control
+ssd-control-end cb0a3fdb1f3a1af4e4430033719968c0
+!
+vlan database
+vlan 10,20
+exit
+voice vlan oui-table add 0001e3 Siemens_AG_phone________
+hostname switch-a
+username admin password encrypted 0000000000000000000000000000000000000000 privilege 15
+username labradoor password encrypted 0000000000000000000000000000000000000000 privilege 15
+ip ssh server
+ip ssh pubkey-auth auto-login
+crypto key pubkey-chain ssh
+user-key labradoor rsa
+key-string row AAAAB3NzaC1yc2EAAAADAQABAAABAQ-placeholder
+exit
+exit
+interface vlan 1
+ ip address dhcp
+!
+interface gi1
+ description "uplink to core"
+ switchport mode trunk
+ switchport trunk allowed vlan add 10,20
+!
+interface gi2
+ description ap-office
+ power inline priority high
+ switchport access vlan 10
+!
+interface gi3
+ description "camera #1"
+ switchport access vlan 10
+!
+interface gi5
+ description lab-host
+ speed 100
+ no negotiation
+ switchport mode general
+ switchport general allowed vlan add 20 untagged
+ switchport general allowed vlan add 10 tagged
+ switchport general pvid 20
+!
+interface gi6
+ shutdown
+ power inline never
+!
+exit

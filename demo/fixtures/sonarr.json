@@ -1,0 +1,1076 @@
+{
+ "_about": "Sonarr v4 on the 'media' guest as the v3 API shapes it: a small invented TV library, one blocked import, one failed season pack, a week of calendar. All titles, groups and indexers are invented.",
+ "config": {
+  "url": "http://media.example.com:8989",
+  "api_key": "demo",
+  "verify_tls": false
+ },
+ "settings": {
+  "parent": "media",
+  "import_paths": [
+   "/downloads/"
+  ]
+ },
+ "answers": [
+  {
+   "method": "GET",
+   "path": "/api/v3/system/status",
+   "json": {
+    "appName": "Sonarr",
+    "instanceName": "Sonarr",
+    "version": "4.0.15.2941",
+    "branch": "main",
+    "osName": "debian",
+    "isDocker": true,
+    "startTime": "$iso-518400"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/health",
+   "json": [
+    {
+     "source": "DownloadClientRootFolderCheck",
+     "type": "warning",
+     "message": "Download client qBittorrent places downloads in /downloads/incomplete but this directory does not appear to exist inside the container. Review your remote path mappings and container volume settings."
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/queue/status",
+   "json": {
+    "totalCount": 9,
+    "count": 9,
+    "unknownCount": 0,
+    "errors": true,
+    "warnings": true,
+    "unknownErrors": false,
+    "unknownWarnings": false
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/queue",
+   "json": {
+    "page": 1,
+    "pageSize": 250,
+    "sortKey": "timeleft",
+    "sortDirection": "ascending",
+    "totalRecords": 4,
+    "records": [
+     {
+      "id": 7101,
+      "seriesId": 4,
+      "episodeId": 412,
+      "seasonNumber": 3,
+      "title": "Night.Shift.at.Orbit.Station.S03E04.1080p.WEB.h264-DEMOGRP",
+      "status": "completed",
+      "trackedDownloadStatus": "warning",
+      "trackedDownloadState": "importBlocked",
+      "statusMessages": [
+       {
+        "title": "Night.Shift.at.Orbit.Station.S03E04.1080p.WEB.h264-DEMOGRP.mkv",
+        "messages": [
+         "Episode has a TBA title and recently aired"
+        ]
+       }
+      ],
+      "downloadId": "5A1F3C8E9B7D2E4F6A0B1C2D3E4F5A6B7C8D9E0F",
+      "protocol": "torrent",
+      "downloadClient": "qBittorrent",
+      "indexer": "Harbor Trackers (Prowlarr)",
+      "size": 2576980377,
+      "sizeleft": 0,
+      "added": "$iso-25200",
+      "outputPath": "/downloads/tv/Night.Shift.at.Orbit.Station.S03E04.1080p.WEB.h264-DEMOGRP"
+     },
+     {
+      "id": 7102,
+      "seriesId": 2,
+      "episodeId": 251,
+      "seasonNumber": 3,
+      "title": "Lanterns.of.Vell.S03.1080p.BluRay.x264-EXAMPLE",
+      "status": "failed",
+      "trackedDownloadStatus": "error",
+      "trackedDownloadState": "failedPending",
+      "errorMessage": "Download is stalled with no connections",
+      "statusMessages": [],
+      "downloadId": "B2C3D4E5F60718293A4B5C6D7E8F9A0B1C2D3E4F",
+      "protocol": "torrent",
+      "downloadClient": "qBittorrent",
+      "indexer": "Open Archive (Prowlarr)",
+      "size": 40909563494,
+      "sizeleft": 35433480192,
+      "added": "$iso-172800"
+     },
+     {
+      "id": 7103,
+      "seriesId": 2,
+      "episodeId": 252,
+      "seasonNumber": 3,
+      "title": "Lanterns.of.Vell.S03.1080p.BluRay.x264-EXAMPLE",
+      "status": "failed",
+      "trackedDownloadStatus": "error",
+      "trackedDownloadState": "failedPending",
+      "errorMessage": "Download is stalled with no connections",
+      "statusMessages": [],
+      "downloadId": "B2C3D4E5F60718293A4B5C6D7E8F9A0B1C2D3E4F",
+      "protocol": "torrent",
+      "downloadClient": "qBittorrent",
+      "indexer": "Open Archive (Prowlarr)",
+      "size": 40909563494,
+      "sizeleft": 35433480192,
+      "added": "$iso-172800"
+     },
+     {
+      "id": 7104,
+      "seriesId": 1,
+      "episodeId": 128,
+      "seasonNumber": 2,
+      "title": "The.Quiet.Harbor.S02E08.The.Storm.Glass.1080p.WEB.h264-DEMOGRP",
+      "status": "completed",
+      "trackedDownloadStatus": "ok",
+      "trackedDownloadState": "importPending",
+      "statusMessages": [],
+      "downloadId": "0F1E2D3C4B5A69788796A5B4C3D2E1F00F1E2D3C",
+      "protocol": "torrent",
+      "downloadClient": "qBittorrent",
+      "indexer": "Harbor Trackers (Prowlarr)",
+      "size": 3328599654,
+      "sizeleft": 0,
+      "added": "$iso-2400"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/wanted/missing",
+   "json": {
+    "page": 1,
+    "pageSize": 1,
+    "totalRecords": 23,
+    "records": []
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/wanted/cutoff",
+   "json": {
+    "page": 1,
+    "pageSize": 1,
+    "totalRecords": 6,
+    "records": []
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/calendar",
+   "json": [
+    {
+     "seriesId": 1,
+     "seasonNumber": 2,
+     "episodeNumber": 8,
+     "title": "The Storm Glass",
+     "airDateUtc": "$iso-18000",
+     "hasFile": true,
+     "series": {
+      "id": 1,
+      "title": "The Quiet Harbor"
+     }
+    },
+    {
+     "seriesId": 4,
+     "seasonNumber": 3,
+     "episodeNumber": 6,
+     "title": "Docking Clamp",
+     "airDateUtc": "$iso+50400",
+     "hasFile": false,
+     "series": {
+      "id": 4,
+      "title": "Night Shift at Orbit Station"
+     }
+    },
+    {
+     "seriesId": 6,
+     "seasonNumber": 1,
+     "episodeNumber": 4,
+     "title": "Contour Lines",
+     "airDateUtc": "$iso+97200",
+     "hasFile": false,
+     "series": {
+      "id": 6,
+      "title": "The Cartographer's Daughter"
+     }
+    },
+    {
+     "seriesId": 1,
+     "seasonNumber": 2,
+     "episodeNumber": 9,
+     "title": "Slack Water",
+     "airDateUtc": "$iso+244800",
+     "hasFile": false,
+     "series": {
+      "id": 1,
+      "title": "The Quiet Harbor"
+     }
+    },
+    {
+     "seriesId": 3,
+     "seasonNumber": 2,
+     "episodeNumber": 1,
+     "title": "New Vein",
+     "airDateUtc": "$iso+352800",
+     "hasFile": false,
+     "series": {
+      "id": 3,
+      "title": "Copper Valley"
+     }
+    },
+    {
+     "seriesId": 4,
+     "seasonNumber": 3,
+     "episodeNumber": 7,
+     "title": "Airlock Blues",
+     "airDateUtc": "$iso+655200",
+     "hasFile": false,
+     "series": {
+      "id": 4,
+      "title": "Night Shift at Orbit Station"
+     }
+    },
+    {
+     "seriesId": 8,
+     "seasonNumber": 1,
+     "episodeNumber": 1,
+     "title": "Carrier Wave",
+     "airDateUtc": "$iso+766800",
+     "hasFile": false,
+     "series": {
+      "id": 8,
+      "title": "Signal & Noise"
+     }
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/diskspace",
+   "json": [
+    {
+     "path": "/",
+     "label": "",
+     "freeSpace": 24051816857,
+     "totalSpace": 66571993088
+    },
+    {
+     "path": "/data",
+     "label": "",
+     "freeSpace": 1440360232386,
+     "totalSpace": 7916483719987
+    },
+    {
+     "path": "/downloads",
+     "label": "",
+     "freeSpace": 1440360232386,
+     "totalSpace": 7916483719987
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/command",
+   "json": [
+    {
+     "id": 9001,
+     "name": "RssSync",
+     "commandName": "Rss Sync",
+     "status": "completed",
+     "queued": "$iso-900",
+     "started": "$iso-899",
+     "ended": "$iso-894"
+    },
+    {
+     "id": 9002,
+     "name": "RefreshMonitoredDownloads",
+     "commandName": "Refresh Monitored Downloads",
+     "status": "started",
+     "queued": "$iso-20",
+     "started": "$iso-18"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/series",
+   "json": [
+    {
+     "id": 1,
+     "title": "The Quiet Harbor",
+     "sortTitle": "the quiet harbor",
+     "year": 2023,
+     "network": "Northlight",
+     "status": "continuing",
+     "monitored": true,
+     "path": "/data/media/tv/The Quiet Harbor (2023)",
+     "qualityProfileId": 4,
+     "seasonFolder": true,
+     "seriesType": "standard",
+     "added": "$iso-31104000",
+     "statistics": {
+      "seasonCount": 2,
+      "episodeFileCount": 18,
+      "episodeCount": 20,
+      "totalEpisodeCount": 20,
+      "sizeOnDisk": 44238163148,
+      "percentOfEpisodes": 90.0
+     }
+    },
+    {
+     "id": 2,
+     "title": "Lanterns of Vell",
+     "sortTitle": "lanterns of vell",
+     "year": 2021,
+     "network": "Saltbox",
+     "status": "ended",
+     "monitored": true,
+     "path": "/data/media/tv/Lanterns of Vell (2021)",
+     "qualityProfileId": 4,
+     "seasonFolder": true,
+     "seriesType": "standard",
+     "added": "$iso-27648000",
+     "statistics": {
+      "seasonCount": 3,
+      "episodeFileCount": 30,
+      "episodeCount": 30,
+      "totalEpisodeCount": 30,
+      "sizeOnDisk": 95133525606,
+      "percentOfEpisodes": 100.0
+     }
+    },
+    {
+     "id": 3,
+     "title": "Copper Valley",
+     "sortTitle": "copper valley",
+     "year": 2024,
+     "network": "Northlight",
+     "status": "continuing",
+     "monitored": true,
+     "path": "/data/media/tv/Copper Valley (2024)",
+     "qualityProfileId": 6,
+     "seasonFolder": true,
+     "seriesType": "standard",
+     "added": "$iso-24192000",
+     "statistics": {
+      "seasonCount": 1,
+      "episodeFileCount": 7,
+      "episodeCount": 8,
+      "totalEpisodeCount": 8,
+      "sizeOnDisk": 13851269529,
+      "percentOfEpisodes": 87.5
+     }
+    },
+    {
+     "id": 4,
+     "title": "Night Shift at Orbit Station",
+     "sortTitle": "night shift at orbit station",
+     "year": 2022,
+     "network": "Fernway",
+     "status": "continuing",
+     "monitored": true,
+     "path": "/data/media/tv/Night Shift at Orbit Station (2022)",
+     "qualityProfileId": 4,
+     "seasonFolder": true,
+     "seriesType": "standard",
+     "added": "$iso-20736000",
+     "statistics": {
+      "seasonCount": 2,
+      "episodeFileCount": 21,
+      "episodeCount": 26,
+      "totalEpisodeCount": 26,
+      "sizeOnDisk": 42305427865,
+      "percentOfEpisodes": 80.8
+     }
+    },
+    {
+     "id": 5,
+     "title": "Small Engines",
+     "sortTitle": "small engines",
+     "year": 2019,
+     "network": "Saltbox",
+     "status": "ended",
+     "monitored": false,
+     "path": "/data/media/tv/Small Engines (2019)",
+     "qualityProfileId": 1,
+     "seasonFolder": true,
+     "seriesType": "standard",
+     "added": "$iso-17280000",
+     "statistics": {
+      "seasonCount": 1,
+      "episodeFileCount": 12,
+      "episodeCount": 12,
+      "totalEpisodeCount": 12,
+      "sizeOnDisk": 10522669875,
+      "percentOfEpisodes": 100.0
+     }
+    },
+    {
+     "id": 6,
+     "title": "The Cartographer's Daughter",
+     "sortTitle": "the cartographer's daughter",
+     "year": 2025,
+     "network": "Kestrel+",
+     "status": "continuing",
+     "monitored": true,
+     "path": "/data/media/tv/The Cartographers Daughter (2025)",
+     "qualityProfileId": 6,
+     "seasonFolder": true,
+     "seriesType": "standard",
+     "added": "$iso-13824000",
+     "statistics": {
+      "seasonCount": 1,
+      "episodeFileCount": 3,
+      "episodeCount": 6,
+      "totalEpisodeCount": 6,
+      "sizeOnDisk": 7623566950,
+      "percentOfEpisodes": 50.0
+     }
+    },
+    {
+     "id": 7,
+     "title": "Weekend Bakers",
+     "sortTitle": "weekend bakers",
+     "year": 2020,
+     "network": "Fernway",
+     "status": "ended",
+     "monitored": true,
+     "path": "/data/media/tv/Weekend Bakers (2020)",
+     "qualityProfileId": 1,
+     "seasonFolder": true,
+     "seriesType": "standard",
+     "added": "$iso-10368000",
+     "statistics": {
+      "seasonCount": 4,
+      "episodeFileCount": 40,
+      "episodeCount": 40,
+      "totalEpisodeCount": 40,
+      "sizeOnDisk": 33285996544,
+      "percentOfEpisodes": 100.0
+     }
+    },
+    {
+     "id": 8,
+     "title": "Signal & Noise",
+     "sortTitle": "signal & noise",
+     "year": 2024,
+     "network": "Kestrel+",
+     "status": "upcoming",
+     "monitored": true,
+     "path": "/data/media/tv/Signal & Noise (2024)",
+     "qualityProfileId": 4,
+     "seasonFolder": true,
+     "seriesType": "standard",
+     "added": "$iso-6912000",
+     "statistics": {
+      "seasonCount": 1,
+      "episodeFileCount": 0,
+      "episodeCount": 0,
+      "totalEpisodeCount": 0,
+      "sizeOnDisk": 0,
+      "percentOfEpisodes": 0
+     }
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/qualityprofile",
+   "json": [
+    {
+     "id": 1,
+     "name": "Any"
+    },
+    {
+     "id": 4,
+     "name": "HD-1080p"
+    },
+    {
+     "id": 5,
+     "name": "Ultra-HD"
+    },
+    {
+     "id": 6,
+     "name": "HD - 720p/1080p"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/episode",
+   "query": {
+    "seriesId": 1
+   },
+   "json": [
+    {
+     "id": 101,
+     "seriesId": 1,
+     "seasonNumber": 1,
+     "episodeNumber": 1,
+     "title": "Low Tide",
+     "airDateUtc": "$iso-59875200",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 102,
+     "seriesId": 1,
+     "seasonNumber": 1,
+     "episodeNumber": 2,
+     "title": "The Ferryman",
+     "airDateUtc": "$iso-59270400",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 103,
+     "seriesId": 1,
+     "seasonNumber": 1,
+     "episodeNumber": 3,
+     "title": "Gulls",
+     "airDateUtc": "$iso-58665600",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 104,
+     "seriesId": 1,
+     "seasonNumber": 1,
+     "episodeNumber": 4,
+     "title": "Fog Bell",
+     "airDateUtc": "$iso-58060800",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 105,
+     "seriesId": 1,
+     "seasonNumber": 1,
+     "episodeNumber": 5,
+     "title": "Ropework",
+     "airDateUtc": "$iso-57456000",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 106,
+     "seriesId": 1,
+     "seasonNumber": 1,
+     "episodeNumber": 6,
+     "title": "The Lighthouse Keeper's Log",
+     "airDateUtc": "$iso-56851200",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 107,
+     "seriesId": 1,
+     "seasonNumber": 1,
+     "episodeNumber": 7,
+     "title": "Brine",
+     "airDateUtc": "$iso-56246400",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 108,
+     "seriesId": 1,
+     "seasonNumber": 1,
+     "episodeNumber": 8,
+     "title": "Winter Moorings",
+     "airDateUtc": "$iso-55641600",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 109,
+     "seriesId": 1,
+     "seasonNumber": 1,
+     "episodeNumber": 9,
+     "title": "Undertow",
+     "airDateUtc": "$iso-55036800",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 110,
+     "seriesId": 1,
+     "seasonNumber": 1,
+     "episodeNumber": 10,
+     "title": "Homeport",
+     "airDateUtc": "$iso-54432000",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 121,
+     "seriesId": 1,
+     "seasonNumber": 2,
+     "episodeNumber": 1,
+     "title": "Spring Thaw",
+     "airDateUtc": "$iso-4579200",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 122,
+     "seriesId": 1,
+     "seasonNumber": 2,
+     "episodeNumber": 2,
+     "title": "Driftwood",
+     "airDateUtc": "$iso-3974400",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 123,
+     "seriesId": 1,
+     "seasonNumber": 2,
+     "episodeNumber": 3,
+     "title": "The Regatta",
+     "airDateUtc": "$iso-3369600",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 124,
+     "seriesId": 1,
+     "seasonNumber": 2,
+     "episodeNumber": 4,
+     "title": "Salt in the Wound",
+     "airDateUtc": "$iso-2764800",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 125,
+     "seriesId": 1,
+     "seasonNumber": 2,
+     "episodeNumber": 5,
+     "title": "Breakwater",
+     "airDateUtc": "$iso-2160000",
+     "hasFile": false,
+     "monitored": true
+    },
+    {
+     "id": 126,
+     "seriesId": 1,
+     "seasonNumber": 2,
+     "episodeNumber": 6,
+     "title": "Harbour Lights",
+     "airDateUtc": "$iso-1555200",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 127,
+     "seriesId": 1,
+     "seasonNumber": 2,
+     "episodeNumber": 7,
+     "title": "Mooring Lines",
+     "airDateUtc": "$iso-950400",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 128,
+     "seriesId": 1,
+     "seasonNumber": 2,
+     "episodeNumber": 8,
+     "title": "The Storm Glass",
+     "airDateUtc": "$iso-345600",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 129,
+     "seriesId": 1,
+     "seasonNumber": 2,
+     "episodeNumber": 9,
+     "title": "Slack Water",
+     "airDateUtc": "$iso+244800",
+     "hasFile": false,
+     "monitored": true
+    },
+    {
+     "id": 130,
+     "seriesId": 1,
+     "seasonNumber": 2,
+     "episodeNumber": 10,
+     "title": "High Tide",
+     "airDateUtc": "$iso+849600",
+     "hasFile": false,
+     "monitored": true
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/episode",
+   "query": {
+    "seriesId": 3
+   },
+   "json": [
+    {
+     "id": 301,
+     "seriesId": 3,
+     "seasonNumber": 1,
+     "episodeNumber": 1,
+     "title": "Pilot",
+     "airDateUtc": "$iso-4233600",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 302,
+     "seriesId": 3,
+     "seasonNumber": 1,
+     "episodeNumber": 2,
+     "title": "Ore",
+     "airDateUtc": "$iso-3628800",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 303,
+     "seriesId": 3,
+     "seasonNumber": 1,
+     "episodeNumber": 3,
+     "title": "The Assay Office",
+     "airDateUtc": "$iso-3024000",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 304,
+     "seriesId": 3,
+     "seasonNumber": 1,
+     "episodeNumber": 4,
+     "title": "Tailings",
+     "airDateUtc": "$iso-2419200",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 305,
+     "seriesId": 3,
+     "seasonNumber": 1,
+     "episodeNumber": 5,
+     "title": "Smelter",
+     "airDateUtc": "$iso-1814400",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 306,
+     "seriesId": 3,
+     "seasonNumber": 1,
+     "episodeNumber": 6,
+     "title": "Claim Jumpers",
+     "airDateUtc": "$iso-1209600",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 307,
+     "seriesId": 3,
+     "seasonNumber": 1,
+     "episodeNumber": 7,
+     "title": "Company Town",
+     "airDateUtc": "$iso-604800",
+     "hasFile": true,
+     "monitored": true
+    },
+    {
+     "id": 308,
+     "seriesId": 3,
+     "seasonNumber": 1,
+     "episodeNumber": 8,
+     "title": "Deep Seam",
+     "airDateUtc": "$iso+0",
+     "hasFile": false,
+     "monitored": true
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/episode",
+   "json": []
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/manualimport",
+   "query": {
+    "downloadId": "5A1F3C8E9B7D2E4F6A0B1C2D3E4F5A6B7C8D9E0F"
+   },
+   "json": [
+    {
+     "id": 1,
+     "path": "/downloads/tv/Night.Shift.at.Orbit.Station.S03E04.1080p.WEB.h264-DEMOGRP/Night.Shift.at.Orbit.Station.S03E04.1080p.WEB.h264-DEMOGRP.mkv",
+     "relativePath": "Night.Shift.at.Orbit.Station.S03E04.1080p.WEB.h264-DEMOGRP.mkv",
+     "folderName": "Night.Shift.at.Orbit.Station.S03E04.1080p.WEB.h264-DEMOGRP",
+     "name": "Night.Shift.at.Orbit.Station.S03E04.1080p.WEB.h264-DEMOGRP",
+     "size": 2576980377,
+     "series": {
+      "id": 4,
+      "title": "Night Shift at Orbit Station"
+     },
+     "seasonNumber": 3,
+     "episodes": [
+      {
+       "id": 412,
+       "seasonNumber": 3,
+       "episodeNumber": 4,
+       "title": "TBA"
+      }
+     ],
+     "releaseGroup": "DEMOGRP",
+     "quality": {
+      "quality": {
+       "id": 3,
+       "name": "WEBDL-1080p",
+       "source": "web",
+       "resolution": 1080,
+       "modifier": "none"
+      },
+      "revision": {
+       "version": 1,
+       "real": 0,
+       "isRepack": false
+      }
+     },
+     "languages": [
+      {
+       "id": 1,
+       "name": "English"
+      }
+     ],
+     "indexerFlags": 0,
+     "releaseType": "singleEpisode",
+     "downloadId": "5A1F3C8E9B7D2E4F6A0B1C2D3E4F5A6B7C8D9E0F",
+     "rejections": [
+      {
+       "reason": "Episode has a TBA title and recently aired",
+       "type": "permanent"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "path": "/downloads/tv/Night.Shift.at.Orbit.Station.S03E04.1080p.WEB.h264-DEMOGRP/sample.mkv",
+     "relativePath": "sample.mkv",
+     "name": "sample",
+     "size": 41000000,
+     "quality": {
+      "quality": {
+       "id": 3,
+       "name": "WEBDL-1080p",
+       "source": "web",
+       "resolution": 1080,
+       "modifier": "none"
+      },
+      "revision": {
+       "version": 1,
+       "real": 0,
+       "isRepack": false
+      }
+     },
+     "languages": [
+      {
+       "id": 1,
+       "name": "English"
+      }
+     ],
+     "indexerFlags": 0,
+     "downloadId": "5A1F3C8E9B7D2E4F6A0B1C2D3E4F5A6B7C8D9E0F",
+     "rejections": [
+      {
+       "reason": "Sample",
+       "type": "permanent"
+      },
+      {
+       "reason": "Unable to parse file",
+       "type": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/manualimport",
+   "json": []
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/release",
+   "json": [
+    {
+     "guid": "demo-release-the-quiet-harbor-s02e05-0",
+     "indexerId": 1,
+     "indexer": "Harbor Trackers (Prowlarr)",
+     "title": "The.Quiet.Harbor.S02E05.1080p.WEB.x264-DEMOGRP",
+     "size": 3328599654,
+     "seeders": 212,
+     "leechers": 30,
+     "protocol": "torrent",
+     "ageHours": 6,
+     "quality": {
+      "quality": {
+       "id": 3,
+       "name": "WEBDL-1080p",
+       "source": "web",
+       "resolution": 1080,
+       "modifier": "none"
+      },
+      "revision": {
+       "version": 1,
+       "real": 0,
+       "isRepack": false
+      }
+     },
+     "customFormatScore": 1250,
+     "rejected": false,
+     "rejections": []
+    },
+    {
+     "guid": "demo-release-the-quiet-harbor-s02e05-1",
+     "indexerId": 2,
+     "indexer": "Open Archive (Prowlarr)",
+     "title": "The.Quiet.Harbor.S02E05.1080p.BluRay.x264-EXAMPLE",
+     "size": 10093173145,
+     "seeders": 88,
+     "leechers": 12,
+     "protocol": "torrent",
+     "ageHours": 37,
+     "quality": {
+      "quality": {
+       "id": 4,
+       "name": "Bluray-1080p",
+       "source": "web",
+       "resolution": 1080,
+       "modifier": "none"
+      },
+      "revision": {
+       "version": 1,
+       "real": 0,
+       "isRepack": false
+      }
+     },
+     "customFormatScore": 1100,
+     "rejected": false,
+     "rejections": []
+    },
+    {
+     "guid": "demo-release-the-quiet-harbor-s02e05-2",
+     "indexerId": 3,
+     "indexer": "Fernway Usenet (Prowlarr)",
+     "title": "The.Quiet.Harbor.S02E05.2160p.WEB.x264-DEMOGRP",
+     "size": 15891378995,
+     "seeders": 41,
+     "leechers": 5,
+     "protocol": "torrent",
+     "ageHours": 68,
+     "quality": {
+      "quality": {
+       "id": 5,
+       "name": "WEBDL-2160p",
+       "source": "web",
+       "resolution": 2160,
+       "modifier": "none"
+      },
+      "revision": {
+       "version": 1,
+       "real": 0,
+       "isRepack": false
+      }
+     },
+     "customFormatScore": 900,
+     "rejected": true,
+     "rejections": [
+      "2160p is not wanted in profile"
+     ]
+    },
+    {
+     "guid": "demo-release-the-quiet-harbor-s02e05-3",
+     "indexerId": 1,
+     "indexer": "Harbor Trackers (Prowlarr)",
+     "title": "The.Quiet.Harbor.S02E05.720p.HDTV.x264-SAMPLE",
+     "size": 1288490188,
+     "seeders": 15,
+     "leechers": 2,
+     "protocol": "torrent",
+     "ageHours": 99,
+     "quality": {
+      "quality": {
+       "id": 6,
+       "name": "HDTV-720p",
+       "source": "web",
+       "resolution": 720,
+       "modifier": "none"
+      },
+      "revision": {
+       "version": 1,
+       "real": 0,
+       "isRepack": false
+      }
+     },
+     "customFormatScore": 0,
+     "rejected": false,
+     "rejections": []
+    },
+    {
+     "guid": "demo-release-the-quiet-harbor-s02e05-4",
+     "indexerId": 2,
+     "indexer": "Open Archive (Prowlarr)",
+     "title": "The.Quiet.Harbor.S02E05.1080p.WEB.x264-TESTRIP",
+     "size": 3113851289,
+     "seeders": 0,
+     "leechers": 0,
+     "protocol": "torrent",
+     "ageHours": 130,
+     "quality": {
+      "quality": {
+       "id": 7,
+       "name": "WEBDL-1080p",
+       "source": "web",
+       "resolution": 1080,
+       "modifier": "none"
+      },
+      "revision": {
+       "version": 1,
+       "real": 0,
+       "isRepack": false
+      }
+     },
+     "customFormatScore": 400,
+     "rejected": true,
+     "rejections": [
+      "No seeders"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v3/command",
+   "json": {
+    "id": 9100,
+    "name": "Demo",
+    "status": "queued",
+    "queued": "$iso"
+   }
+  }
+ ]
+}

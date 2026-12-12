@@ -1,0 +1,8 @@
+# representative, not recorded from the owner's unit: SG300-10PP, firmware 1.4.x layout per the Sx300 CLI guide 1.4
+# and public 1.4.11.5 captures. Placeholder names/MACs. Lines starting with "# " at the top are this header, not output.
+
+CPU utilization service is on.
+
+CPU utilization
+--------------------------------------------------
+five seconds: 9%; one minute: 6%; five minutes: 5%

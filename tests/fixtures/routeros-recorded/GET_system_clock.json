@@ -1,0 +1,8 @@
+{
+ "date": "2000-01-01",
+ "dst-active": "false",
+ "gmt-offset": "+00:00",
+ "time": "00:00:00",
+ "time-zone-autodetect": "true",
+ "time-zone-name": "Etc/UTC"
+}

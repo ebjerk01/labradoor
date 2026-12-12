@@ -1,0 +1,9 @@
+{
+ "brand": "sg300",
+ "device": "Cisco SG300-10PP",
+ "files": {},
+ "firmware": "1.4.11.5",
+ "note": "REPRESENTATIVE (synthetic): every file is laid out after the Sx300 CLI guide 1.4 and public 1.4.11.5 captures, not recorded from the owner's unit (see each file's '# ' header). Replace with `tools/record-fixtures sg300 ... --scrub` at bring-up (docs/sg300-bringup.md).",
+ "scrubbed": true,
+ "source": "synthetic"
+}

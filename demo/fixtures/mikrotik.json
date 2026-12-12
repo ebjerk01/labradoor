@@ -1,0 +1,953 @@
+{
+ "_about": "A 16-port PoE switch with 4 SFP+ cages as RouterOS 7's REST API answers (strings): one port at 100M, one PoE overload, a few idle ports, three VLANs. Invented.",
+ "config": {
+  "url": "https://switch.example.com",
+  "username": "demo",
+  "password": "demo",
+  "verify_tls": false
+ },
+ "settings": {
+  "object_id": "switch",
+  "ignore_ports": [
+   "ether8"
+  ]
+ },
+ "answers": [
+  {
+   "method": "GET",
+   "path": "/system/identity",
+   "json": {
+    "name": "core-switch"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/system/resource",
+   "json": {
+    "uptime": "3w2d4h12m9s",
+    "version": "7.19.4 (stable)",
+    "build-time": "2026-10-01 09:00:00",
+    "free-memory": "402653184",
+    "total-memory": "536870912",
+    "cpu": "ARMv7",
+    "cpu-count": "1",
+    "cpu-load": "7",
+    "free-hdd-space": "1048576",
+    "total-hdd-space": "16777216",
+    "architecture-name": "arm",
+    "board-name": "Demo Switch 16P-4S+",
+    "platform": "MikroTik"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/system/health",
+   "json": [
+    {
+     ".id": "*D",
+     "name": "cpu-temperature",
+     "value": "47",
+     "type": "C"
+    },
+    {
+     ".id": "*E",
+     "name": "board-temperature1",
+     "value": "39",
+     "type": "C"
+    },
+    {
+     ".id": "*F",
+     "name": "poe-out-consumption",
+     "value": "23.6",
+     "type": "W"
+    },
+    {
+     ".id": "*10",
+     "name": "fan-state",
+     "value": "ok",
+     "type": ""
+    },
+    {
+     ".id": "*11",
+     "name": "psu1-voltage",
+     "value": "53.4",
+     "type": "V"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/interface",
+   "json": [
+    {
+     ".id": "*1",
+     "name": "ether1",
+     "type": "ether",
+     "running": "true",
+     "disabled": "false",
+     "comment": "pve1 (uplink)",
+     "rx-byte": "22020000000",
+     "tx-byte": "7340000000",
+     "link-downs": "1",
+     "last-link-up-time": "2026-11-05 03:12:44"
+    },
+    {
+     ".id": "*2",
+     "name": "ether2",
+     "type": "ether",
+     "running": "true",
+     "disabled": "false",
+     "comment": "pve2",
+     "rx-byte": "29360000000",
+     "tx-byte": "9787666666",
+     "link-downs": "1",
+     "last-link-up-time": "2026-11-05 03:12:44"
+    },
+    {
+     ".id": "*3",
+     "name": "ether3",
+     "type": "ether",
+     "running": "true",
+     "disabled": "false",
+     "comment": "pbs",
+     "rx-byte": "36700000000",
+     "tx-byte": "12235333333",
+     "link-downs": "1",
+     "last-link-up-time": "2026-11-05 03:12:44"
+    },
+    {
+     ".id": "*4",
+     "name": "ether4",
+     "type": "ether",
+     "running": "true",
+     "disabled": "false",
+     "comment": "nas",
+     "rx-byte": "44040000000",
+     "tx-byte": "14683000000",
+     "link-downs": "1",
+     "last-link-up-time": "2026-11-05 03:12:44"
+    },
+    {
+     ".id": "*5",
+     "name": "ether5",
+     "type": "ether",
+     "running": "true",
+     "disabled": "false",
+     "comment": "ap-livingroom",
+     "rx-byte": "51380000000",
+     "tx-byte": "17130666666",
+     "link-downs": "1",
+     "last-link-up-time": "2026-11-05 03:12:44"
+    },
+    {
+     ".id": "*6",
+     "name": "ether6",
+     "type": "ether",
+     "running": "true",
+     "disabled": "false",
+     "comment": "ap-office",
+     "rx-byte": "58720000000",
+     "tx-byte": "19578333333",
+     "link-downs": "1",
+     "last-link-up-time": "2026-11-05 03:12:44"
+    },
+    {
+     ".id": "*7",
+     "name": "ether7",
+     "type": "ether",
+     "running": "true",
+     "disabled": "false",
+     "comment": "camera-door",
+     "rx-byte": "66060000000",
+     "tx-byte": "22026000000",
+     "link-downs": "2",
+     "last-link-up-time": "2026-11-05 03:12:44"
+    },
+    {
+     ".id": "*8",
+     "name": "ether8",
+     "type": "ether",
+     "running": "true",
+     "disabled": "false",
+     "comment": "printer",
+     "rx-byte": "73400000000",
+     "tx-byte": "24473666666",
+     "link-downs": "1",
+     "last-link-up-time": "2026-11-05 03:12:44"
+    },
+    {
+     ".id": "*9",
+     "name": "ether9",
+     "type": "ether",
+     "running": "true",
+     "disabled": "false",
+     "comment": "desk-left",
+     "rx-byte": "80740000000",
+     "tx-byte": "26921333333",
+     "link-downs": "1",
+     "last-link-up-time": "2026-11-05 03:12:44"
+    },
+    {
+     ".id": "*A",
+     "name": "ether10",
+     "type": "ether",
+     "running": "false",
+     "disabled": "false",
+     "comment": "desk-right",
+     "rx-byte": "0",
+     "tx-byte": "9000000",
+     "link-downs": "0",
+     "last-link-up-time": ""
+    },
+    {
+     ".id": "*B",
+     "name": "ether11",
+     "type": "ether",
+     "running": "true",
+     "disabled": "false",
+     "comment": "tv",
+     "rx-byte": "95420000000",
+     "tx-byte": "31816666666",
+     "link-downs": "1",
+     "last-link-up-time": "2026-11-05 03:12:44"
+    },
+    {
+     ".id": "*C",
+     "name": "ether12",
+     "type": "ether",
+     "running": "false",
+     "disabled": "false",
+     "rx-byte": "0",
+     "tx-byte": "11000000",
+     "link-downs": "0",
+     "last-link-up-time": ""
+    },
+    {
+     ".id": "*D",
+     "name": "ether13",
+     "type": "ether",
+     "running": "false",
+     "disabled": "false",
+     "rx-byte": "0",
+     "tx-byte": "12000000",
+     "link-downs": "0",
+     "last-link-up-time": ""
+    },
+    {
+     ".id": "*E",
+     "name": "ether14",
+     "type": "ether",
+     "running": "true",
+     "disabled": "false",
+     "comment": "lab-bench",
+     "rx-byte": "117440000000",
+     "tx-byte": "39159666666",
+     "link-downs": "1",
+     "last-link-up-time": "2026-11-05 03:12:44"
+    },
+    {
+     ".id": "*F",
+     "name": "ether15",
+     "type": "ether",
+     "running": "false",
+     "disabled": "false",
+     "rx-byte": "0",
+     "tx-byte": "14000000",
+     "link-downs": "0",
+     "last-link-up-time": ""
+    },
+    {
+     ".id": "*10",
+     "name": "ether16",
+     "type": "ether",
+     "running": "true",
+     "disabled": "false",
+     "comment": "doorbell",
+     "rx-byte": "132120000000",
+     "tx-byte": "44055000000",
+     "link-downs": "1",
+     "last-link-up-time": "2026-11-05 03:12:44"
+    },
+    {
+     ".id": "*11",
+     "name": "sfp-sfpplus1",
+     "type": "ether",
+     "running": "true",
+     "disabled": "false",
+     "comment": "router uplink 10G",
+     "rx-byte": "139460000000",
+     "tx-byte": "46502666666",
+     "link-downs": "1",
+     "last-link-up-time": "2026-11-05 03:12:44"
+    },
+    {
+     ".id": "*12",
+     "name": "sfp-sfpplus2",
+     "type": "ether",
+     "running": "true",
+     "disabled": "false",
+     "comment": "pve1 10G",
+     "rx-byte": "146800000000",
+     "tx-byte": "48950333333",
+     "link-downs": "1",
+     "last-link-up-time": "2026-11-05 03:12:44"
+    },
+    {
+     ".id": "*13",
+     "name": "sfp-sfpplus3",
+     "type": "ether",
+     "running": "false",
+     "disabled": "false",
+     "rx-byte": "0",
+     "tx-byte": "18000000",
+     "link-downs": "0",
+     "last-link-up-time": ""
+    },
+    {
+     ".id": "*14",
+     "name": "sfp-sfpplus4",
+     "type": "ether",
+     "running": "false",
+     "disabled": "false",
+     "rx-byte": "0",
+     "tx-byte": "19000000",
+     "link-downs": "0",
+     "last-link-up-time": ""
+    },
+    {
+     ".id": "*20",
+     "name": "bridge",
+     "type": "bridge",
+     "running": "true",
+     "disabled": "false",
+     "rx-byte": "0",
+     "tx-byte": "0",
+     "link-downs": "0"
+    },
+    {
+     ".id": "*21",
+     "name": "vlan20-iot",
+     "type": "vlan",
+     "running": "true",
+     "disabled": "false",
+     "rx-byte": "0",
+     "tx-byte": "0",
+     "link-downs": "0"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/interface/ethernet",
+   "json": [
+    {
+     ".id": "*1",
+     "name": "ether1",
+     "rx-fcs-error": "0",
+     "rx-error-events": "0",
+     "tx-drop": "214"
+    },
+    {
+     ".id": "*2",
+     "name": "ether2",
+     "rx-fcs-error": "0",
+     "rx-error-events": "0",
+     "tx-drop": "0"
+    },
+    {
+     ".id": "*3",
+     "name": "ether3",
+     "rx-fcs-error": "0",
+     "rx-error-events": "0",
+     "tx-drop": "0"
+    },
+    {
+     ".id": "*4",
+     "name": "ether4",
+     "rx-fcs-error": "0",
+     "rx-error-events": "0",
+     "tx-drop": "0"
+    },
+    {
+     ".id": "*5",
+     "name": "ether5",
+     "rx-fcs-error": "0",
+     "rx-error-events": "0",
+     "tx-drop": "0"
+    },
+    {
+     ".id": "*6",
+     "name": "ether6",
+     "rx-fcs-error": "0",
+     "rx-error-events": "0",
+     "tx-drop": "0"
+    },
+    {
+     ".id": "*7",
+     "name": "ether7",
+     "rx-fcs-error": "0",
+     "rx-error-events": "0",
+     "tx-drop": "0"
+    },
+    {
+     ".id": "*8",
+     "name": "ether8",
+     "rx-fcs-error": "17",
+     "rx-error-events": "0",
+     "tx-drop": "0"
+    },
+    {
+     ".id": "*9",
+     "name": "ether9",
+     "rx-fcs-error": "0",
+     "rx-error-events": "0",
+     "tx-drop": "0"
+    },
+    {
+     ".id": "*A",
+     "name": "ether10",
+     "rx-fcs-error": "0",
+     "rx-error-events": "0",
+     "tx-drop": "0"
+    },
+    {
+     ".id": "*B",
+     "name": "ether11",
+     "rx-fcs-error": "0",
+     "rx-error-events": "0",
+     "tx-drop": "0"
+    },
+    {
+     ".id": "*C",
+     "name": "ether12",
+     "rx-fcs-error": "0",
+     "rx-error-events": "0",
+     "tx-drop": "0"
+    },
+    {
+     ".id": "*D",
+     "name": "ether13",
+     "rx-fcs-error": "0",
+     "rx-error-events": "0",
+     "tx-drop": "0"
+    },
+    {
+     ".id": "*E",
+     "name": "ether14",
+     "rx-fcs-error": "0",
+     "rx-error-events": "0",
+     "tx-drop": "0"
+    },
+    {
+     ".id": "*F",
+     "name": "ether15",
+     "rx-fcs-error": "0",
+     "rx-error-events": "0",
+     "tx-drop": "0"
+    },
+    {
+     ".id": "*10",
+     "name": "ether16",
+     "rx-fcs-error": "0",
+     "rx-error-events": "0",
+     "tx-drop": "0"
+    },
+    {
+     ".id": "*11",
+     "name": "sfp-sfpplus1",
+     "rx-fcs-error": "0",
+     "rx-error-events": "0",
+     "tx-drop": "0"
+    },
+    {
+     ".id": "*12",
+     "name": "sfp-sfpplus2",
+     "rx-fcs-error": "0",
+     "rx-error-events": "0",
+     "tx-drop": "0"
+    },
+    {
+     ".id": "*13",
+     "name": "sfp-sfpplus3",
+     "rx-fcs-error": "0",
+     "rx-error-events": "0",
+     "tx-drop": "0"
+    },
+    {
+     ".id": "*14",
+     "name": "sfp-sfpplus4",
+     "rx-fcs-error": "0",
+     "rx-error-events": "0",
+     "tx-drop": "0"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/interface/ethernet/poe",
+   "json": [
+    {
+     ".id": "*1",
+     "name": "ether1",
+     "poe-out": "off",
+     "poe-priority": "10"
+    },
+    {
+     ".id": "*2",
+     "name": "ether2",
+     "poe-out": "off",
+     "poe-priority": "10"
+    },
+    {
+     ".id": "*3",
+     "name": "ether3",
+     "poe-out": "off",
+     "poe-priority": "10"
+    },
+    {
+     ".id": "*4",
+     "name": "ether4",
+     "poe-out": "off",
+     "poe-priority": "10"
+    },
+    {
+     ".id": "*5",
+     "name": "ether5",
+     "poe-out": "auto-on",
+     "poe-priority": "10"
+    },
+    {
+     ".id": "*6",
+     "name": "ether6",
+     "poe-out": "auto-on",
+     "poe-priority": "10"
+    },
+    {
+     ".id": "*7",
+     "name": "ether7",
+     "poe-out": "auto-on",
+     "poe-priority": "10"
+    },
+    {
+     ".id": "*8",
+     "name": "ether8",
+     "poe-out": "off",
+     "poe-priority": "10"
+    },
+    {
+     ".id": "*9",
+     "name": "ether9",
+     "poe-out": "off",
+     "poe-priority": "10"
+    },
+    {
+     ".id": "*10",
+     "name": "ether10",
+     "poe-out": "off",
+     "poe-priority": "10"
+    },
+    {
+     ".id": "*11",
+     "name": "ether11",
+     "poe-out": "off",
+     "poe-priority": "10"
+    },
+    {
+     ".id": "*12",
+     "name": "ether12",
+     "poe-out": "off",
+     "poe-priority": "10"
+    },
+    {
+     ".id": "*13",
+     "name": "ether13",
+     "poe-out": "off",
+     "poe-priority": "10"
+    },
+    {
+     ".id": "*14",
+     "name": "ether14",
+     "poe-out": "auto-on",
+     "poe-priority": "10"
+    },
+    {
+     ".id": "*15",
+     "name": "ether15",
+     "poe-out": "off",
+     "poe-priority": "10"
+    },
+    {
+     ".id": "*16",
+     "name": "ether16",
+     "poe-out": "auto-on",
+     "poe-priority": "10"
+    }
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/interface/ethernet/monitor",
+   "json": [
+    {
+     "name": "ether1",
+     "status": "link-ok",
+     "rate": "1Gbps",
+     "full-duplex": "true"
+    },
+    {
+     "name": "ether2",
+     "status": "link-ok",
+     "rate": "1Gbps",
+     "full-duplex": "true"
+    },
+    {
+     "name": "ether3",
+     "status": "link-ok",
+     "rate": "1Gbps",
+     "full-duplex": "true"
+    },
+    {
+     "name": "ether4",
+     "status": "link-ok",
+     "rate": "1Gbps",
+     "full-duplex": "true"
+    },
+    {
+     "name": "ether5",
+     "status": "link-ok",
+     "rate": "1Gbps",
+     "full-duplex": "true"
+    },
+    {
+     "name": "ether6",
+     "status": "link-ok",
+     "rate": "1Gbps",
+     "full-duplex": "true"
+    },
+    {
+     "name": "ether7",
+     "status": "link-ok",
+     "rate": "100Mbps",
+     "full-duplex": "true"
+    },
+    {
+     "name": "ether8",
+     "status": "link-ok",
+     "rate": "100Mbps",
+     "full-duplex": "true"
+    },
+    {
+     "name": "ether9",
+     "status": "link-ok",
+     "rate": "1Gbps",
+     "full-duplex": "true"
+    },
+    {
+     "name": "ether10",
+     "status": "no-link"
+    },
+    {
+     "name": "ether11",
+     "status": "link-ok",
+     "rate": "1Gbps",
+     "full-duplex": "true"
+    },
+    {
+     "name": "ether12",
+     "status": "no-link"
+    },
+    {
+     "name": "ether13",
+     "status": "no-link"
+    },
+    {
+     "name": "ether14",
+     "status": "link-ok",
+     "rate": "1Gbps",
+     "full-duplex": "true"
+    },
+    {
+     "name": "ether15",
+     "status": "no-link"
+    },
+    {
+     "name": "ether16",
+     "status": "link-ok",
+     "rate": "100Mbps",
+     "full-duplex": "true"
+    },
+    {
+     "name": "sfp-sfpplus1",
+     "status": "link-ok",
+     "rate": "10Gbps",
+     "full-duplex": "true"
+    },
+    {
+     "name": "sfp-sfpplus2",
+     "status": "link-ok",
+     "rate": "10Gbps",
+     "full-duplex": "true"
+    },
+    {
+     "name": "sfp-sfpplus3",
+     "status": "no-link"
+    },
+    {
+     "name": "sfp-sfpplus4",
+     "status": "no-link"
+    }
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/interface/ethernet/poe/monitor",
+   "json": [
+    {
+     "name": "ether1",
+     "poe-out": "off",
+     "poe-out-status": "waiting-for-load"
+    },
+    {
+     "name": "ether2",
+     "poe-out": "off",
+     "poe-out-status": "waiting-for-load"
+    },
+    {
+     "name": "ether3",
+     "poe-out": "off",
+     "poe-out-status": "waiting-for-load"
+    },
+    {
+     "name": "ether4",
+     "poe-out": "off",
+     "poe-out-status": "waiting-for-load"
+    },
+    {
+     "name": "ether5",
+     "poe-out": "auto-on",
+     "poe-out-status": "powered-on",
+     "poe-out-voltage": "53.1",
+     "poe-out-current": "112",
+     "poe-out-power": "5.9"
+    },
+    {
+     "name": "ether6",
+     "poe-out": "auto-on",
+     "poe-out-status": "powered-on",
+     "poe-out-voltage": "53.1",
+     "poe-out-current": "112",
+     "poe-out-power": "5.9"
+    },
+    {
+     "name": "ether7",
+     "poe-out": "auto-on",
+     "poe-out-status": "powered-on",
+     "poe-out-voltage": "53.1",
+     "poe-out-current": "112",
+     "poe-out-power": "5.9"
+    },
+    {
+     "name": "ether8",
+     "poe-out": "off",
+     "poe-out-status": "waiting-for-load"
+    },
+    {
+     "name": "ether9",
+     "poe-out": "off",
+     "poe-out-status": "waiting-for-load"
+    },
+    {
+     "name": "ether10",
+     "poe-out": "off",
+     "poe-out-status": "waiting-for-load"
+    },
+    {
+     "name": "ether11",
+     "poe-out": "off",
+     "poe-out-status": "waiting-for-load"
+    },
+    {
+     "name": "ether12",
+     "poe-out": "off",
+     "poe-out-status": "waiting-for-load"
+    },
+    {
+     "name": "ether13",
+     "poe-out": "off",
+     "poe-out-status": "waiting-for-load"
+    },
+    {
+     "name": "ether14",
+     "poe-out": "auto-on",
+     "poe-out-status": "short-circuit"
+    },
+    {
+     "name": "ether15",
+     "poe-out": "off",
+     "poe-out-status": "waiting-for-load"
+    },
+    {
+     "name": "ether16",
+     "poe-out": "auto-on",
+     "poe-out-status": "overload"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/interface/bridge/vlan",
+   "json": [
+    {
+     ".id": "*1",
+     "bridge": "bridge",
+     "vlan-ids": "1",
+     "current-tagged": "",
+     "current-untagged": "bridge,ether2,ether3,ether4,ether8,ether9,ether11,ether14",
+     "disabled": "false"
+    },
+    {
+     ".id": "*2",
+     "bridge": "bridge",
+     "vlan-ids": "20",
+     "current-tagged": "bridge,sfp-sfpplus1,ether5,ether6",
+     "current-untagged": "ether7,ether16",
+     "disabled": "false"
+    },
+    {
+     ".id": "*3",
+     "bridge": "bridge",
+     "vlan-ids": "30-31",
+     "current-tagged": "bridge,sfp-sfpplus1,sfp-sfpplus2,ether1",
+     "current-untagged": "",
+     "disabled": "false"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/interface/bridge/port",
+   "json": [
+    {
+     ".id": "*1",
+     "bridge": "bridge",
+     "interface": "ether1",
+     "pvid": "1"
+    },
+    {
+     ".id": "*2",
+     "bridge": "bridge",
+     "interface": "ether2",
+     "pvid": "1"
+    },
+    {
+     ".id": "*3",
+     "bridge": "bridge",
+     "interface": "ether3",
+     "pvid": "1"
+    },
+    {
+     ".id": "*4",
+     "bridge": "bridge",
+     "interface": "ether4",
+     "pvid": "1"
+    },
+    {
+     ".id": "*5",
+     "bridge": "bridge",
+     "interface": "ether5",
+     "pvid": "1"
+    },
+    {
+     ".id": "*6",
+     "bridge": "bridge",
+     "interface": "ether6",
+     "pvid": "1"
+    },
+    {
+     ".id": "*7",
+     "bridge": "bridge",
+     "interface": "ether7",
+     "pvid": "20"
+    },
+    {
+     ".id": "*8",
+     "bridge": "bridge",
+     "interface": "ether8",
+     "pvid": "1"
+    },
+    {
+     ".id": "*9",
+     "bridge": "bridge",
+     "interface": "ether9",
+     "pvid": "1"
+    },
+    {
+     ".id": "*10",
+     "bridge": "bridge",
+     "interface": "ether10",
+     "pvid": "1"
+    },
+    {
+     ".id": "*11",
+     "bridge": "bridge",
+     "interface": "ether11",
+     "pvid": "1"
+    },
+    {
+     ".id": "*12",
+     "bridge": "bridge",
+     "interface": "ether12",
+     "pvid": "1"
+    },
+    {
+     ".id": "*13",
+     "bridge": "bridge",
+     "interface": "ether13",
+     "pvid": "1"
+    },
+    {
+     ".id": "*14",
+     "bridge": "bridge",
+     "interface": "ether14",
+     "pvid": "1"
+    },
+    {
+     ".id": "*15",
+     "bridge": "bridge",
+     "interface": "ether15",
+     "pvid": "1"
+    },
+    {
+     ".id": "*16",
+     "bridge": "bridge",
+     "interface": "ether16",
+     "pvid": "20"
+    },
+    {
+     ".id": "*17",
+     "bridge": "bridge",
+     "interface": "sfp-sfpplus1",
+     "pvid": "1"
+    },
+    {
+     ".id": "*18",
+     "bridge": "bridge",
+     "interface": "sfp-sfpplus2",
+     "pvid": "1"
+    },
+    {
+     ".id": "*19",
+     "bridge": "bridge",
+     "interface": "sfp-sfpplus3",
+     "pvid": "1"
+    },
+    {
+     ".id": "*20",
+     "bridge": "bridge",
+     "interface": "sfp-sfpplus4",
+     "pvid": "1"
+    }
+   ]
+  }
+ ]
+}

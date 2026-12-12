@@ -1,0 +1,13 @@
+# representative, not recorded from the owner's unit: SG300-10PP, firmware 1.4.x layout per the Sx300 CLI guide 1.4
+# and public 1.4.11.5 captures. Placeholder names/MACs. Lines starting with "# " at the top are this header, not output.
+
+  Port         Power Limit (W) Power (W)   Voltage (V) Current (mA)
+-------------- --------------- ----------- ----------- ------------
+gi1            30.0            0.0         0.0         0
+gi2            30.0            7.1         53.8        132
+gi3            15.4            3.9         53.8        72
+gi4            30.0            0.0         0.0         0
+gi5            30.0            0.0         0.0         0
+gi6            30.0            0.0         0.0         0
+gi7            30.0            0.0         0.0         0
+gi8            30.0            0.0         0.0         0

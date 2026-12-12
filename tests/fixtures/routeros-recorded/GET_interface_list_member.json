@@ -1,0 +1,198 @@
+[
+ {
+  ".id": "*1",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether1",
+  "list": "WAN"
+ },
+ {
+  ".id": "*2",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether2",
+  "list": "LAN"
+ },
+ {
+  ".id": "*3",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether3",
+  "list": "LAN"
+ },
+ {
+  ".id": "*4",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether4",
+  "list": "LAN"
+ },
+ {
+  ".id": "*5",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether5",
+  "list": "LAN"
+ },
+ {
+  ".id": "*6",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether6",
+  "list": "LAN"
+ },
+ {
+  ".id": "*7",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether7",
+  "list": "LAN"
+ },
+ {
+  ".id": "*8",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether8",
+  "list": "LAN"
+ },
+ {
+  ".id": "*9",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether9",
+  "list": "LAN"
+ },
+ {
+  ".id": "*A",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether10",
+  "list": "LAN"
+ },
+ {
+  ".id": "*B",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether11",
+  "list": "LAN"
+ },
+ {
+  ".id": "*C",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether12",
+  "list": "LAN"
+ },
+ {
+  ".id": "*D",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether13",
+  "list": "LAN"
+ },
+ {
+  ".id": "*E",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether14",
+  "list": "LAN"
+ },
+ {
+  ".id": "*F",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether15",
+  "list": "LAN"
+ },
+ {
+  ".id": "*10",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether16",
+  "list": "LAN"
+ },
+ {
+  ".id": "*11",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether17",
+  "list": "LAN"
+ },
+ {
+  ".id": "*12",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether18",
+  "list": "LAN"
+ },
+ {
+  ".id": "*13",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether19",
+  "list": "LAN"
+ },
+ {
+  ".id": "*14",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether20",
+  "list": "LAN"
+ },
+ {
+  ".id": "*15",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether21",
+  "list": "LAN"
+ },
+ {
+  ".id": "*16",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether22",
+  "list": "LAN"
+ },
+ {
+  ".id": "*17",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether23",
+  "list": "LAN"
+ },
+ {
+  ".id": "*18",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "ether24",
+  "list": "LAN"
+ },
+ {
+  ".id": "*19",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "sfp-sfpplus1",
+  "list": "LAN"
+ },
+ {
+  ".id": "*1A",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "sfp-sfpplus2",
+  "list": "LAN"
+ },
+ {
+  ".id": "*1B",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "sfp-sfpplus3",
+  "list": "LAN"
+ },
+ {
+  ".id": "*1C",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "sfp-sfpplus4",
+  "list": "LAN"
+ }
+]

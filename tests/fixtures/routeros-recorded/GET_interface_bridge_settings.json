@@ -1,0 +1,11 @@
+{
+ "allow-fast-path": "true",
+ "bridge-fast-forward-bytes": "0",
+ "bridge-fast-forward-packets": "0",
+ "bridge-fast-path-active": "true",
+ "bridge-fast-path-bytes": "561963296",
+ "bridge-fast-path-packets": "6017379",
+ "use-ip-firewall": "false",
+ "use-ip-firewall-for-pppoe": "false",
+ "use-ip-firewall-for-vlan": "false"
+}

@@ -1,0 +1,17 @@
+[
+ {
+  ".id": "*1",
+  "add-default-route": "yes",
+  "allow-reconfigure": "false",
+  "check-gateway": "none",
+  "default-route-distance": "1",
+  "default-route-tables": "default",
+  "dhcp-options": "hostname,clientid",
+  "disabled": "true",
+  "dynamic": "false",
+  "interface": "bridge-2",
+  "status": "stopped",
+  "use-peer-dns": "true",
+  "use-peer-ntp": "true"
+ }
+]

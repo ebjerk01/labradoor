@@ -1,0 +1,22 @@
+# representative, not recorded from the owner's unit: SG300-10PP, firmware 1.4.x layout per the Sx300 CLI guide 1.4
+# and public 1.4.11.5 captures. Placeholder names/MACs. Lines starting with "# " at the top are this header, not output.
+Power Limit Mode: Port Limit
+Usage threshold: 95%
+Traps: Disable
+Inrush Test: Enable
+
+Unit  Power  Nominal Power  Consumed Power  PoE    Legacy
+                                            Mode   Mode
+----  -----  -------------  --------------  -----  -------
+ 1     On     62 Watts       11 Watts (17%)  AT     Disable
+
+  Port      Powered Device    State   Status      Priority   Class
+--------  ------------------  ------  ----------  --------  -------
+gi1                           Auto    Searching   low       N/A
+gi2       ap office           Auto    On          high      class4
+gi3                           Auto    On          low       class2
+gi4                           Auto    Searching   low       N/A
+gi5                           Auto    Searching   low       N/A
+gi6                           Never   Off         low       N/A
+gi7                           Auto    Searching   low       N/A
+gi8                           Auto    Searching   low       N/A

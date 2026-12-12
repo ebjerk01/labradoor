@@ -1,0 +1,1614 @@
+{
+ "_about": "Authentik through the authentik connector: people, groups (one superuser group, one on the protect list, one with RBAC roles), five apps, events. The connector marks protected users/groups/apps with lab_protected. All data fictional.",
+ "config": {
+  "url": "https://sso.example.com",
+  "token": "demo",
+  "verify_tls": true,
+  "protected_users": [],
+  "protected_groups": [
+   "homelab-admins"
+  ],
+  "protected_apps": [
+   "lab"
+  ],
+  "recovery_email_stage": "00000000-0000-4000-b000-000000000001",
+  "recovery_hours": 24
+ },
+ "settings": {
+  "events": 60
+ },
+ "answers": [
+  {
+   "method": "GET",
+   "path": "/api/lab/status",
+   "json": {
+    "connector": "authentik",
+    "you": "demo-owner",
+    "role": "owner",
+    "self": 7,
+    "email_recovery": true,
+    "recovery_hours": 24,
+    "deletes": false,
+    "protected": {
+     "users": [],
+     "groups": [
+      "homelab-admins"
+     ],
+     "apps": [
+      "lab"
+     ]
+    },
+    "rules": [
+     "lab's own service account",
+     "superusers and superuser groups",
+     "service accounts",
+     "users and groups with RBAC roles",
+     "groups below a protected group",
+     "the protect lists"
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/lab/apps",
+   "json": {
+    "apps": [
+     {
+      "pk": "00000000-0000-4000-9000-000000000001",
+      "slug": "lab",
+      "name": "Lab",
+      "group": "",
+      "provider": 1,
+      "launch_url": "https://lab.example.com/",
+      "meta_launch_url": "",
+      "meta_description": "",
+      "meta_publisher": "",
+      "policy_engine_mode": "any",
+      "open_in_new_tab": false,
+      "provider_obj": {
+       "pk": 1,
+       "name": "lab",
+       "component": "ak-provider-oauth2-form",
+       "verbose_name": "OAuth2/OpenID Provider"
+      },
+      "lab_protected": "on the protect list"
+     },
+     {
+      "pk": "00000000-0000-4000-9000-000000000002",
+      "slug": "media",
+      "name": "Media server",
+      "group": "",
+      "provider": 2,
+      "launch_url": "https://media.example.com/",
+      "meta_launch_url": "",
+      "meta_description": "",
+      "meta_publisher": "",
+      "policy_engine_mode": "any",
+      "open_in_new_tab": false,
+      "provider_obj": {
+       "pk": 2,
+       "name": "media",
+       "component": "ak-provider-oauth2-form",
+       "verbose_name": "OAuth2/OpenID Provider"
+      },
+      "lab_protected": null
+     },
+     {
+      "pk": "00000000-0000-4000-9000-000000000003",
+      "slug": "wiki",
+      "name": "Wiki",
+      "group": "",
+      "provider": 3,
+      "launch_url": "https://wiki.example.com/",
+      "meta_launch_url": "",
+      "meta_description": "",
+      "meta_publisher": "",
+      "policy_engine_mode": "any",
+      "open_in_new_tab": false,
+      "provider_obj": {
+       "pk": 3,
+       "name": "wiki",
+       "component": "ak-provider-proxy-form",
+       "verbose_name": "Proxy Provider"
+      },
+      "lab_protected": null
+     },
+     {
+      "pk": "00000000-0000-4000-9000-000000000004",
+      "slug": "notes",
+      "name": "Notes",
+      "group": "",
+      "provider": 4,
+      "launch_url": "https://notes.example.com/",
+      "meta_launch_url": "",
+      "meta_description": "",
+      "meta_publisher": "",
+      "policy_engine_mode": "any",
+      "open_in_new_tab": false,
+      "provider_obj": {
+       "pk": 4,
+       "name": "notes",
+       "component": "ak-provider-oauth2-form",
+       "verbose_name": "OAuth2/OpenID Provider"
+      },
+      "lab_protected": null
+     },
+     {
+      "pk": "00000000-0000-4000-9000-000000000005",
+      "slug": "status",
+      "name": "Status page",
+      "group": "",
+      "provider": 5,
+      "launch_url": "https://status.example.com/",
+      "meta_launch_url": "",
+      "meta_description": "",
+      "meta_publisher": "",
+      "policy_engine_mode": "any",
+      "open_in_new_tab": false,
+      "provider_obj": {
+       "pk": 5,
+       "name": "status",
+       "component": "ak-provider-oauth2-form",
+       "verbose_name": "OAuth2/OpenID Provider"
+      },
+      "lab_protected": null
+     }
+    ],
+    "providers": [
+     {
+      "pk": 1,
+      "name": "lab",
+      "component": "ak-provider-oauth2-form",
+      "verbose_name": "OAuth2/OpenID Provider",
+      "assigned_application_slug": "lab",
+      "assigned_application_name": "Lab",
+      "assigned_backchannel_application_slug": ""
+     },
+     {
+      "pk": 2,
+      "name": "media",
+      "component": "ak-provider-oauth2-form",
+      "verbose_name": "OAuth2/OpenID Provider",
+      "assigned_application_slug": "media",
+      "assigned_application_name": "Media server",
+      "assigned_backchannel_application_slug": ""
+     },
+     {
+      "pk": 3,
+      "name": "wiki",
+      "component": "ak-provider-proxy-form",
+      "verbose_name": "Proxy Provider",
+      "assigned_application_slug": "wiki",
+      "assigned_application_name": "Wiki",
+      "assigned_backchannel_application_slug": ""
+     },
+     {
+      "pk": 4,
+      "name": "notes",
+      "component": "ak-provider-oauth2-form",
+      "verbose_name": "OAuth2/OpenID Provider",
+      "assigned_application_slug": "notes",
+      "assigned_application_name": "Notes",
+      "assigned_backchannel_application_slug": ""
+     },
+     {
+      "pk": 5,
+      "name": "status",
+      "component": "ak-provider-oauth2-form",
+      "verbose_name": "OAuth2/OpenID Provider",
+      "assigned_application_slug": "status",
+      "assigned_application_name": "Status page",
+      "assigned_backchannel_application_slug": ""
+     },
+     {
+      "pk": 9,
+      "name": "ldap",
+      "component": "ak-provider-ldap-form",
+      "verbose_name": "LDAP Provider",
+      "assigned_application_slug": null,
+      "assigned_application_name": null,
+      "assigned_backchannel_application_slug": ""
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/users",
+   "json": {
+    "pagination": {
+     "next": 0,
+     "previous": 0,
+     "count": 8,
+     "current": 1,
+     "total_pages": 1,
+     "start_index": 1,
+     "end_index": 8
+    },
+    "results": [
+     {
+      "pk": 1,
+      "username": "akadmin",
+      "name": "authentik Default Admin",
+      "is_active": false,
+      "last_login": null,
+      "date_joined": "$iso-15552000",
+      "is_superuser": true,
+      "groups": [
+       "00000000-0000-4000-8000-000000000001"
+      ],
+      "groups_obj": [
+       {
+        "pk": "00000000-0000-4000-8000-000000000001",
+        "num_pk": 1,
+        "name": "authentik Admins",
+        "is_superuser": true,
+        "attributes": {}
+       }
+      ],
+      "roles": [],
+      "email": "akadmin@example.com",
+      "avatar": "",
+      "attributes": {},
+      "uid": "demo-uid-1",
+      "path": "users",
+      "type": "internal",
+      "uuid": "00000000-0000-4000-d000-000000000001",
+      "password_change_date": "$iso-2592000",
+      "lab_protected": "superuser"
+     },
+     {
+      "pk": 2,
+      "username": "alex",
+      "name": "Alex Admin",
+      "is_active": true,
+      "last_login": "$iso-1800",
+      "date_joined": "$iso-15552000",
+      "is_superuser": true,
+      "groups": [
+       "00000000-0000-4000-8000-000000000001",
+       "00000000-0000-4000-8000-000000000002",
+       "00000000-0000-4000-8000-000000000003"
+      ],
+      "groups_obj": [
+       {
+        "pk": "00000000-0000-4000-8000-000000000001",
+        "num_pk": 1,
+        "name": "authentik Admins",
+        "is_superuser": true,
+        "attributes": {}
+       },
+       {
+        "pk": "00000000-0000-4000-8000-000000000002",
+        "num_pk": 2,
+        "name": "homelab-admins",
+        "is_superuser": false,
+        "attributes": {}
+       },
+       {
+        "pk": "00000000-0000-4000-8000-000000000003",
+        "num_pk": 3,
+        "name": "lab-owners",
+        "is_superuser": false,
+        "attributes": {}
+       }
+      ],
+      "roles": [],
+      "email": "alex@example.com",
+      "avatar": "",
+      "attributes": {},
+      "uid": "demo-uid-2",
+      "path": "users",
+      "type": "internal",
+      "uuid": "00000000-0000-4000-d000-000000000002",
+      "password_change_date": "$iso-2592000",
+      "lab_protected": "superuser"
+     },
+     {
+      "pk": 3,
+      "username": "robin",
+      "name": "Robin Ops",
+      "is_active": true,
+      "last_login": "$iso-7200",
+      "date_joined": "$iso-15552000",
+      "is_superuser": false,
+      "groups": [
+       "00000000-0000-4000-8000-000000000002",
+       "00000000-0000-4000-8000-000000000004",
+       "00000000-0000-4000-8000-000000000005"
+      ],
+      "groups_obj": [
+       {
+        "pk": "00000000-0000-4000-8000-000000000002",
+        "num_pk": 2,
+        "name": "homelab-admins",
+        "is_superuser": false,
+        "attributes": {}
+       },
+       {
+        "pk": "00000000-0000-4000-8000-000000000004",
+        "num_pk": 4,
+        "name": "lab-admins",
+        "is_superuser": false,
+        "attributes": {}
+       },
+       {
+        "pk": "00000000-0000-4000-8000-000000000005",
+        "num_pk": 5,
+        "name": "media-users",
+        "is_superuser": false,
+        "attributes": {}
+       }
+      ],
+      "roles": [],
+      "email": "robin@example.com",
+      "avatar": "",
+      "attributes": {},
+      "uid": "demo-uid-3",
+      "path": "users",
+      "type": "internal",
+      "uuid": "00000000-0000-4000-d000-000000000003",
+      "password_change_date": "$iso-2592000",
+      "lab_protected": null
+     },
+     {
+      "pk": 4,
+      "username": "sam.lee",
+      "name": "Sam Lee",
+      "is_active": true,
+      "last_login": "$iso-86400",
+      "date_joined": "$iso-15552000",
+      "is_superuser": false,
+      "groups": [
+       "00000000-0000-4000-8000-000000000005",
+       "00000000-0000-4000-8000-000000000006"
+      ],
+      "groups_obj": [
+       {
+        "pk": "00000000-0000-4000-8000-000000000005",
+        "num_pk": 5,
+        "name": "media-users",
+        "is_superuser": false,
+        "attributes": {}
+       },
+       {
+        "pk": "00000000-0000-4000-8000-000000000006",
+        "num_pk": 6,
+        "name": "wiki-users",
+        "is_superuser": false,
+        "attributes": {}
+       }
+      ],
+      "roles": [],
+      "email": "sam.lee@example.com",
+      "avatar": "",
+      "attributes": {},
+      "uid": "demo-uid-4",
+      "path": "users",
+      "type": "internal",
+      "uuid": "00000000-0000-4000-d000-000000000004",
+      "password_change_date": "$iso-2592000",
+      "lab_protected": null
+     },
+     {
+      "pk": 5,
+      "username": "kim.park",
+      "name": "Kim Park",
+      "is_active": true,
+      "last_login": "$iso-259200",
+      "date_joined": "$iso-15552000",
+      "is_superuser": false,
+      "groups": [
+       "00000000-0000-4000-8000-000000000005",
+       "00000000-0000-4000-8000-000000000007"
+      ],
+      "groups_obj": [
+       {
+        "pk": "00000000-0000-4000-8000-000000000005",
+        "num_pk": 5,
+        "name": "media-users",
+        "is_superuser": false,
+        "attributes": {}
+       },
+       {
+        "pk": "00000000-0000-4000-8000-000000000007",
+        "num_pk": 7,
+        "name": "notes-users",
+        "is_superuser": false,
+        "attributes": {}
+       }
+      ],
+      "roles": [],
+      "email": "kim.park@example.com",
+      "avatar": "",
+      "attributes": {},
+      "uid": "demo-uid-5",
+      "path": "users",
+      "type": "internal",
+      "uuid": "00000000-0000-4000-d000-000000000005",
+      "password_change_date": "$iso-2592000",
+      "lab_protected": null
+     },
+     {
+      "pk": 6,
+      "username": "jo.guest",
+      "name": "Jo Guest",
+      "is_active": false,
+      "last_login": null,
+      "date_joined": "$iso-15552000",
+      "is_superuser": false,
+      "groups": [
+       "00000000-0000-4000-8000-000000000006"
+      ],
+      "groups_obj": [
+       {
+        "pk": "00000000-0000-4000-8000-000000000006",
+        "num_pk": 6,
+        "name": "wiki-users",
+        "is_superuser": false,
+        "attributes": {}
+       }
+      ],
+      "roles": [],
+      "email": "jo.guest@example.com",
+      "avatar": "",
+      "attributes": {},
+      "uid": "demo-uid-6",
+      "path": "users",
+      "type": "internal",
+      "uuid": "00000000-0000-4000-d000-000000000006",
+      "password_change_date": "$iso-2592000",
+      "lab_protected": null
+     },
+     {
+      "pk": 7,
+      "username": "lab-gateway",
+      "name": "lab-gateway",
+      "is_active": true,
+      "last_login": "$iso-60",
+      "date_joined": "$iso-15552000",
+      "is_superuser": false,
+      "groups": [
+       "00000000-0000-4000-8000-000000000008"
+      ],
+      "groups_obj": [
+       {
+        "pk": "00000000-0000-4000-8000-000000000008",
+        "num_pk": 8,
+        "name": "lab-gateway-role",
+        "is_superuser": false,
+        "attributes": {}
+       }
+      ],
+      "roles": [],
+      "email": "",
+      "avatar": "",
+      "attributes": {},
+      "uid": "demo-uid-7",
+      "path": "service-accounts",
+      "type": "service_account",
+      "uuid": "00000000-0000-4000-d000-000000000007",
+      "password_change_date": "$iso-2592000",
+      "lab_protected": "lab's own service account"
+     },
+     {
+      "pk": 8,
+      "username": "ak-outpost-embedded",
+      "name": "Outpost",
+      "is_active": true,
+      "last_login": null,
+      "date_joined": "$iso-15552000",
+      "is_superuser": false,
+      "groups": [],
+      "groups_obj": [],
+      "roles": [],
+      "email": "",
+      "avatar": "",
+      "attributes": {},
+      "uid": "demo-uid-8",
+      "path": "outposts",
+      "type": "internal_service_account",
+      "uuid": "00000000-0000-4000-d000-000000000008",
+      "password_change_date": "$iso-2592000",
+      "lab_protected": "service account"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/users/1",
+   "json": {
+    "pk": 1,
+    "username": "akadmin",
+    "name": "authentik Default Admin",
+    "is_active": false,
+    "last_login": null,
+    "date_joined": "$iso-15552000",
+    "is_superuser": true,
+    "groups": [
+     "00000000-0000-4000-8000-000000000001"
+    ],
+    "groups_obj": [
+     {
+      "pk": "00000000-0000-4000-8000-000000000001",
+      "num_pk": 1,
+      "name": "authentik Admins",
+      "is_superuser": true,
+      "attributes": {}
+     }
+    ],
+    "roles": [],
+    "email": "akadmin@example.com",
+    "avatar": "",
+    "attributes": {},
+    "uid": "demo-uid-1",
+    "path": "users",
+    "type": "internal",
+    "uuid": "00000000-0000-4000-d000-000000000001",
+    "password_change_date": "$iso-2592000",
+    "lab_protected": "superuser"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/users/2",
+   "json": {
+    "pk": 2,
+    "username": "alex",
+    "name": "Alex Admin",
+    "is_active": true,
+    "last_login": "$iso-1800",
+    "date_joined": "$iso-15552000",
+    "is_superuser": true,
+    "groups": [
+     "00000000-0000-4000-8000-000000000001",
+     "00000000-0000-4000-8000-000000000002",
+     "00000000-0000-4000-8000-000000000003"
+    ],
+    "groups_obj": [
+     {
+      "pk": "00000000-0000-4000-8000-000000000001",
+      "num_pk": 1,
+      "name": "authentik Admins",
+      "is_superuser": true,
+      "attributes": {}
+     },
+     {
+      "pk": "00000000-0000-4000-8000-000000000002",
+      "num_pk": 2,
+      "name": "homelab-admins",
+      "is_superuser": false,
+      "attributes": {}
+     },
+     {
+      "pk": "00000000-0000-4000-8000-000000000003",
+      "num_pk": 3,
+      "name": "lab-owners",
+      "is_superuser": false,
+      "attributes": {}
+     }
+    ],
+    "roles": [],
+    "email": "alex@example.com",
+    "avatar": "",
+    "attributes": {},
+    "uid": "demo-uid-2",
+    "path": "users",
+    "type": "internal",
+    "uuid": "00000000-0000-4000-d000-000000000002",
+    "password_change_date": "$iso-2592000",
+    "lab_protected": "superuser"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/users/3",
+   "json": {
+    "pk": 3,
+    "username": "robin",
+    "name": "Robin Ops",
+    "is_active": true,
+    "last_login": "$iso-7200",
+    "date_joined": "$iso-15552000",
+    "is_superuser": false,
+    "groups": [
+     "00000000-0000-4000-8000-000000000002",
+     "00000000-0000-4000-8000-000000000004",
+     "00000000-0000-4000-8000-000000000005"
+    ],
+    "groups_obj": [
+     {
+      "pk": "00000000-0000-4000-8000-000000000002",
+      "num_pk": 2,
+      "name": "homelab-admins",
+      "is_superuser": false,
+      "attributes": {}
+     },
+     {
+      "pk": "00000000-0000-4000-8000-000000000004",
+      "num_pk": 4,
+      "name": "lab-admins",
+      "is_superuser": false,
+      "attributes": {}
+     },
+     {
+      "pk": "00000000-0000-4000-8000-000000000005",
+      "num_pk": 5,
+      "name": "media-users",
+      "is_superuser": false,
+      "attributes": {}
+     }
+    ],
+    "roles": [],
+    "email": "robin@example.com",
+    "avatar": "",
+    "attributes": {},
+    "uid": "demo-uid-3",
+    "path": "users",
+    "type": "internal",
+    "uuid": "00000000-0000-4000-d000-000000000003",
+    "password_change_date": "$iso-2592000",
+    "lab_protected": null
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/users/4",
+   "json": {
+    "pk": 4,
+    "username": "sam.lee",
+    "name": "Sam Lee",
+    "is_active": true,
+    "last_login": "$iso-86400",
+    "date_joined": "$iso-15552000",
+    "is_superuser": false,
+    "groups": [
+     "00000000-0000-4000-8000-000000000005",
+     "00000000-0000-4000-8000-000000000006"
+    ],
+    "groups_obj": [
+     {
+      "pk": "00000000-0000-4000-8000-000000000005",
+      "num_pk": 5,
+      "name": "media-users",
+      "is_superuser": false,
+      "attributes": {}
+     },
+     {
+      "pk": "00000000-0000-4000-8000-000000000006",
+      "num_pk": 6,
+      "name": "wiki-users",
+      "is_superuser": false,
+      "attributes": {}
+     }
+    ],
+    "roles": [],
+    "email": "sam.lee@example.com",
+    "avatar": "",
+    "attributes": {},
+    "uid": "demo-uid-4",
+    "path": "users",
+    "type": "internal",
+    "uuid": "00000000-0000-4000-d000-000000000004",
+    "password_change_date": "$iso-2592000",
+    "lab_protected": null
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/users/5",
+   "json": {
+    "pk": 5,
+    "username": "kim.park",
+    "name": "Kim Park",
+    "is_active": true,
+    "last_login": "$iso-259200",
+    "date_joined": "$iso-15552000",
+    "is_superuser": false,
+    "groups": [
+     "00000000-0000-4000-8000-000000000005",
+     "00000000-0000-4000-8000-000000000007"
+    ],
+    "groups_obj": [
+     {
+      "pk": "00000000-0000-4000-8000-000000000005",
+      "num_pk": 5,
+      "name": "media-users",
+      "is_superuser": false,
+      "attributes": {}
+     },
+     {
+      "pk": "00000000-0000-4000-8000-000000000007",
+      "num_pk": 7,
+      "name": "notes-users",
+      "is_superuser": false,
+      "attributes": {}
+     }
+    ],
+    "roles": [],
+    "email": "kim.park@example.com",
+    "avatar": "",
+    "attributes": {},
+    "uid": "demo-uid-5",
+    "path": "users",
+    "type": "internal",
+    "uuid": "00000000-0000-4000-d000-000000000005",
+    "password_change_date": "$iso-2592000",
+    "lab_protected": null
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/users/6",
+   "json": {
+    "pk": 6,
+    "username": "jo.guest",
+    "name": "Jo Guest",
+    "is_active": false,
+    "last_login": null,
+    "date_joined": "$iso-15552000",
+    "is_superuser": false,
+    "groups": [
+     "00000000-0000-4000-8000-000000000006"
+    ],
+    "groups_obj": [
+     {
+      "pk": "00000000-0000-4000-8000-000000000006",
+      "num_pk": 6,
+      "name": "wiki-users",
+      "is_superuser": false,
+      "attributes": {}
+     }
+    ],
+    "roles": [],
+    "email": "jo.guest@example.com",
+    "avatar": "",
+    "attributes": {},
+    "uid": "demo-uid-6",
+    "path": "users",
+    "type": "internal",
+    "uuid": "00000000-0000-4000-d000-000000000006",
+    "password_change_date": "$iso-2592000",
+    "lab_protected": null
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/users/7",
+   "json": {
+    "pk": 7,
+    "username": "lab-gateway",
+    "name": "lab-gateway",
+    "is_active": true,
+    "last_login": "$iso-60",
+    "date_joined": "$iso-15552000",
+    "is_superuser": false,
+    "groups": [
+     "00000000-0000-4000-8000-000000000008"
+    ],
+    "groups_obj": [
+     {
+      "pk": "00000000-0000-4000-8000-000000000008",
+      "num_pk": 8,
+      "name": "lab-gateway-role",
+      "is_superuser": false,
+      "attributes": {}
+     }
+    ],
+    "roles": [],
+    "email": "",
+    "avatar": "",
+    "attributes": {},
+    "uid": "demo-uid-7",
+    "path": "service-accounts",
+    "type": "service_account",
+    "uuid": "00000000-0000-4000-d000-000000000007",
+    "password_change_date": "$iso-2592000",
+    "lab_protected": "lab's own service account"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/users/8",
+   "json": {
+    "pk": 8,
+    "username": "ak-outpost-embedded",
+    "name": "Outpost",
+    "is_active": true,
+    "last_login": null,
+    "date_joined": "$iso-15552000",
+    "is_superuser": false,
+    "groups": [],
+    "groups_obj": [],
+    "roles": [],
+    "email": "",
+    "avatar": "",
+    "attributes": {},
+    "uid": "demo-uid-8",
+    "path": "outposts",
+    "type": "internal_service_account",
+    "uuid": "00000000-0000-4000-d000-000000000008",
+    "password_change_date": "$iso-2592000",
+    "lab_protected": "service account"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/groups",
+   "json": {
+    "pagination": {
+     "next": 0,
+     "previous": 0,
+     "count": 8,
+     "current": 1,
+     "total_pages": 1,
+     "start_index": 1,
+     "end_index": 8
+    },
+    "results": [
+     {
+      "pk": "00000000-0000-4000-8000-000000000001",
+      "num_pk": 1,
+      "name": "authentik Admins",
+      "is_superuser": true,
+      "parents": [],
+      "parents_obj": [],
+      "users": [
+       1,
+       2
+      ],
+      "attributes": {},
+      "roles": [],
+      "roles_obj": [],
+      "children": [],
+      "children_obj": [],
+      "lab_protected": "superuser group"
+     },
+     {
+      "pk": "00000000-0000-4000-8000-000000000002",
+      "num_pk": 2,
+      "name": "homelab-admins",
+      "is_superuser": false,
+      "parents": [],
+      "parents_obj": [],
+      "users": [
+       2,
+       3
+      ],
+      "attributes": {},
+      "roles": [],
+      "roles_obj": [],
+      "children": [],
+      "children_obj": [],
+      "lab_protected": "on the protect list"
+     },
+     {
+      "pk": "00000000-0000-4000-8000-000000000003",
+      "num_pk": 3,
+      "name": "lab-owners",
+      "is_superuser": false,
+      "parents": [],
+      "parents_obj": [],
+      "users": [
+       2
+      ],
+      "attributes": {},
+      "roles": [],
+      "roles_obj": [],
+      "children": [],
+      "children_obj": [],
+      "lab_protected": null
+     },
+     {
+      "pk": "00000000-0000-4000-8000-000000000004",
+      "num_pk": 4,
+      "name": "lab-admins",
+      "is_superuser": false,
+      "parents": [],
+      "parents_obj": [],
+      "users": [
+       3
+      ],
+      "attributes": {},
+      "roles": [],
+      "roles_obj": [],
+      "children": [],
+      "children_obj": [],
+      "lab_protected": null
+     },
+     {
+      "pk": "00000000-0000-4000-8000-000000000005",
+      "num_pk": 5,
+      "name": "media-users",
+      "is_superuser": false,
+      "parents": [],
+      "parents_obj": [],
+      "users": [
+       3,
+       4,
+       5
+      ],
+      "attributes": {},
+      "roles": [],
+      "roles_obj": [],
+      "children": [],
+      "children_obj": [],
+      "lab_protected": null
+     },
+     {
+      "pk": "00000000-0000-4000-8000-000000000006",
+      "num_pk": 6,
+      "name": "wiki-users",
+      "is_superuser": false,
+      "parents": [],
+      "parents_obj": [],
+      "users": [
+       4,
+       6
+      ],
+      "attributes": {},
+      "roles": [],
+      "roles_obj": [],
+      "children": [],
+      "children_obj": [],
+      "lab_protected": null
+     },
+     {
+      "pk": "00000000-0000-4000-8000-000000000007",
+      "num_pk": 7,
+      "name": "notes-users",
+      "is_superuser": false,
+      "parents": [],
+      "parents_obj": [],
+      "users": [
+       5
+      ],
+      "attributes": {},
+      "roles": [],
+      "roles_obj": [],
+      "children": [],
+      "children_obj": [],
+      "lab_protected": null
+     },
+     {
+      "pk": "00000000-0000-4000-8000-000000000008",
+      "num_pk": 8,
+      "name": "lab-gateway-role",
+      "is_superuser": false,
+      "parents": [],
+      "parents_obj": [],
+      "users": [
+       7
+      ],
+      "attributes": {},
+      "roles": [
+       "00000000-0000-4000-c000-000000000001"
+      ],
+      "roles_obj": [],
+      "children": [],
+      "children_obj": [],
+      "lab_protected": "carries RBAC roles"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/groups/00000000-0000-4000-8000-000000000001",
+   "json": {
+    "pk": "00000000-0000-4000-8000-000000000001",
+    "num_pk": 1,
+    "name": "authentik Admins",
+    "is_superuser": true,
+    "parents": [],
+    "parents_obj": [],
+    "users": [
+     1,
+     2
+    ],
+    "attributes": {},
+    "roles": [],
+    "roles_obj": [],
+    "children": [],
+    "children_obj": [],
+    "lab_protected": "superuser group"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/groups/00000000-0000-4000-8000-000000000002",
+   "json": {
+    "pk": "00000000-0000-4000-8000-000000000002",
+    "num_pk": 2,
+    "name": "homelab-admins",
+    "is_superuser": false,
+    "parents": [],
+    "parents_obj": [],
+    "users": [
+     2,
+     3
+    ],
+    "attributes": {},
+    "roles": [],
+    "roles_obj": [],
+    "children": [],
+    "children_obj": [],
+    "lab_protected": "on the protect list"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/groups/00000000-0000-4000-8000-000000000003",
+   "json": {
+    "pk": "00000000-0000-4000-8000-000000000003",
+    "num_pk": 3,
+    "name": "lab-owners",
+    "is_superuser": false,
+    "parents": [],
+    "parents_obj": [],
+    "users": [
+     2
+    ],
+    "attributes": {},
+    "roles": [],
+    "roles_obj": [],
+    "children": [],
+    "children_obj": [],
+    "lab_protected": null
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/groups/00000000-0000-4000-8000-000000000004",
+   "json": {
+    "pk": "00000000-0000-4000-8000-000000000004",
+    "num_pk": 4,
+    "name": "lab-admins",
+    "is_superuser": false,
+    "parents": [],
+    "parents_obj": [],
+    "users": [
+     3
+    ],
+    "attributes": {},
+    "roles": [],
+    "roles_obj": [],
+    "children": [],
+    "children_obj": [],
+    "lab_protected": null
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/groups/00000000-0000-4000-8000-000000000005",
+   "json": {
+    "pk": "00000000-0000-4000-8000-000000000005",
+    "num_pk": 5,
+    "name": "media-users",
+    "is_superuser": false,
+    "parents": [],
+    "parents_obj": [],
+    "users": [
+     3,
+     4,
+     5
+    ],
+    "attributes": {},
+    "roles": [],
+    "roles_obj": [],
+    "children": [],
+    "children_obj": [],
+    "lab_protected": null
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/groups/00000000-0000-4000-8000-000000000006",
+   "json": {
+    "pk": "00000000-0000-4000-8000-000000000006",
+    "num_pk": 6,
+    "name": "wiki-users",
+    "is_superuser": false,
+    "parents": [],
+    "parents_obj": [],
+    "users": [
+     4,
+     6
+    ],
+    "attributes": {},
+    "roles": [],
+    "roles_obj": [],
+    "children": [],
+    "children_obj": [],
+    "lab_protected": null
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/groups/00000000-0000-4000-8000-000000000007",
+   "json": {
+    "pk": "00000000-0000-4000-8000-000000000007",
+    "num_pk": 7,
+    "name": "notes-users",
+    "is_superuser": false,
+    "parents": [],
+    "parents_obj": [],
+    "users": [
+     5
+    ],
+    "attributes": {},
+    "roles": [],
+    "roles_obj": [],
+    "children": [],
+    "children_obj": [],
+    "lab_protected": null
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/groups/00000000-0000-4000-8000-000000000008",
+   "json": {
+    "pk": "00000000-0000-4000-8000-000000000008",
+    "num_pk": 8,
+    "name": "lab-gateway-role",
+    "is_superuser": false,
+    "parents": [],
+    "parents_obj": [],
+    "users": [
+     7
+    ],
+    "attributes": {},
+    "roles": [
+     "00000000-0000-4000-c000-000000000001"
+    ],
+    "roles_obj": [],
+    "children": [],
+    "children_obj": [],
+    "lab_protected": "carries RBAC roles"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/applications/lab",
+   "json": {
+    "pk": "00000000-0000-4000-9000-000000000001",
+    "slug": "lab",
+    "name": "Lab",
+    "group": "",
+    "provider": 1,
+    "launch_url": "https://lab.example.com/",
+    "meta_launch_url": "",
+    "meta_description": "",
+    "meta_publisher": "",
+    "policy_engine_mode": "any",
+    "open_in_new_tab": false,
+    "provider_obj": {
+     "pk": 1,
+     "name": "lab",
+     "component": "ak-provider-oauth2-form",
+     "verbose_name": "OAuth2/OpenID Provider"
+    },
+    "lab_protected": "on the protect list"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/applications/media",
+   "json": {
+    "pk": "00000000-0000-4000-9000-000000000002",
+    "slug": "media",
+    "name": "Media server",
+    "group": "",
+    "provider": 2,
+    "launch_url": "https://media.example.com/",
+    "meta_launch_url": "",
+    "meta_description": "",
+    "meta_publisher": "",
+    "policy_engine_mode": "any",
+    "open_in_new_tab": false,
+    "provider_obj": {
+     "pk": 2,
+     "name": "media",
+     "component": "ak-provider-oauth2-form",
+     "verbose_name": "OAuth2/OpenID Provider"
+    },
+    "lab_protected": null
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/applications/wiki",
+   "json": {
+    "pk": "00000000-0000-4000-9000-000000000003",
+    "slug": "wiki",
+    "name": "Wiki",
+    "group": "",
+    "provider": 3,
+    "launch_url": "https://wiki.example.com/",
+    "meta_launch_url": "",
+    "meta_description": "",
+    "meta_publisher": "",
+    "policy_engine_mode": "any",
+    "open_in_new_tab": false,
+    "provider_obj": {
+     "pk": 3,
+     "name": "wiki",
+     "component": "ak-provider-proxy-form",
+     "verbose_name": "Proxy Provider"
+    },
+    "lab_protected": null
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/applications/notes",
+   "json": {
+    "pk": "00000000-0000-4000-9000-000000000004",
+    "slug": "notes",
+    "name": "Notes",
+    "group": "",
+    "provider": 4,
+    "launch_url": "https://notes.example.com/",
+    "meta_launch_url": "",
+    "meta_description": "",
+    "meta_publisher": "",
+    "policy_engine_mode": "any",
+    "open_in_new_tab": false,
+    "provider_obj": {
+     "pk": 4,
+     "name": "notes",
+     "component": "ak-provider-oauth2-form",
+     "verbose_name": "OAuth2/OpenID Provider"
+    },
+    "lab_protected": null
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/core/applications/status",
+   "json": {
+    "pk": "00000000-0000-4000-9000-000000000005",
+    "slug": "status",
+    "name": "Status page",
+    "group": "",
+    "provider": 5,
+    "launch_url": "https://status.example.com/",
+    "meta_launch_url": "",
+    "meta_description": "",
+    "meta_publisher": "",
+    "policy_engine_mode": "any",
+    "open_in_new_tab": false,
+    "provider_obj": {
+     "pk": 5,
+     "name": "status",
+     "component": "ak-provider-oauth2-form",
+     "verbose_name": "OAuth2/OpenID Provider"
+    },
+    "lab_protected": null
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/policies/bindings",
+   "json": {
+    "pagination": {
+     "next": 0,
+     "previous": 0,
+     "count": 5,
+     "current": 1,
+     "total_pages": 1,
+     "start_index": 1,
+     "end_index": 5
+    },
+    "results": [
+     {
+      "pk": "00000000-0000-4000-a000-000000000001",
+      "target": "00000000-0000-4000-9000-000000000002",
+      "group": "00000000-0000-4000-8000-000000000005",
+      "user": null,
+      "policy": null,
+      "order": 0,
+      "enabled": true,
+      "negate": false,
+      "timeout": 30,
+      "group_obj": {
+       "pk": "00000000-0000-4000-8000-000000000005",
+       "name": "media-users"
+      }
+     },
+     {
+      "pk": "00000000-0000-4000-a000-000000000002",
+      "target": "00000000-0000-4000-9000-000000000002",
+      "group": "00000000-0000-4000-8000-000000000003",
+      "user": null,
+      "policy": null,
+      "order": 10,
+      "enabled": true,
+      "negate": false,
+      "timeout": 30,
+      "group_obj": {
+       "pk": "00000000-0000-4000-8000-000000000003",
+       "name": "lab-owners"
+      }
+     },
+     {
+      "pk": "00000000-0000-4000-a000-000000000003",
+      "target": "00000000-0000-4000-9000-000000000003",
+      "group": "00000000-0000-4000-8000-000000000006",
+      "user": null,
+      "policy": null,
+      "order": 0,
+      "enabled": true,
+      "negate": false,
+      "timeout": 30,
+      "group_obj": {
+       "pk": "00000000-0000-4000-8000-000000000006",
+       "name": "wiki-users"
+      }
+     },
+     {
+      "pk": "00000000-0000-4000-a000-000000000004",
+      "target": "00000000-0000-4000-9000-000000000004",
+      "group": "00000000-0000-4000-8000-000000000007",
+      "user": null,
+      "policy": null,
+      "order": 0,
+      "enabled": true,
+      "negate": false,
+      "timeout": 30,
+      "group_obj": {
+       "pk": "00000000-0000-4000-8000-000000000007",
+       "name": "notes-users"
+      }
+     },
+     {
+      "pk": "00000000-0000-4000-a000-000000000005",
+      "target": "00000000-0000-4000-9000-000000000004",
+      "group": "00000000-0000-4000-8000-000000000002",
+      "user": null,
+      "policy": null,
+      "order": 10,
+      "enabled": true,
+      "negate": false,
+      "timeout": 30,
+      "group_obj": {
+       "pk": "00000000-0000-4000-8000-000000000002",
+       "name": "homelab-admins"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/events/events",
+   "json": {
+    "pagination": {
+     "next": 0,
+     "previous": 0,
+     "count": 10,
+     "current": 1,
+     "total_pages": 1,
+     "start_index": 1,
+     "end_index": 10
+    },
+    "results": [
+     {
+      "pk": "00000000-0000-4000-e000-000000000000",
+      "action": "login",
+      "app": "authentik.events.signals",
+      "user": {
+       "pk": 2,
+       "username": "alex",
+       "email": "alex@example.com"
+      },
+      "context": {
+       "authorized_application": {
+        "slug": "media",
+        "name": "media"
+       }
+      },
+      "client_ip": "192.0.2.20",
+      "created": "$iso-300",
+      "expires": "$iso+31536000",
+      "brand": {
+       "name": "Demo"
+      }
+     },
+     {
+      "pk": "00000000-0000-4000-e000-000000000001",
+      "action": "login",
+      "app": "authentik.events.signals",
+      "user": {
+       "pk": 3,
+       "username": "robin",
+       "email": "robin@example.com"
+      },
+      "context": {
+       "authorized_application": {
+        "slug": "wiki",
+        "name": "wiki"
+       }
+      },
+      "client_ip": "192.0.2.21",
+      "created": "$iso-900",
+      "expires": "$iso+31536000",
+      "brand": {
+       "name": "Demo"
+      }
+     },
+     {
+      "pk": "00000000-0000-4000-e000-000000000002",
+      "action": "login_failed",
+      "app": "authentik.events.signals",
+      "user": {
+       "pk": 4,
+       "username": "sam.lee",
+       "email": "sam.lee@example.com"
+      },
+      "context": {},
+      "client_ip": "192.0.2.22",
+      "created": "$iso-1500",
+      "expires": "$iso+31536000",
+      "brand": {
+       "name": "Demo"
+      }
+     },
+     {
+      "pk": "00000000-0000-4000-e000-000000000003",
+      "action": "login",
+      "app": "authentik.events.signals",
+      "user": {
+       "pk": 4,
+       "username": "sam.lee",
+       "email": "sam.lee@example.com"
+      },
+      "context": {
+       "authorized_application": {
+        "slug": "media",
+        "name": "media"
+       }
+      },
+      "client_ip": "192.0.2.23",
+      "created": "$iso-1560",
+      "expires": "$iso+31536000",
+      "brand": {
+       "name": "Demo"
+      }
+     },
+     {
+      "pk": "00000000-0000-4000-e000-000000000004",
+      "action": "authorize_application",
+      "app": "authentik.core",
+      "user": {
+       "pk": 5,
+       "username": "kim.park",
+       "email": "kim.park@example.com"
+      },
+      "context": {
+       "authorized_application": {
+        "slug": "notes",
+        "name": "notes"
+       }
+      },
+      "client_ip": "192.0.2.24",
+      "created": "$iso-4000",
+      "expires": "$iso+31536000",
+      "brand": {
+       "name": "Demo"
+      }
+     },
+     {
+      "pk": "00000000-0000-4000-e000-000000000005",
+      "action": "model_updated",
+      "app": "authentik.core",
+      "user": {
+       "pk": 2,
+       "username": "alex",
+       "email": "alex@example.com"
+      },
+      "context": {},
+      "client_ip": "192.0.2.25",
+      "created": "$iso-7200",
+      "expires": "$iso+31536000",
+      "brand": {
+       "name": "Demo"
+      }
+     },
+     {
+      "pk": "00000000-0000-4000-e000-000000000006",
+      "action": "logout",
+      "app": "authentik.core",
+      "user": {
+       "pk": 3,
+       "username": "robin",
+       "email": "robin@example.com"
+      },
+      "context": {},
+      "client_ip": "192.0.2.26",
+      "created": "$iso-9000",
+      "expires": "$iso+31536000",
+      "brand": {
+       "name": "Demo"
+      }
+     },
+     {
+      "pk": "00000000-0000-4000-e000-000000000007",
+      "action": "login_failed",
+      "app": "authentik.events.signals",
+      "user": {
+       "username": "AnonymousUser",
+       "pk": 0
+      },
+      "context": {
+       "username": "unknown-user"
+      },
+      "client_ip": "192.0.2.27",
+      "created": "$iso-12000",
+      "expires": "$iso+31536000",
+      "brand": {
+       "name": "Demo"
+      }
+     },
+     {
+      "pk": "00000000-0000-4000-e000-000000000008",
+      "action": "password_set",
+      "app": "authentik.core",
+      "user": {
+       "pk": 5,
+       "username": "kim.park",
+       "email": "kim.park@example.com"
+      },
+      "context": {},
+      "client_ip": "192.0.2.28",
+      "created": "$iso-50000",
+      "expires": "$iso+31536000",
+      "brand": {
+       "name": "Demo"
+      }
+     },
+     {
+      "pk": "00000000-0000-4000-e000-000000000009",
+      "action": "login",
+      "app": "authentik.events.signals",
+      "user": {
+       "pk": 5,
+       "username": "kim.park",
+       "email": "kim.park@example.com"
+      },
+      "context": {
+       "authorized_application": {
+        "slug": "notes",
+        "name": "notes"
+       }
+      },
+      "client_ip": "192.0.2.29",
+      "created": "$iso-50100",
+      "expires": "$iso+31536000",
+      "brand": {
+       "name": "Demo"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/v3/core/users/*/recovery",
+   "json": {
+    "link": "https://sso.example.com/if/flow/recovery/?token=demo-not-a-real-token",
+    "hours": 24
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/v3/core/users/*/recovery_email",
+   "json": {
+    "sent": true,
+    "to": "someone@example.com",
+    "hours": 24
+   }
+  }
+ ]
+}

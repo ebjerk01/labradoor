@@ -1,0 +1,10 @@
+# representative, not recorded from the owner's unit: SG300-10PP, firmware 1.4.x layout per the Sx300 CLI guide 1.4
+# and public 1.4.11.5 captures. Placeholder names/MACs. Lines starting with "# " at the top are this header, not output.
+
+System capability supported: R - Router, B - Bridge, T - Telephone, C - DOCSIS Cable
+Device, W - WLAN Access Point, P - Repeater, S - Station, O - Other
+
+  Port      Device ID          Port ID        System Name   Capabilities  TTL
+--------- ----------------- ----------------- ------------- ------------ -----
+gi1       02:00:00:00:00:10 ether7            sw-core       B, R         104
+gi2       00:00:5e:00:53:21 00:00:5e:00:53:21 ap-office     B, W         118

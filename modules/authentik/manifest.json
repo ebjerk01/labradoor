@@ -1,0 +1,324 @@
+{
+  "manifest": 2,
+  "id": "authentik",
+  "name": "Authentik",
+  "version": "3.0.0",
+  "kind": "community",
+  "category": "identity",
+  "icon": "shield",
+  "description": "Users, groups, app access and events in Authentik, through a connector that refuses changes to protected accounts and groups. Reading: admin. Every change: owner only (identity).",
+  "config": {
+    "fields": [
+      {
+        "key": "url",
+        "type": "url",
+        "label": "Authentik URL",
+        "required": true,
+        "placeholder": "http://authentik.example:9000",
+        "help": "Where the gateway reaches Authentik (the server's own port, not the public SSO address, is fine)."
+      },
+      {
+        "key": "token",
+        "type": "secret",
+        "label": "API token",
+        "required": true,
+        "help": "Token (intent API) of a dedicated service account with an RBAC role that may view users, groups, applications, providers, policy bindings and events, change users and groups, add/remove group members, reset passwords and add/delete policy bindings. Not a superuser. The account itself is always protected."
+      },
+      {
+        "key": "verify_tls",
+        "type": "bool",
+        "label": "Verify TLS certificate",
+        "default": true
+      },
+      {
+        "key": "protected_users",
+        "type": "list",
+        "label": "Protected users",
+        "default": [],
+        "help": "usernames lab may never change (no deactivate, recovery, password or group change). Always protected anyway: lab's own service account, superusers, service accounts and users with RBAC roles."
+      },
+      {
+        "key": "protected_groups",
+        "type": "list",
+        "label": "Protected groups",
+        "default": [],
+        "help": "group names whose members and app access lab may never change (groups below them too). Always protected anyway: superuser groups and groups with RBAC roles."
+      },
+      {
+        "key": "protected_apps",
+        "type": "list",
+        "label": "Protected applications",
+        "default": [],
+        "help": "application slugs whose access (group bindings) lab may never change, e.g. the app lab itself signs in with"
+      },
+      {
+        "key": "recovery_email_stage",
+        "type": "text",
+        "label": "Recovery e-mail stage",
+        "placeholder": "uuid of an e-mail stage",
+        "help": "optional: an Authentik e-mail stage (Flows → Stages) used to send recovery links by e-mail; empty = recovery links only"
+      },
+      {
+        "key": "recovery_hours",
+        "type": "int",
+        "label": "Recovery link valid (hours)",
+        "default": 24,
+        "min": 1,
+        "max": 168
+      }
+    ],
+    "validate": {
+      "method": "POST",
+      "path": "/api/_validate"
+    }
+  },
+  "backend": {
+    "url": "http://127.0.0.1:8123",
+    "health": "/healthz",
+    "timeout": 30
+  },
+  "access": {
+    "roles": [
+      "owner",
+      "admin"
+    ],
+    "groups": []
+  },
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/lab/status"
+    },
+    {
+      "method": "GET",
+      "path": "/api/lab/apps"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v3/core/users"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v3/core/users/*"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v3/core/groups"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v3/core/groups/*"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v3/core/applications/*"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v3/policies/bindings"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v3/events/events"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/core/users",
+      "owner_only": true,
+      "label": "create user",
+      "query_keys": [],
+      "body_schema": {
+        "type": "object",
+        "keys": {
+          "username": {
+            "type": "string",
+            "max": 150
+          },
+          "name": {
+            "type": "string",
+            "max": 256
+          },
+          "email": {
+            "type": "string",
+            "max": 254
+          },
+          "groups": {
+            "type": "list",
+            "max": 20,
+            "items": {
+              "type": "string",
+              "max": 36
+            }
+          }
+        },
+        "required": [
+          "username"
+        ]
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v3/core/users/*",
+      "owner_only": true,
+      "label": "edit user",
+      "query_keys": [],
+      "body_schema": {
+        "type": "object",
+        "keys": {
+          "is_active": "bool",
+          "name": {
+            "type": "string",
+            "max": 256
+          },
+          "email": {
+            "type": "string",
+            "max": 254
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/core/users/*/recovery",
+      "owner_only": true,
+      "label": "recovery link",
+      "query_keys": [],
+      "secret": true,
+      "body_schema": {
+        "type": "object",
+        "keys": {}
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/core/users/*/recovery_email",
+      "owner_only": true,
+      "label": "recovery e-mail",
+      "query_keys": [],
+      "body_schema": {
+        "type": "object",
+        "keys": {}
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/core/users/*/set_password",
+      "owner_only": true,
+      "label": "set password",
+      "query_keys": [],
+      "secret": true,
+      "body_schema": {
+        "type": "object",
+        "keys": {
+          "password": {
+            "type": "string",
+            "max": 256
+          }
+        },
+        "required": [
+          "password"
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/core/groups",
+      "owner_only": true,
+      "label": "create group",
+      "query_keys": [],
+      "body_schema": {
+        "type": "object",
+        "keys": {
+          "name": {
+            "type": "string",
+            "max": 80
+          }
+        },
+        "required": [
+          "name"
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/core/groups/*/add_user",
+      "owner_only": true,
+      "label": "add to group",
+      "query_keys": [],
+      "body_schema": {
+        "type": "object",
+        "keys": {
+          "pk": {
+            "type": "int",
+            "min": 1
+          }
+        },
+        "required": [
+          "pk"
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/core/groups/*/remove_user",
+      "owner_only": true,
+      "label": "remove from group",
+      "query_keys": [],
+      "body_schema": {
+        "type": "object",
+        "keys": {
+          "pk": {
+            "type": "int",
+            "min": 1
+          }
+        },
+        "required": [
+          "pk"
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v3/policies/bindings",
+      "owner_only": true,
+      "label": "grant app access",
+      "query_keys": [],
+      "body_schema": {
+        "type": "object",
+        "keys": {
+          "target": {
+            "type": "string",
+            "max": 36
+          },
+          "group": {
+            "type": "string",
+            "max": 36
+          }
+        },
+        "required": [
+          "target",
+          "group"
+        ]
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v3/policies/bindings/*",
+      "owner_only": true,
+      "label": "revoke app access",
+      "query_keys": []
+    }
+  ],
+  "settings": [
+    {
+      "key": "events",
+      "type": "int",
+      "default": 60,
+      "min": 20,
+      "max": 200,
+      "label": "events to load",
+      "help": "how many of the latest Authentik events feed the logins tile, ticker and failed-login alert"
+    }
+  ],
+  "connector": {}
+}

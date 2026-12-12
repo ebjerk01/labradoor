@@ -1,0 +1,110 @@
+[
+ {
+  ".id": "*1",
+  "auto-negotiation": "true",
+  "default-name": "ether1",
+  "l2mtu": "1584",
+  "mac-address": "02:00:00:00:00:11",
+  "mtu": "1500",
+  "name": "ether1",
+  "rx-flow-control": "off",
+  "speed": "1G-baseT-full",
+  "tx-flow-control": "off"
+ },
+ {
+  ".id": "*2",
+  "auto-negotiation": "true",
+  "default-name": "ether2",
+  "l2mtu": "1584",
+  "mac-address": "02:00:00:00:00:12",
+  "mtu": "1500",
+  "name": "ether2",
+  "rx-flow-control": "off",
+  "speed": "1G-baseT-full",
+  "tx-flow-control": "off"
+ },
+ {
+  ".id": "*3",
+  "auto-negotiation": "true",
+  "default-name": "ether3",
+  "l2mtu": "1584",
+  "mac-address": "02:00:00:00:00:13",
+  "mtu": "1500",
+  "name": "ether3",
+  "rx-flow-control": "off",
+  "speed": "1G-baseT-full",
+  "tx-flow-control": "off"
+ },
+ {
+  ".id": "*4",
+  "auto-negotiation": "true",
+  "default-name": "ether4",
+  "l2mtu": "1584",
+  "mac-address": "02:00:00:00:00:14",
+  "mtu": "1500",
+  "name": "ether4",
+  "rx-flow-control": "off",
+  "speed": "1G-baseT-full",
+  "tx-flow-control": "off"
+ },
+ {
+  ".id": "*5",
+  "auto-negotiation": "true",
+  "default-name": "ether5",
+  "l2mtu": "1584",
+  "mac-address": "02:00:00:00:00:15",
+  "mtu": "1500",
+  "name": "ether5",
+  "rx-flow-control": "off",
+  "speed": "1G-baseT-full",
+  "tx-flow-control": "off"
+ },
+ {
+  ".id": "*6",
+  "auto-negotiation": "true",
+  "default-name": "ether6",
+  "l2mtu": "1584",
+  "mac-address": "02:00:00:00:00:16",
+  "mtu": "1500",
+  "name": "ether6",
+  "rx-flow-control": "off",
+  "speed": "1G-baseT-full",
+  "tx-flow-control": "off"
+ },
+ {
+  ".id": "*7",
+  "auto-negotiation": "true",
+  "default-name": "ether7",
+  "l2mtu": "1584",
+  "mac-address": "02:00:00:00:00:17",
+  "mtu": "1500",
+  "name": "ether7",
+  "rx-flow-control": "off",
+  "speed": "1G-baseT-full",
+  "tx-flow-control": "off"
+ },
+ {
+  ".id": "*8",
+  "auto-negotiation": "true",
+  "default-name": "ether8",
+  "l2mtu": "1584",
+  "mac-address": "02:00:00:00:00:18",
+  "mtu": "1500",
+  "name": "ether8",
+  "rx-flow-control": "off",
+  "speed": "1G-baseT-full",
+  "tx-flow-control": "off"
+ },
+ {
+  ".id": "*9",
+  "auto-negotiation": "true",
+  "default-name": "sfp-sfpplus1",
+  "l2mtu": "1584",
+  "mac-address": "02:00:00:00:00:19",
+  "mtu": "1500",
+  "name": "sfp-sfpplus1",
+  "rx-flow-control": "off",
+  "speed": "10G-baseSR-LR",
+  "tx-flow-control": "off"
+ }
+]

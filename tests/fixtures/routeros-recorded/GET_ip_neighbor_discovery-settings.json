@@ -1,0 +1,12 @@
+{
+ "discover-interface-list": "static",
+ "discover-interval": "30s",
+ "lldp-dcbx": "true",
+ "lldp-mac-phy-config": "false",
+ "lldp-max-frame-size": "false",
+ "lldp-med-net-policy-vlan": "disabled",
+ "lldp-poe-power": "true",
+ "lldp-vlan-info": "false",
+ "mode": "tx-and-rx",
+ "protocol": "cdp,lldp,mndp"
+}

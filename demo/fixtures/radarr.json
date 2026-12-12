@@ -1,0 +1,689 @@
+{
+ "_about": "Radarr v5 on the 'media' guest as the v3 API shapes it: an invented movie library, one import blocked, one stalled 2160p download, digital/disc releases on the calendar. All titles invented.",
+ "config": {
+  "url": "http://media.example.com:7878",
+  "api_key": "demo",
+  "verify_tls": false
+ },
+ "settings": {
+  "parent": "media",
+  "import_paths": [
+   "/downloads/"
+  ]
+ },
+ "answers": [
+  {
+   "method": "GET",
+   "path": "/api/v3/system/status",
+   "json": {
+    "appName": "Radarr",
+    "instanceName": "Radarr",
+    "version": "5.26.2.10099",
+    "branch": "master",
+    "osName": "debian",
+    "isDocker": true,
+    "startTime": "$iso-518400"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/health",
+   "json": []
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/queue/status",
+   "json": {
+    "totalCount": 3,
+    "count": 3,
+    "unknownCount": 0,
+    "errors": false,
+    "warnings": true,
+    "unknownErrors": false,
+    "unknownWarnings": false
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/queue",
+   "json": {
+    "page": 1,
+    "pageSize": 250,
+    "totalRecords": 2,
+    "records": [
+     {
+      "id": 8101,
+      "movieId": 6,
+      "title": "A.Map.of.Small.Rivers.2024.1080p.WEB.h264-EXAMPLE",
+      "status": "completed",
+      "trackedDownloadStatus": "warning",
+      "trackedDownloadState": "importBlocked",
+      "statusMessages": [
+       {
+        "title": "A.Map.of.Small.Rivers.2024.1080p.WEB.h264-EXAMPLE",
+        "messages": [
+         "Found matching movie via grab history, but release was matched to movie by ID. Manual Import required."
+        ]
+       }
+      ],
+      "downloadId": "C0FFEE00C0FFEE00C0FFEE00C0FFEE00C0FFEE00",
+      "protocol": "torrent",
+      "downloadClient": "qBittorrent",
+      "indexer": "Harbor Trackers (Prowlarr)",
+      "size": 5046586572,
+      "sizeleft": 0,
+      "added": "$iso-10800"
+     },
+     {
+      "id": 8102,
+      "movieId": 3,
+      "title": "Saltwater.Kings.2025.2160p.WEB.h265-DEMOGRP",
+      "status": "warning",
+      "trackedDownloadStatus": "warning",
+      "trackedDownloadState": "downloading",
+      "statusMessages": [
+       {
+        "title": "Saltwater.Kings.2025.2160p.WEB.h265-DEMOGRP",
+        "messages": [
+         "The download is stalled with no connections"
+        ]
+       }
+      ],
+      "downloadId": "D1D2D3D4D5D6D7D8D9DADBDCDDDEDFE0E1E2E3E4",
+      "protocol": "torrent",
+      "downloadClient": "qBittorrent",
+      "indexer": "Open Archive (Prowlarr)",
+      "size": 19649475379,
+      "sizeleft": 16106127360,
+      "added": "$iso-32400"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/wanted/missing",
+   "json": {
+    "page": 1,
+    "pageSize": 1,
+    "totalRecords": 3,
+    "records": []
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/wanted/cutoff",
+   "json": {
+    "page": 1,
+    "pageSize": 1,
+    "totalRecords": 2,
+    "records": []
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/calendar",
+   "json": [
+    {
+     "id": 3,
+     "title": "Saltwater Kings",
+     "year": 2025,
+     "hasFile": false,
+     "inCinemas": "$iso-3456000",
+     "digitalRelease": "$iso+259200",
+     "physicalRelease": "$iso+3456000"
+    },
+    {
+     "id": 6,
+     "title": "A Map of Small Rivers",
+     "year": 2024,
+     "hasFile": false,
+     "inCinemas": "$iso-17280000",
+     "digitalRelease": "$iso-43200",
+     "physicalRelease": "$iso+1036800"
+    },
+    {
+     "id": 8,
+     "title": "Second Sunrise",
+     "year": 2026,
+     "hasFile": false,
+     "inCinemas": "$iso+518400"
+    },
+    {
+     "id": 2,
+     "title": "The Long Thaw",
+     "year": 2023,
+     "hasFile": true,
+     "inCinemas": "$iso-34560000",
+     "physicalRelease": "$iso-72000"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/diskspace",
+   "json": [
+    {
+     "path": "/",
+     "label": "",
+     "freeSpace": 24051816857,
+     "totalSpace": 66571993088
+    },
+    {
+     "path": "/data",
+     "label": "",
+     "freeSpace": 1440360232386,
+     "totalSpace": 7916483719987
+    },
+    {
+     "path": "/downloads",
+     "label": "",
+     "freeSpace": 1440360232386,
+     "totalSpace": 7916483719987
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/command",
+   "json": []
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/movie",
+   "json": [
+    {
+     "id": 1,
+     "title": "Paper Comet",
+     "sortTitle": "paper comet",
+     "year": 2024,
+     "hasFile": true,
+     "monitored": true,
+     "status": "released",
+     "path": "/data/media/movies/Paper Comet (2024)",
+     "qualityProfileId": 4,
+     "sizeOnDisk": 10522669875,
+     "minimumAvailability": "released",
+     "added": "$iso-23760000",
+     "movieFile": {
+      "id": 501,
+      "quality": {
+       "quality": {
+        "id": 7,
+        "name": "Bluray-1080p",
+        "source": "bluray",
+        "resolution": 1080,
+        "modifier": "none"
+       },
+       "revision": {
+        "version": 1,
+        "real": 0,
+        "isRepack": false
+       }
+      }
+     }
+    },
+    {
+     "id": 2,
+     "title": "The Long Thaw",
+     "sortTitle": "the long thaw",
+     "year": 2023,
+     "hasFile": true,
+     "monitored": true,
+     "status": "released",
+     "path": "/data/media/movies/The Long Thaw (2023)",
+     "qualityProfileId": 4,
+     "sizeOnDisk": 5476083302,
+     "minimumAvailability": "released",
+     "added": "$iso-21600000",
+     "movieFile": {
+      "id": 502,
+      "quality": {
+       "quality": {
+        "id": 7,
+        "name": "WEBDL-1080p",
+        "source": "bluray",
+        "resolution": 1080,
+        "modifier": "none"
+       },
+       "revision": {
+        "version": 1,
+        "real": 0,
+        "isRepack": false
+       }
+      }
+     }
+    },
+    {
+     "id": 3,
+     "title": "Saltwater Kings",
+     "sortTitle": "saltwater kings",
+     "year": 2025,
+     "hasFile": false,
+     "monitored": true,
+     "status": "inCinemas",
+     "path": "/data/media/movies/Saltwater Kings (2025)",
+     "qualityProfileId": 4,
+     "sizeOnDisk": 0,
+     "minimumAvailability": "released",
+     "added": "$iso-19440000"
+    },
+    {
+     "id": 4,
+     "title": "Glasshouse",
+     "sortTitle": "glasshouse",
+     "year": 2022,
+     "hasFile": true,
+     "monitored": true,
+     "status": "released",
+     "path": "/data/media/movies/Glasshouse (2022)",
+     "qualityProfileId": 5,
+     "sizeOnDisk": 51754355916,
+     "minimumAvailability": "released",
+     "added": "$iso-17280000",
+     "movieFile": {
+      "id": 504,
+      "quality": {
+       "quality": {
+        "id": 7,
+        "name": "Bluray-2160p",
+        "source": "bluray",
+        "resolution": 1080,
+        "modifier": "none"
+       },
+       "revision": {
+        "version": 1,
+        "real": 0,
+        "isRepack": false
+       }
+      }
+     }
+    },
+    {
+     "id": 5,
+     "title": "Midnight Orchard",
+     "sortTitle": "midnight orchard",
+     "year": 2021,
+     "hasFile": true,
+     "monitored": false,
+     "status": "released",
+     "path": "/data/media/movies/Midnight Orchard (2021)",
+     "qualityProfileId": 6,
+     "sizeOnDisk": 4724464025,
+     "minimumAvailability": "released",
+     "added": "$iso-15120000",
+     "movieFile": {
+      "id": 505,
+      "quality": {
+       "quality": {
+        "id": 7,
+        "name": "WEBDL-1080p",
+        "source": "bluray",
+        "resolution": 1080,
+        "modifier": "none"
+       },
+       "revision": {
+        "version": 1,
+        "real": 0,
+        "isRepack": false
+       }
+      }
+     }
+    },
+    {
+     "id": 6,
+     "title": "A Map of Small Rivers",
+     "sortTitle": "a map of small rivers",
+     "year": 2024,
+     "hasFile": false,
+     "monitored": true,
+     "status": "released",
+     "path": "/data/media/movies/A Map of Small Rivers (2024)",
+     "qualityProfileId": 4,
+     "sizeOnDisk": 0,
+     "minimumAvailability": "released",
+     "added": "$iso-12960000"
+    },
+    {
+     "id": 7,
+     "title": "Ironwood Ridge",
+     "sortTitle": "ironwood ridge",
+     "year": 2020,
+     "hasFile": true,
+     "monitored": true,
+     "status": "released",
+     "path": "/data/media/movies/Ironwood Ridge (2020)",
+     "qualityProfileId": 4,
+     "sizeOnDisk": 12562779340,
+     "minimumAvailability": "released",
+     "added": "$iso-10800000",
+     "movieFile": {
+      "id": 507,
+      "quality": {
+       "quality": {
+        "id": 7,
+        "name": "Bluray-1080p",
+        "source": "bluray",
+        "resolution": 1080,
+        "modifier": "none"
+       },
+       "revision": {
+        "version": 1,
+        "real": 0,
+        "isRepack": false
+       }
+      }
+     }
+    },
+    {
+     "id": 8,
+     "title": "Second Sunrise",
+     "sortTitle": "second sunrise",
+     "year": 2026,
+     "hasFile": false,
+     "monitored": true,
+     "status": "announced",
+     "path": "/data/media/movies/Second Sunrise (2026)",
+     "qualityProfileId": 4,
+     "sizeOnDisk": 0,
+     "minimumAvailability": "released",
+     "added": "$iso-8640000"
+    },
+    {
+     "id": 9,
+     "title": "The Tin Astronomer",
+     "sortTitle": "the tin astronomer",
+     "year": 2019,
+     "hasFile": true,
+     "monitored": true,
+     "status": "released",
+     "path": "/data/media/movies/The Tin Astronomer (2019)",
+     "qualityProfileId": 5,
+     "sizeOnDisk": 29957396889,
+     "minimumAvailability": "released",
+     "added": "$iso-6480000",
+     "movieFile": {
+      "id": 509,
+      "quality": {
+       "quality": {
+        "id": 7,
+        "name": "Remux-1080p",
+        "source": "bluray",
+        "resolution": 1080,
+        "modifier": "none"
+       },
+       "revision": {
+        "version": 1,
+        "real": 0,
+        "isRepack": false
+       }
+      }
+     }
+    },
+    {
+     "id": 10,
+     "title": "Harvest of Lanterns",
+     "sortTitle": "harvest of lanterns",
+     "year": 2023,
+     "hasFile": true,
+     "monitored": true,
+     "status": "released",
+     "path": "/data/media/movies/Harvest of Lanterns (2023)",
+     "qualityProfileId": 6,
+     "sizeOnDisk": 2791728742,
+     "minimumAvailability": "released",
+     "added": "$iso-4320000",
+     "movieFile": {
+      "id": 510,
+      "quality": {
+       "quality": {
+        "id": 7,
+        "name": "WEBDL-720p",
+        "source": "bluray",
+        "resolution": 1080,
+        "modifier": "none"
+       },
+       "revision": {
+        "version": 1,
+        "real": 0,
+        "isRepack": false
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/qualityprofile",
+   "json": [
+    {
+     "id": 1,
+     "name": "Any"
+    },
+    {
+     "id": 4,
+     "name": "HD-1080p"
+    },
+    {
+     "id": 5,
+     "name": "Ultra-HD"
+    },
+    {
+     "id": 6,
+     "name": "HD - 720p/1080p"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/manualimport",
+   "query": {
+    "downloadId": "C0FFEE00C0FFEE00C0FFEE00C0FFEE00C0FFEE00"
+   },
+   "json": [
+    {
+     "id": 1,
+     "path": "/downloads/movies/A.Map.of.Small.Rivers.2024.1080p.WEB.h264-EXAMPLE/A.Map.of.Small.Rivers.2024.1080p.WEB.h264-EXAMPLE.mkv",
+     "relativePath": "A.Map.of.Small.Rivers.2024.1080p.WEB.h264-EXAMPLE.mkv",
+     "name": "A.Map.of.Small.Rivers.2024.1080p.WEB.h264-EXAMPLE",
+     "size": 5046586572,
+     "movie": {
+      "id": 6,
+      "title": "A Map of Small Rivers",
+      "year": 2024
+     },
+     "releaseGroup": "EXAMPLE",
+     "quality": {
+      "quality": {
+       "id": 3,
+       "name": "WEBDL-1080p",
+       "source": "webdl",
+       "resolution": 1080,
+       "modifier": "none"
+      },
+      "revision": {
+       "version": 1,
+       "real": 0,
+       "isRepack": false
+      }
+     },
+     "languages": [
+      {
+       "id": 1,
+       "name": "English"
+      }
+     ],
+     "indexerFlags": 0,
+     "downloadId": "C0FFEE00C0FFEE00C0FFEE00C0FFEE00C0FFEE00",
+     "rejections": []
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/manualimport",
+   "json": []
+  },
+  {
+   "method": "GET",
+   "path": "/api/v3/release",
+   "json": [
+    {
+     "guid": "demo-release-saltwater-kings-2025-0",
+     "indexerId": 1,
+     "indexer": "Harbor Trackers (Prowlarr)",
+     "title": "Saltwater.Kings.2025.1080p.WEB.x264-DEMOGRP",
+     "size": 3328599654,
+     "seeders": 212,
+     "leechers": 30,
+     "protocol": "torrent",
+     "ageHours": 6,
+     "quality": {
+      "quality": {
+       "id": 3,
+       "name": "WEBDL-1080p",
+       "source": "web",
+       "resolution": 1080,
+       "modifier": "none"
+      },
+      "revision": {
+       "version": 1,
+       "real": 0,
+       "isRepack": false
+      }
+     },
+     "customFormatScore": 1250,
+     "rejected": false,
+     "rejections": []
+    },
+    {
+     "guid": "demo-release-saltwater-kings-2025-1",
+     "indexerId": 2,
+     "indexer": "Open Archive (Prowlarr)",
+     "title": "Saltwater.Kings.2025.1080p.BluRay.x264-EXAMPLE",
+     "size": 10093173145,
+     "seeders": 88,
+     "leechers": 12,
+     "protocol": "torrent",
+     "ageHours": 37,
+     "quality": {
+      "quality": {
+       "id": 4,
+       "name": "Bluray-1080p",
+       "source": "web",
+       "resolution": 1080,
+       "modifier": "none"
+      },
+      "revision": {
+       "version": 1,
+       "real": 0,
+       "isRepack": false
+      }
+     },
+     "customFormatScore": 1100,
+     "rejected": false,
+     "rejections": []
+    },
+    {
+     "guid": "demo-release-saltwater-kings-2025-2",
+     "indexerId": 3,
+     "indexer": "Fernway Usenet (Prowlarr)",
+     "title": "Saltwater.Kings.2025.2160p.WEB.x264-DEMOGRP",
+     "size": 15891378995,
+     "seeders": 41,
+     "leechers": 5,
+     "protocol": "torrent",
+     "ageHours": 68,
+     "quality": {
+      "quality": {
+       "id": 5,
+       "name": "WEBDL-2160p",
+       "source": "web",
+       "resolution": 2160,
+       "modifier": "none"
+      },
+      "revision": {
+       "version": 1,
+       "real": 0,
+       "isRepack": false
+      }
+     },
+     "customFormatScore": 900,
+     "rejected": true,
+     "rejections": [
+      "2160p is not wanted in profile"
+     ]
+    },
+    {
+     "guid": "demo-release-saltwater-kings-2025-3",
+     "indexerId": 1,
+     "indexer": "Harbor Trackers (Prowlarr)",
+     "title": "Saltwater.Kings.2025.720p.HDTV.x264-SAMPLE",
+     "size": 1288490188,
+     "seeders": 15,
+     "leechers": 2,
+     "protocol": "torrent",
+     "ageHours": 99,
+     "quality": {
+      "quality": {
+       "id": 6,
+       "name": "HDTV-720p",
+       "source": "web",
+       "resolution": 720,
+       "modifier": "none"
+      },
+      "revision": {
+       "version": 1,
+       "real": 0,
+       "isRepack": false
+      }
+     },
+     "customFormatScore": 0,
+     "rejected": false,
+     "rejections": []
+    },
+    {
+     "guid": "demo-release-saltwater-kings-2025-4",
+     "indexerId": 2,
+     "indexer": "Open Archive (Prowlarr)",
+     "title": "Saltwater.Kings.2025.1080p.WEB.x264-TESTRIP",
+     "size": 3113851289,
+     "seeders": 0,
+     "leechers": 0,
+     "protocol": "torrent",
+     "ageHours": 130,
+     "quality": {
+      "quality": {
+       "id": 7,
+       "name": "WEBDL-1080p",
+       "source": "web",
+       "resolution": 1080,
+       "modifier": "none"
+      },
+      "revision": {
+       "version": 1,
+       "real": 0,
+       "isRepack": false
+      }
+     },
+     "customFormatScore": 400,
+     "rejected": true,
+     "rejections": [
+      "No seeders"
+     ]
+    }
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v3/command",
+   "json": {
+    "id": 9200,
+    "name": "Demo",
+    "status": "queued",
+    "queued": "$iso"
+   }
+  }
+ ]
+}

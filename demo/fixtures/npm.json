@@ -1,0 +1,419 @@
+{
+ "_about": "NPMplus on the 'proxy' guest (192.0.2.22), as the lab connector `npm` shapes it: proxy hosts for the example.com services, Let's Encrypt certs (media.example.com overdue for renewal), one access list, one disabled host. All data fictional.",
+ "config": {
+  "url": "https://proxy.example.com:81",
+  "username": "demo@example.com",
+  "password": "demo",
+  "verify_tls": true
+ },
+ "settings": {
+  "machine": "proxy"
+ },
+ "answers": [
+  {
+   "method": "GET",
+   "path": "/api/overview",
+   "json": {
+    "at": "$now",
+    "probedAt": "$now-40",
+    "hosts": [
+     {
+      "id": 1,
+      "domains": [
+       "git.example.com"
+      ],
+      "scheme": "http",
+      "host": "192.0.2.26",
+      "port": 3000,
+      "enabled": true,
+      "online": true,
+      "err": null,
+      "certId": 1,
+      "sslForced": true,
+      "http2": true,
+      "hsts": true,
+      "hstsSub": false,
+      "websockets": false,
+      "blockExploits": true,
+      "caching": false,
+      "accessLists": [],
+      "accessType": "public",
+      "authRequest": "none",
+      "originLock": false,
+      "advanced": "client_max_body_size 512m;",
+      "extra": [],
+      "locations": 0,
+      "created": "$now-19008000",
+      "modified": "$now-4752000",
+      "backend": {
+       "state": "up",
+       "ms": 1.5,
+       "at": "$now-40"
+      },
+      "extraBackend": []
+     },
+     {
+      "id": 2,
+      "domains": [
+       "media.example.com"
+      ],
+      "scheme": "http",
+      "host": "192.0.2.23",
+      "port": 8096,
+      "enabled": true,
+      "online": true,
+      "err": null,
+      "certId": 2,
+      "sslForced": true,
+      "http2": true,
+      "hsts": false,
+      "hstsSub": false,
+      "websockets": true,
+      "blockExploits": true,
+      "caching": true,
+      "accessLists": [],
+      "accessType": "public",
+      "authRequest": "none",
+      "originLock": false,
+      "advanced": "",
+      "extra": [],
+      "locations": 0,
+      "created": "$now-15552000",
+      "modified": "$now-3888000",
+      "backend": {
+       "state": "up",
+       "ms": 1.8,
+       "at": "$now-40"
+      },
+      "extraBackend": []
+     },
+     {
+      "id": 3,
+      "domains": [
+       "ha.example.com"
+      ],
+      "scheme": "http",
+      "host": "192.0.2.25",
+      "port": 8123,
+      "enabled": true,
+      "online": true,
+      "err": null,
+      "certId": 3,
+      "sslForced": true,
+      "http2": true,
+      "hsts": false,
+      "hstsSub": false,
+      "websockets": true,
+      "blockExploits": true,
+      "caching": false,
+      "accessLists": [],
+      "accessType": "public",
+      "authRequest": "none",
+      "originLock": false,
+      "advanced": "",
+      "extra": [],
+      "locations": 0,
+      "created": "$now-13824000",
+      "modified": "$now-3456000",
+      "backend": {
+       "state": "up",
+       "ms": 2.1,
+       "at": "$now-40"
+      },
+      "extraBackend": []
+     },
+     {
+      "id": 4,
+      "domains": [
+       "status.example.com"
+      ],
+      "scheme": "http",
+      "host": "192.0.2.27",
+      "port": 3000,
+      "enabled": true,
+      "online": true,
+      "err": null,
+      "certId": 1,
+      "sslForced": true,
+      "http2": true,
+      "hsts": false,
+      "hstsSub": false,
+      "websockets": true,
+      "blockExploits": true,
+      "caching": false,
+      "accessLists": [],
+      "accessType": "public",
+      "authRequest": "none",
+      "originLock": false,
+      "advanced": "",
+      "extra": [],
+      "locations": 0,
+      "created": "$now-12096000",
+      "modified": "$now-3024000",
+      "backend": {
+       "state": "up",
+       "ms": 2.4,
+       "at": "$now-40"
+      },
+      "extraBackend": []
+     },
+     {
+      "id": 5,
+      "domains": [
+       "backup.example.com"
+      ],
+      "scheme": "https",
+      "host": "192.0.2.24",
+      "port": 8007,
+      "enabled": true,
+      "online": true,
+      "err": null,
+      "certId": 1,
+      "sslForced": true,
+      "http2": true,
+      "hsts": false,
+      "hstsSub": false,
+      "websockets": false,
+      "blockExploits": true,
+      "caching": false,
+      "accessLists": [
+       1
+      ],
+      "accessType": "custom",
+      "authRequest": "none",
+      "originLock": false,
+      "advanced": "",
+      "extra": [],
+      "locations": 0,
+      "created": "$now-10368000",
+      "modified": "$now-2592000",
+      "backend": {
+       "state": "up",
+       "ms": 2.7,
+       "at": "$now-40"
+      },
+      "extraBackend": []
+     },
+     {
+      "id": 6,
+      "domains": [
+       "torrent.example.com"
+      ],
+      "scheme": "http",
+      "host": "192.0.2.23",
+      "port": 8080,
+      "enabled": true,
+      "online": true,
+      "err": null,
+      "certId": 1,
+      "sslForced": true,
+      "http2": true,
+      "hsts": false,
+      "hstsSub": false,
+      "websockets": false,
+      "blockExploits": true,
+      "caching": false,
+      "accessLists": [
+       1
+      ],
+      "accessType": "custom",
+      "authRequest": "none",
+      "originLock": false,
+      "advanced": "",
+      "extra": [],
+      "locations": 0,
+      "created": "$now-7776000",
+      "modified": "$now-1944000",
+      "backend": {
+       "state": "up",
+       "ms": 3.0,
+       "at": "$now-40"
+      },
+      "extraBackend": []
+     },
+     {
+      "id": 7,
+      "domains": [
+       "dev.example.com",
+       "preview.example.com"
+      ],
+      "scheme": "http",
+      "host": "192.0.2.29",
+      "port": 5173,
+      "enabled": false,
+      "online": null,
+      "err": null,
+      "certId": 1,
+      "sslForced": true,
+      "http2": true,
+      "hsts": false,
+      "hstsSub": false,
+      "websockets": false,
+      "blockExploits": true,
+      "caching": false,
+      "accessLists": [],
+      "accessType": "public",
+      "authRequest": "none",
+      "originLock": false,
+      "advanced": "",
+      "extra": [],
+      "locations": 0,
+      "created": "$now-2592000",
+      "modified": "$now-648000",
+      "backend": {
+       "state": "refused",
+       "ms": null,
+       "at": "$now-40"
+      },
+      "extraBackend": []
+     }
+    ],
+    "certs": [
+     {
+      "id": 1,
+      "name": "*.example.com",
+      "domains": [
+       "*.example.com",
+       "example.com"
+      ],
+      "provider": "letsencrypt",
+      "expires": "$now+401000",
+      "created": "$now-17280000",
+      "modified": "$now-178000",
+      "dnsChallenge": true
+     },
+     {
+      "id": 2,
+      "name": "media.example.com",
+      "domains": [
+       "media.example.com"
+      ],
+      "provider": "letsencrypt",
+      "expires": "$now+104000",
+      "created": "$now-10368000",
+      "modified": "$now-473000",
+      "dnsChallenge": false
+     },
+     {
+      "id": 3,
+      "name": "ha.example.com",
+      "domains": [
+       "ha.example.com"
+      ],
+      "provider": "letsencrypt",
+      "expires": "$now+452000",
+      "created": "$now-12960000",
+      "modified": "$now-127000",
+      "dnsChallenge": false
+     }
+    ],
+    "accessLists": [
+     {
+      "id": 1,
+      "name": "lan-only",
+      "satisfyAny": false,
+      "passAuth": false,
+      "hosts": 2,
+      "clients": [
+       {
+        "address": "192.0.2.0/24",
+        "directive": "allow"
+       },
+       {
+        "address": "all",
+        "directive": "deny"
+       }
+      ],
+      "authUsers": 1
+     }
+    ],
+    "redirections": [
+     {
+      "id": 1,
+      "kind": "redirection",
+      "domains": [
+       "www.example.com"
+      ],
+      "enabled": true,
+      "online": true,
+      "err": null,
+      "certId": 1,
+      "target": "example.com",
+      "scheme": "https",
+      "code": 301,
+      "keepPath": true
+     }
+    ],
+    "deadHosts": [
+     {
+      "id": 1,
+      "kind": "404",
+      "domains": [
+       "old.example.com"
+      ],
+      "enabled": true,
+      "online": true,
+      "err": null,
+      "certId": 1
+     }
+    ],
+    "streams": [
+     {
+      "id": 1,
+      "port": 2222,
+      "host": "192.0.2.26",
+      "fport": 22,
+      "enabled": true
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/hosts/1/advanced",
+   "json": {
+    "id": 1,
+    "advanced": "client_max_body_size 512m;",
+    "authRequest": "none"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/hosts/*/advanced",
+   "json": {
+    "id": 0,
+    "advanced": "",
+    "authRequest": "none"
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/hosts",
+   "json": {
+    "ok": true,
+    "id": 8
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/**",
+   "json": {
+    "ok": true
+   }
+  },
+  {
+   "method": "PUT",
+   "path": "/api/**",
+   "json": {
+    "ok": true
+   }
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/**",
+   "json": {
+    "ok": true
+   }
+  }
+ ]
+}

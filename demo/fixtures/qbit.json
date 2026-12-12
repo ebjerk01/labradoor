@@ -1,0 +1,468 @@
+{
+ "_about": "qBittorrent on the 'media' guest (192.0.2.23:8080) as the lab connector `qbit` shapes it: Linux distribution ISOs downloading / seeding / stopped / queued, one stalled download. All data fictional.",
+ "config": {
+  "url": "http://media.example.com:8080",
+  "username": "demo",
+  "password": "demo"
+ },
+ "settings": {
+  "host": "media"
+ },
+ "answers": [
+  {
+   "method": "GET",
+   "path": "/api/overview",
+   "json": {
+    "alt_speed": {
+     "enabled": false,
+     "dl": 2048,
+     "up": 512
+    },
+    "version": "v5.1.2",
+    "transfer": {
+     "dl_info_speed": 6150000,
+     "up_info_speed": 522000,
+     "dl_info_data": 18420000000,
+     "up_info_data": 41870000000,
+     "dl_rate_limit": 0,
+     "up_rate_limit": 5242880,
+     "dht_nodes": 412,
+     "connection_status": "connected"
+    },
+    "categories": [
+     "archive",
+     "linux",
+     "live"
+    ],
+    "torrents": [
+     {
+      "hash": "724e4308b4402fa9d26a240119f5a4b69687edf3",
+      "name": "debian-13.0.0-amd64-netinst.iso",
+      "category": "linux",
+      "tags": "",
+      "state": "uploading",
+      "progress": 1.0,
+      "dlspeed": 0,
+      "upspeed": 182000,
+      "size": 790626304,
+      "total_size": 790626304,
+      "amount_left": 0,
+      "completed": 790626304,
+      "downloaded": 790626304,
+      "uploaded": 1921221918,
+      "eta": 0,
+      "ratio": 2.43,
+      "added_on": "$now-1036800",
+      "completion_on": "$now-1036400",
+      "last_activity": "$now-4",
+      "num_seeds": 0,
+      "num_leechs": 3,
+      "num_complete": 412,
+      "num_incomplete": 18,
+      "availability": -1,
+      "priority": 0,
+      "save_path": "/data/torrents/linux/",
+      "force_start": false,
+      "seq_dl": false,
+      "time_active": 1036800,
+      "seeding_time": 1036400,
+      "content_path": "/data/torrents/linux/debian-13.0.0-amd64-netinst.iso"
+     },
+     {
+      "hash": "62ef9f2efeb48f1a37d8e990a3a0e179b1eb85f2",
+      "name": "ubuntu-24.04.3-desktop-amd64.iso",
+      "category": "linux",
+      "tags": "",
+      "state": "downloading",
+      "progress": 0.62,
+      "dlspeed": 6150000,
+      "upspeed": 96000,
+      "size": 6335076761,
+      "total_size": 6335076761,
+      "amount_left": 2407329169,
+      "completed": 3927747592,
+      "downloaded": 3927747592,
+      "uploaded": 157109903,
+      "eta": 391,
+      "ratio": 0.04,
+      "added_on": "$now-900",
+      "completion_on": 0,
+      "last_activity": "$now-4",
+      "num_seeds": 37,
+      "num_leechs": 12,
+      "num_complete": 1840,
+      "num_incomplete": 96,
+      "availability": 37.62,
+      "priority": 1,
+      "save_path": "/data/torrents/linux/",
+      "force_start": false,
+      "seq_dl": false,
+      "time_active": 900,
+      "seeding_time": 0,
+      "content_path": "/data/torrents/linux/ubuntu-24.04.3-desktop-amd64.iso"
+     },
+     {
+      "hash": "397260be06250a3b214fada6ba8f4d48e28b02c0",
+      "name": "Fedora-Workstation-Live-x86_64-42",
+      "category": "live",
+      "tags": "",
+      "state": "stalledUP",
+      "progress": 1.0,
+      "dlspeed": 0,
+      "upspeed": 0,
+      "size": 2362232012,
+      "total_size": 2362232012,
+      "amount_left": 0,
+      "completed": 2362232012,
+      "downloaded": 2362232012,
+      "uploaded": 1913407929,
+      "eta": 0,
+      "ratio": 0.81,
+      "added_on": "$now-10800",
+      "completion_on": "$now-5400",
+      "last_activity": "$now-3600",
+      "num_seeds": 0,
+      "num_leechs": 0,
+      "num_complete": 388,
+      "num_incomplete": 7,
+      "availability": -1,
+      "priority": 0,
+      "save_path": "/data/torrents/live/",
+      "force_start": false,
+      "seq_dl": false,
+      "time_active": 10800,
+      "seeding_time": 5400,
+      "content_path": "/data/torrents/live/Fedora-Workstation-Live-x86_64-42"
+     },
+     {
+      "hash": "750d2196c1eabc6580a14c009479334e93a2315f",
+      "name": "archlinux-2026.11.01-x86_64.iso",
+      "category": "linux",
+      "tags": "",
+      "state": "stalledDL",
+      "progress": 0.13,
+      "dlspeed": 0,
+      "upspeed": 0,
+      "size": 1395864371,
+      "total_size": 1395864371,
+      "amount_left": 1214402002,
+      "completed": 181462369,
+      "downloaded": 181462369,
+      "uploaded": 0,
+      "eta": 8640000,
+      "ratio": 0.0,
+      "added_on": "$now-172800",
+      "completion_on": 0,
+      "last_activity": "$now-57600",
+      "num_seeds": 0,
+      "num_leechs": 1,
+      "num_complete": 0,
+      "num_incomplete": 4,
+      "availability": 0.13,
+      "priority": 1,
+      "save_path": "/data/torrents/linux/",
+      "force_start": false,
+      "seq_dl": false,
+      "time_active": 172800,
+      "seeding_time": 0,
+      "content_path": "/data/torrents/linux/archlinux-2026.11.01-x86_64.iso"
+     },
+     {
+      "hash": "9e9823e111d16fbec4286984daaf503589ae51ea",
+      "name": "linuxmint-22.2-cinnamon-64bit.iso",
+      "category": "live",
+      "tags": "",
+      "state": "stoppedDL",
+      "progress": 0.41,
+      "dlspeed": 0,
+      "upspeed": 0,
+      "size": 3113851289,
+      "total_size": 3113851289,
+      "amount_left": 1837172260,
+      "completed": 1276679029,
+      "downloaded": 1276679029,
+      "uploaded": 25533580,
+      "eta": 8640000,
+      "ratio": 0.02,
+      "added_on": "$now-432000",
+      "completion_on": 0,
+      "last_activity": "$now-144000",
+      "num_seeds": 0,
+      "num_leechs": 0,
+      "num_complete": 210,
+      "num_incomplete": 9,
+      "availability": 0.41,
+      "priority": 1,
+      "save_path": "/data/torrents/live/",
+      "force_start": false,
+      "seq_dl": false,
+      "time_active": 432000,
+      "seeding_time": 0,
+      "content_path": "/data/torrents/live/linuxmint-22.2-cinnamon-64bit.iso"
+     },
+     {
+      "hash": "1d95c68f55d3259251fcfa14b2e6a89c319ac1c4",
+      "name": "debian-live-13.0.0-amd64-kde.iso",
+      "category": "live",
+      "tags": "",
+      "state": "queuedDL",
+      "progress": 0.0,
+      "dlspeed": 0,
+      "upspeed": 0,
+      "size": 3650722201,
+      "total_size": 3650722201,
+      "amount_left": 3650722201,
+      "completed": 0,
+      "downloaded": 0,
+      "uploaded": 0,
+      "eta": 8640000,
+      "ratio": 0.0,
+      "added_on": "$now-600",
+      "completion_on": 0,
+      "last_activity": "$now-200",
+      "num_seeds": 0,
+      "num_leechs": 0,
+      "num_complete": 150,
+      "num_incomplete": 11,
+      "availability": 0.0,
+      "priority": 1,
+      "save_path": "/data/torrents/live/",
+      "force_start": false,
+      "seq_dl": false,
+      "time_active": 600,
+      "seeding_time": 0,
+      "content_path": "/data/torrents/live/debian-live-13.0.0-amd64-kde.iso"
+     },
+     {
+      "hash": "7728496e197c9569a15dd72e27609f1375a3de8b",
+      "name": "openSUSE-Tumbleweed-DVD-x86_64-Current.iso",
+      "category": "linux",
+      "tags": "",
+      "state": "uploading",
+      "progress": 1.0,
+      "dlspeed": 0,
+      "upspeed": 244000,
+      "size": 4724464025,
+      "total_size": 4724464025,
+      "amount_left": 0,
+      "completed": 4724464025,
+      "downloaded": 4724464025,
+      "uploaded": 5291399708,
+      "eta": 0,
+      "ratio": 1.12,
+      "added_on": "$now-2592000",
+      "completion_on": "$now-2505600",
+      "last_activity": "$now-4",
+      "num_seeds": 0,
+      "num_leechs": 2,
+      "num_complete": 96,
+      "num_incomplete": 5,
+      "availability": -1,
+      "priority": 0,
+      "save_path": "/data/torrents/linux/",
+      "force_start": false,
+      "seq_dl": false,
+      "time_active": 2592000,
+      "seeding_time": 2505600,
+      "content_path": "/data/torrents/linux/openSUSE-Tumbleweed-DVD-x86_64-Current.iso"
+     },
+     {
+      "hash": "af0f511511c3dc6fff3b0433f24b4650c0a712e7",
+      "name": "alpine-standard-3.22.2-x86_64.iso",
+      "category": "archive",
+      "tags": "",
+      "state": "stalledUP",
+      "progress": 1.0,
+      "dlspeed": 0,
+      "upspeed": 0,
+      "size": 220200960,
+      "total_size": 220200960,
+      "amount_left": 0,
+      "completed": 220200960,
+      "downloaded": 220200960,
+      "uploaded": 1255145472,
+      "eta": 0,
+      "ratio": 5.7,
+      "added_on": "$now-5184000",
+      "completion_on": "$now-5183910",
+      "last_activity": "$now-1728000",
+      "num_seeds": 0,
+      "num_leechs": 0,
+      "num_complete": 64,
+      "num_incomplete": 0,
+      "availability": -1,
+      "priority": 0,
+      "save_path": "/data/torrents/archive/",
+      "force_start": false,
+      "seq_dl": false,
+      "time_active": 5184000,
+      "seeding_time": 5183910,
+      "content_path": "/data/torrents/archive/alpine-standard-3.22.2-x86_64.iso"
+     }
+    ],
+    "at": "$now"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/categories",
+   "json": {
+    "categories": [
+     {
+      "name": "archive",
+      "save_path": "/data/torrents/archive"
+     },
+     {
+      "name": "linux",
+      "save_path": "/data/torrents/linux"
+     },
+     {
+      "name": "live",
+      "save_path": "/data/torrents/live"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/torrents/724e4308b4402fa9d26a240119f5a4b69687edf3/files",
+   "json": {
+    "files": [
+     {
+      "name": "debian-13.0.0-amd64-netinst.iso",
+      "size": 790626304,
+      "progress": 1.0,
+      "priority": 1
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/torrents/62ef9f2efeb48f1a37d8e990a3a0e179b1eb85f2/files",
+   "json": {
+    "files": [
+     {
+      "name": "ubuntu-24.04.3-desktop-amd64.iso",
+      "size": 6335076761,
+      "progress": 0.62,
+      "priority": 1
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/torrents/397260be06250a3b214fada6ba8f4d48e28b02c0/files",
+   "json": {
+    "files": [
+     {
+      "name": "Fedora-Workstation-Live-x86_64-42/Fedora-Workstation-Live-x86_64-42-1.1.iso",
+      "size": 2362229964,
+      "progress": 1.0,
+      "priority": 1
+     },
+     {
+      "name": "Fedora-Workstation-Live-x86_64-42/Fedora-Workstation-42-1.1-x86_64-CHECKSUM",
+      "size": 2048,
+      "progress": 1.0,
+      "priority": 1
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/torrents/750d2196c1eabc6580a14c009479334e93a2315f/files",
+   "json": {
+    "files": [
+     {
+      "name": "archlinux-2026.11.01-x86_64.iso",
+      "size": 1395864371,
+      "progress": 0.13,
+      "priority": 1
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/torrents/9e9823e111d16fbec4286984daaf503589ae51ea/files",
+   "json": {
+    "files": [
+     {
+      "name": "linuxmint-22.2-cinnamon-64bit.iso",
+      "size": 3113851289,
+      "progress": 0.41,
+      "priority": 1
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/torrents/1d95c68f55d3259251fcfa14b2e6a89c319ac1c4/files",
+   "json": {
+    "files": [
+     {
+      "name": "debian-live-13.0.0-amd64-kde.iso",
+      "size": 3650722201,
+      "progress": 0.0,
+      "priority": 1
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/torrents/7728496e197c9569a15dd72e27609f1375a3de8b/files",
+   "json": {
+    "files": [
+     {
+      "name": "openSUSE-Tumbleweed-DVD-x86_64-Current.iso",
+      "size": 4724464025,
+      "progress": 1.0,
+      "priority": 1
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/torrents/af0f511511c3dc6fff3b0433f24b4650c0a712e7/files",
+   "json": {
+    "files": [
+     {
+      "name": "alpine-standard-3.22.2-x86_64.iso",
+      "size": 220200960,
+      "progress": 1.0,
+      "priority": 1
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/torrents/add",
+   "json": {
+    "ok": true,
+    "count": 1
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/alt-speed",
+   "json": {
+    "ok": true,
+    "enabled": true
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/**",
+   "json": {
+    "ok": true
+   }
+  }
+ ]
+}

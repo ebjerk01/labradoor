@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Install the map's external/network topology from a release: deploy/install.sh runs it as root.
+
+    lab-topology INCOMING LIVE [UPDATE]
+
+INCOMING is the release's deploy/topology.json, LIVE the installed /etc/lab/topology.json and UPDATE the
+LAB_TOPOLOGY_UPDATE setting (1 = this installation keeps its real map in its own repository).
+
+The live map is per installation and must survive updates:
+  * no live map yet, the empty placeholder, or an example  -> the incoming file is installed (a fresh install
+    from a public release shows the example map; a private repository's real map replaces an example);
+  * a real live map + an incoming EXAMPLE                   -> never touched (a public/dist release through the
+    updater carries only the example: it must not wipe this installation's map);
+  * a real live map + an incoming real map                  -> replaced only when UPDATE is 1;
+  * any overwrite first keeps the old file as LIVE.bak-YYYYmmdd-HHMMSS (the 10 newest are kept).
+An example is a file marked "_example": true (deploy/export-public.py writes it), or an older public release's
+example ("_doc" starting with "Example network/external topology").
+The new file is written beside LIVE and renamed over it (root:lab 0640 when run as root). Exit 0 unless it
+cannot write; the action taken is printed."""
+import grp
+import json
+import os
+import re
+import sys
+import tempfile
+import time
+
+KEEP = 10
+BAK = re.compile(r"\.bak-\d{8}-\d{6}$")
+
+
+def load(path):
+    """-> (kind, raw bytes): kind missing | invalid | placeholder | example | real."""
+    try:
+        raw = open(path, "rb").read()
+    except FileNotFoundError:
+        return "missing", None
+    try:
+        data = json.loads(raw.decode("utf-8"))
+    except ValueError:
+        return "invalid", raw
+    if not isinstance(data, dict):
+        return "invalid", raw
+    if data.get("_example") is True or str(data.get("_doc", "")).startswith("Example network/external topology"):
+        return "example", raw
+    if not data.get("nodes") and not data.get("links"):
+        return "placeholder", raw
+    return "real", raw
+
+
+def decide(live, incoming, update):
+    """-> (replace?, reason)."""
+    if incoming in ("missing", "invalid"):
+        return False, f"release topology {incoming}: live map kept"
+    if live in ("missing", "placeholder", "example"):
+        return True, f"live map {live}: installed the release's {incoming} map"
+    if incoming != "real":
+        return False, f"release carries an {incoming} map: this installation's map kept"
+    if update:
+        return True, "LAB_TOPOLOGY_UPDATE=1: installed the release's map"
+    return False, "LAB_TOPOLOGY_UPDATE is not 1: this installation's map kept"
+
+
+def backup(live, now):
+    dst = f"{live}.bak-{time.strftime('%Y%m%d-%H%M%S', time.localtime(now))}"
+    n = 0
+    while os.path.lexists(dst):
+        n += 1
+        dst = f"{live}.bak-{time.strftime('%Y%m%d-%H%M%S', time.localtime(now + n))}"
+    return dst
+
+
+def write(path, raw, mode=0o640):
+    d = os.path.dirname(path) or "."
+    fd, tmp = tempfile.mkstemp(prefix=".topology.", dir=d)
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(raw)
+        os.chmod(tmp, mode)
+        if os.geteuid() == 0:
+            try:
+                os.chown(tmp, 0, grp.getgrnam("lab").gr_gid)
+            except KeyError:
+                pass
+        os.replace(tmp, path)   # replaces a planted link itself, never writes through it
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except FileNotFoundError:
+            pass
+        raise
+
+
+def prune(live):
+    d, base = os.path.split(live)
+    old = sorted(f for f in os.listdir(d or ".") if f.startswith(base + ".bak-") and BAK.search(f))
+    for f in old[:-KEEP]:
+        os.unlink(os.path.join(d, f))
+
+
+def install(incoming, live, update=False, now=None):
+    """-> the line printed: what happened."""
+    ik, iraw = load(incoming)
+    lk, lraw = load(live)
+    replace, reason = decide(lk, ik, update)
+    if not replace:
+        return f"topology: {reason}"
+    if lraw == iraw:
+        return "topology: unchanged"
+    saved = ""
+    if lraw is not None and lk != "placeholder":
+        dst = backup(live, time.time() if now is None else now)
+        write(dst, lraw)
+        saved = f" (old one kept as {os.path.basename(dst)})"
+        prune(live)
+    write(live, iraw)
+    return f"topology: {reason}{saved}"
+
+
+def main(argv):
+    if len(argv) not in (3, 4):
+        print(__doc__.split("\n\n")[1], file=sys.stderr)
+        return 2
+    update = len(argv) == 4 and argv[3].strip() == "1"
+    print(install(argv[1], argv[2], update))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

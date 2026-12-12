@@ -1,0 +1,11 @@
+[
+ {
+  ".id": "*20",
+  "admin-mac": "02:00:00:00:00:10",
+  "auto-mac": "false",
+  "mac-address": "02:00:00:00:00:10",
+  "name": "bridge",
+  "protocol-mode": "rstp",
+  "vlan-filtering": "true"
+ }
+]

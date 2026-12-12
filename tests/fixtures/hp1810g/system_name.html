@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html><head>
+<meta name=Copyright content="Copyright (c) 2005 HP Networks, Inc. All Rights Reserved.">
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta http-equiv="Pragma" content="no-cache">
+<title>System Name</title>
+<link rel="stylesheet" type="text/css" href="../mainstyle.css">
+<script src="../mainjs.js" language=javascript type="text/javascript"></script>
+<script src="../validation2.js" language=javascript type="text/javascript"></script>
+<script language="JavaScript" type="text/javascript">
+//<!--
+function loadConfiguration()
+{
+var titleStr = "switch-1";
+var c = "";
+var l = "";
+if ( titleStr.length==4 && titleStr.substring(1)=="F07" ) titleStr = "Simulator";
+document.getElementById("nm").value = titleStr;
+document.getElementById("contact").value = c;
+document.getElementById("location").value = l;
+top.document.title = titleStr;
+parent.menuFrame.warning = false;
+}
+function validateForm() {
+parent.menuFrame.warning = false;
+ClearErrorString();
+ValidateString(document.tF.nm.value,'System Name',0,24,'alphastring_space');
+ValidateString(document.tF.location.value,'System Location',0,24,'alphastring_space');
+ValidateString(document.tF.contact.value,'System Contact',0,24,'alphastring_space');
+DisplayErrorMessage();
+if (errCount == 0) {
+document.tF.submit();
+return true;
+}
+return false;
+}
+//-->
+</script>
+</head>
+<body onload="loadConfiguration();">
+<form name="tF" method="POST" action="system_name.html" onsubmit="return validateForm();">
+<input type="hidden" value="Apply" name="_submit">
+<table class="main">
+<tr><td>
+<table width="100%">
+
+<tr><td class="page_title">System Name</td></tr>
+<tr><td class="descr">This page allows you to provide a system name, location, and contact information for your switch, so that you can easily identify it when managing your network remotely</td></tr>
+<tr><td>
+<table width="100%">
+<tr><td class="head">System Name</td><td class="data">
+<input type="text" name="nm" id="nm" size="24" maxlength="24" value="" onchange="parent.menuFrame.warning=true;"></td></tr>
+<tr><td class="head">System Location</td><td class="data">
+<input type="text" name="location" id="location" size="24" maxlength="24" value="" onchange="parent.menuFrame.warning=true;"></td></tr>
+<tr><td class="head">System Contact</td><td class="data">
+<input type="text" name="contact" id="contact" size="24" maxlength="24" value="" onchange="parent.menuFrame.warning=true;"></td></tr>
+</table>
+</td></tr>
+
+
+<tr><td>
+<table width="100%">
+<tr><td class="buttons">
+<input class="button" type="button" value="HELP" name="btnHelp" onclick="GUIpopup('top.topFrame.helpTop', '../help/help_system_name.htm', 'System Name Help', 'yes', 'yes');">
+<input class="button" type="submit" value="APPLY" name="btnSaveSettings">
+<input class="button" type="button" value="CANCEL" name="btnCancel" onclick="loadConfiguration();">
+</td></tr>
+</table>
+</td></tr>
+
+</table>
+</td></tr>
+</table>
+</form>
+</body>
+</html>

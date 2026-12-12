@@ -1,0 +1,105 @@
+[
+ {
+  "advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-full",
+  "auto-negotiation": "done",
+  "full-duplex": "true",
+  "link-partner-advertising": "10M-baseT-full,100M-baseT-full,1G-baseT-full",
+  "name": "ether1",
+  "rate": "1Gbps",
+  "rx-flow-control": "false",
+  "status": "link-ok",
+  "tx-flow-control": "false"
+ },
+ {
+  "advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-full",
+  "auto-negotiation": "done",
+  "full-duplex": "true",
+  "link-partner-advertising": "10M-baseT-full,100M-baseT-full,1G-baseT-full",
+  "name": "ether2",
+  "rate": "1Gbps",
+  "rx-flow-control": "false",
+  "status": "link-ok",
+  "tx-flow-control": "false"
+ },
+ {
+  "advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-full",
+  "auto-negotiation": "done",
+  "full-duplex": "true",
+  "link-partner-advertising": "10M-baseT-full,100M-baseT-full,1G-baseT-full",
+  "name": "ether3",
+  "rate": "1Gbps",
+  "rx-flow-control": "false",
+  "status": "link-ok",
+  "tx-flow-control": "false"
+ },
+ {
+  "advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-full",
+  "auto-negotiation": "done",
+  "full-duplex": "true",
+  "link-partner-advertising": "10M-baseT-full,100M-baseT-full,1G-baseT-full",
+  "name": "ether4",
+  "rate": "1Gbps",
+  "rx-flow-control": "false",
+  "status": "link-ok",
+  "tx-flow-control": "false"
+ },
+ {
+  "advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-full",
+  "auto-negotiation": "done",
+  "full-duplex": "true",
+  "link-partner-advertising": "10M-baseT-full,100M-baseT-full,1G-baseT-full",
+  "name": "ether5",
+  "rate": "100Mbps",
+  "rx-flow-control": "false",
+  "status": "link-ok",
+  "tx-flow-control": "false"
+ },
+ {
+  "auto-negotiation": "incomplete",
+  "name": "ether6",
+  "status": "no-link"
+ },
+ {
+  "advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-full",
+  "auto-negotiation": "done",
+  "full-duplex": "true",
+  "link-partner-advertising": "10M-baseT-full,100M-baseT-full,1G-baseT-full",
+  "name": "ether7",
+  "rate": "1Gbps",
+  "rx-flow-control": "false",
+  "status": "link-ok",
+  "tx-flow-control": "false"
+ },
+ {
+  "advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-full",
+  "auto-negotiation": "done",
+  "full-duplex": "true",
+  "link-partner-advertising": "10M-baseT-full,100M-baseT-full,1G-baseT-full",
+  "name": "ether8",
+  "rate": "100Mbps",
+  "rx-flow-control": "false",
+  "status": "link-ok",
+  "tx-flow-control": "false"
+ },
+ {
+  "auto-negotiation": "incomplete",
+  "name": "sfp-sfpplus1",
+  "sfp-connector-type": "LC",
+  "sfp-manufacturing-date": "24-01-15",
+  "sfp-module-present": "true",
+  "sfp-rx-loss": "true",
+  "sfp-rx-power": "-40dBm",
+  "sfp-supply-voltage": "3.3V",
+  "sfp-temperature": "33C",
+  "sfp-tx-bias-current": "6mA",
+  "sfp-tx-fault": "false",
+  "sfp-tx-power": "-2.4dBm",
+  "sfp-type": "SFP/SFP+/SFP28",
+  "sfp-vendor-name": "FS",
+  "sfp-vendor-part-number": "SFP-10GSR-85",
+  "sfp-vendor-revision": "A",
+  "sfp-vendor-serial": "TESTSFP0001",
+  "sfp-wavelength": "850nm",
+  "status": "no-link"
+ }
+]

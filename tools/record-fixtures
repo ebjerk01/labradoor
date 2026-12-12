@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Record a switch's answers as test fixtures for its labswitch driver (READ-ONLY).
+
+    tools/record-fixtures routeros --url https://192.0.2.10 --user ro --password-file pw --out tests/fixtures/routeros --scrub
+    tools/record-fixtures hp1810g  --url http://192.0.2.28 --password-file pw --community-file c --out tests/fixtures/hp1810g --scrub
+    tools/record-fixtures sg300    --host 192.0.2.30 --user lab --identity key --known-hosts kh --out tests/fixtures/sg300 --scrub
+
+It builds the driver over Recorder-wrapped transports (labswitch/fixtures.py) and calls only its read methods
+(read, inventory, neighbors, macs, metrics; --methods to pick). Every request is checked BEFORE it is sent: GET,
+RouterOS monitor-once/print POSTs, CLI 'show' lines, SNMP get/walk, the 1810G's login/logout; anything else is
+refused and the run stops. On the 1810G the driver's busy rule holds: if a person is logged in to the web UI, the
+web part is skipped, never taken over.
+
+--scrub replaces MACs (02:00:00:…), IPv4 addresses (192.0.2.x), serials and the names it saw (device, neighbors)
+consistently across the files; add more with --scrub-word. Review the files before committing anyway: a scrubber
+only knows what it was told. Secrets are read from files (--password-file, --community-file), never from argv.
+
+Without --out it prints what it would write (names and sizes) and writes nothing.
+
+    tools/record-fixtures rescrub --out tests/fixtures/routeros-recorded [--scrub-word WORD …]
+
+scrubs an existing recording again in place, with what the scrubber knows now (nothing is sent to a device).
+"""
+import argparse
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "sdk", "python"))
+from labswitch import fixtures  # noqa: E402
+from labswitch.drivers.base import DriverError  # noqa: E402
+
+
+def _secret(path):
+    if not path:
+        return ""
+    with open(path, encoding="utf-8") as f:
+        return f.read().strip()
+
+
+def build(args, rec):
+    """The driver over recording transports."""
+    if args.driver == "routeros":
+        from labswitch.drivers.routeros import Rest, RouterOS
+        real = Rest(args.url, args.user, _secret(args.password_file), verify_tls=not args.insecure)
+        return RouterOS(rest=rec.rest(real))
+    if args.driver == "hp1810g":
+        import urllib.parse
+        from labswitch.drivers import _snmp
+        from labswitch.drivers.hp1810g import HP1810G, HPWeb
+        raw = HPWeb(args.url, _secret(args.password_file))
+        web = HPWeb(args.url, _secret(args.password_file), opener=rec.web(lambda m, p, f: raw.req(p, f)))
+        community = _secret(args.community_file)
+        snmp = rec.snmp(_snmp.Snmp(urllib.parse.urlsplit(args.url).hostname, community)) if community else None
+        return HP1810G(web=web, snmp=snmp)
+    if args.driver == "sg300":
+        from labswitch.drivers import sg300
+        real = sg300.SSHCli(args.host, args.user, args.identity, args.known_hosts, port=args.port)
+        return sg300.SG300(cli=rec.cli(real, split=sg300.split_transcript))
+    raise SystemExit(f"unknown driver {args.driver}")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter,
+                                 epilog=__doc__.split("\n\n", 1)[1])
+    ap.add_argument("driver", choices=("routeros", "hp1810g", "sg300", "rescrub"))
+    ap.add_argument("--url", help="routeros, hp1810g: http(s)://<switch>")
+    ap.add_argument("--host", help="sg300: the switch's address")
+    ap.add_argument("--port", type=int, default=22)
+    ap.add_argument("--user", default="")
+    ap.add_argument("--password-file")
+    ap.add_argument("--community-file", help="hp1810g: the SNMP read community, in a file")
+    ap.add_argument("--identity", help="sg300: ssh private key")
+    ap.add_argument("--known-hosts", help="sg300: pinned known_hosts file")
+    ap.add_argument("--insecure", action="store_true", help="routeros: don't verify the TLS certificate")
+    ap.add_argument("--methods", default=",".join(fixtures.READ_METHODS), help="read methods to call (comma list)")
+    ap.add_argument("--out", help="fixture directory to write (tests/fixtures/<brand>); without it: dry run")
+    ap.add_argument("--scrub", action="store_true", help="replace MACs, IPs, serials and names")
+    ap.add_argument("--scrub-word", action="append", default=[], help="one more word to replace (repeatable)")
+    ap.add_argument("--note", default="", help="a note for _meta.json (firmware, model)")
+    args = ap.parse_args(argv)
+    methods = [m for m in args.methods.split(",") if m in fixtures.READ_METHODS + fixtures.EXTRA_METHODS]
+    if args.driver == "rescrub":
+        if not args.out or not os.path.isdir(args.out):
+            print("rescrub needs --out DIR (an existing fixture directory)", file=sys.stderr)
+            return 1
+        changed = fixtures.rescrub(args.out, args.scrub_word)
+        print(f"rescrubbed {len(changed)} files in {args.out}" + (": " + ", ".join(changed) if changed else ""))
+        return 0
+
+    rec = fixtures.Recorder(args.driver)
+    try:
+        drv = build(args, rec)
+        results, errors = fixtures.exercise(drv, methods)
+    except fixtures.ReadOnly as e:
+        print(f"stopped: {e}", file=sys.stderr)
+        return 2
+    except DriverError as e:
+        print(f"stopped: {e}", file=sys.stderr)
+        return 1
+    for m, err in errors.items():
+        print(f"{m}: {err}", file=sys.stderr)
+    scrub = None
+    if args.scrub:
+        scrub = fixtures.Scrubber(fixtures.sensitive_words(results) + args.scrub_word, keep=fixtures.keep_values(results))
+    files = rec.contents(scrub)
+    if not args.out:
+        for name, text in sorted(files.items()):
+            print(f"{len(text):8d}  {name}")
+        print("dry run: nothing written (give --out)")
+        return 0
+    written = rec.save(args.out, scrub, meta={"note": args.note} if args.note else None)
+    print(f"wrote {len(written)} files to {args.out}" + (" (scrubbed)" if scrub else " (NOT scrubbed)"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

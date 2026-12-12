@@ -1,0 +1,20 @@
+[
+ {
+  ".id": "*0",
+  "custom-drop-packet": "7143",
+  "driver-rx-byte": "4242385932",
+  "driver-rx-packet": "24196675",
+  "driver-tx-byte": "6563059736",
+  "driver-tx-packet": "23797051",
+  "invalid": "false",
+  "l3-hw-offloading": "true",
+  "mirror-target": "none",
+  "name": "switch1",
+  "not-learned": "0",
+  "qos-hw-offloading": "false",
+  "rspan": "false",
+  "rspan-egress-vlan-id": "1",
+  "rspan-ingress-vlan-id": "1",
+  "type": "Marvell-98DX3236"
+ }
+]

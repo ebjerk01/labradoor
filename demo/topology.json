@@ -1,0 +1,26 @@
+{
+  "_doc": "Demo mode (gateway/lab/demo.py): the external/network part of the sample lab's map. Fictional: example.com names, RFC 5737 addresses. Format: deploy/topology.json.",
+  "zones": [
+    {"id": "cloud", "label": "~/cloud", "tone": "var(--sig)"},
+    {"id": "remote", "label": "~/remote", "tone": "var(--dim)"},
+    {"id": "home", "label": "~/home · example lab", "tone": "var(--faint)", "home": true}
+  ],
+  "nodes": [
+    {"id": "offsite", "label": "offsite backup", "icon": "cloud", "round": true, "kind": "offsite", "meta": "pbs sync target", "about": "The nightly PBS sync pushes the datastore here (sample data).", "zone": "cloud"},
+    {"id": "dns-provider", "label": "dns provider", "icon": "globe", "round": true, "kind": "edge", "meta": "example.com", "zone": "cloud"},
+    {"id": "internet", "label": "isp · wan", "icon": "globe", "round": true, "kind": "wan", "meta": "203.0.113.10", "bus": true},
+    {"id": "laptop-remote", "label": "laptop (vpn)", "icon": "node", "round": true, "kind": "wireguard", "meta": "roaming", "zone": "remote"},
+    {"id": "gw", "label": "gw", "icon": "router", "kind": "gateway", "meta": "192.0.2.1", "status": {"module": "unifi", "ref": "gw"}},
+    {"id": "sw-core", "label": "sw-core", "icon": "switch", "kind": "switch", "parent": "gw", "children": ["pve1", "pve2"]}
+  ],
+  "links": [
+    {"from": "dns-provider", "to": "internet", "kind": "flow", "label": "dns"},
+    {"from": "offsite", "to": "internet", "kind": "dashed", "label": "sync"},
+    {"from": "laptop-remote", "to": "internet", "kind": "dashed", "label": "wireguard"},
+    {"from": "internet", "to": "gw", "kind": "flow"},
+    {"from": "gw", "to": "sw-core", "kind": "flow"},
+    {"from": "sw-core", "to": "pve1", "kind": "flow"},
+    {"from": "sw-core", "to": "pve2", "kind": "flow"}
+  ],
+  "ownerOnly": {"backup": "backups · restore keys (sample)"}
+}

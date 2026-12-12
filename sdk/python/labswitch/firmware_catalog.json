@@ -1,0 +1,50 @@
+{
+ "_about": "Latest known firmware per driver, for netmgmt's read-only firmware status (labswitch/firmware.py). Updated by hand; a RouterOS device's own update check (/system/package/update latest-version) wins when it is newer. The lab never upgrades a device.",
+ "routeros": {
+  "latest": "7.25.3",
+  "checked": "2026-12-11, stable channel, as reported by a CRS328's own update check",
+  "notes_url": "https://mikrotik.com/download/changelogs",
+  "download_url": "https://mikrotik.com/download",
+  "eos": false,
+  "reboot": "a RouterOS upgrade reboots the switch once (CRS328: about 1-2 minutes without forwarding); a RouterBOOT upgrade needs one more reboot",
+  "steps": [
+   "Back up first: netmgmt → the device → config → back up now (and keep the last commit marked known-good).",
+   "Read the changelog for every version between the current and the target (breaking changes in bridge/VLAN/PoE).",
+   "Pick a maintenance window: everything on the switch loses its link while it reboots.",
+   "Upgrade by hand: WinBox/WebFig System → Packages → Check For Updates → channel stable → Download&Install (or upload the .npk for the arm architecture and reboot).",
+   "After it is back: check netmgmt's inventory shows the new version, then System → RouterBOARD → Upgrade and reboot once more for the boot firmware.",
+   "Verify: ports up, VLANs, PoE, the lab's REST user still works (the inventory reads without errors)."
+  ]
+ },
+ "hp1810g": {
+  "latest": "PA.03.10",
+  "checked": "HP 1800-Software-PA-PB0310 (Dec 2013), the last release for the J9028A/J9029A",
+  "notes_url": "https://support.hpe.com/",
+  "download_url": "https://support.hpe.com/ (search: 1800-Software-PA-PB0310)",
+  "eos": true,
+  "eos_note": "The ProCurve 1800 series is discontinued; PA.03.10 is the final firmware: no security fixes will come.",
+  "reboot": "the firmware upload reboots the switch (about 1 minute without forwarding)",
+  "steps": [
+   "Back up first: netmgmt → the device → config → back up now; also download the config file by hand from the web UI (System → Configuration File Transfer → Download) and keep it OFFLINE: it holds the password and SNMP communities in clear.",
+   "Get 1800-Software-PA-PB0310.zip from HPE's support portal and check its checksum there.",
+   "Log in to the web UI (one admin session: netmgmt leaves it alone while you are in), System → Configuration File Transfer → Upgrade, choose the PA.03.10 file, apply.",
+   "Do not power-cycle while it writes the flash.",
+   "Verify: netmgmt's inventory shows PA.03.10; port speeds and VLANs as before (compare the next config backup with the known-good one)."
+  ]
+ },
+ "sg300": {
+  "latest": "1.4.11.5",
+  "checked": "public Sx300 1.4.11.5 release; not verified against Cisco's site on 2026-12-11",
+  "notes_url": "https://www.cisco.com/c/en/us/support/switches/small-business-300-series-managed-switches/series.html",
+  "download_url": "https://software.cisco.com/",
+  "eos": true,
+  "eos_note": "The Sx300 series is end-of-life per Cisco's EoL notice: verify the end-of-support date there.",
+  "reboot": "the switch reboots into the new image (a few minutes without forwarding)",
+  "steps": [
+   "Back up first (netmgmt config backup = show running-config).",
+   "Download the image from Cisco and check its MD5/SHA there.",
+   "Web UI Administration → File Management → Upgrade/Backup Firmware (HTTP), then make it the active image and reboot in a maintenance window.",
+   "Verify the version and that the SSH key login of the lab user still works."
+  ]
+ }
+}

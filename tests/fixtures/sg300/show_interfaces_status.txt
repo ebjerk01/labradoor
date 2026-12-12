@@ -1,0 +1,21 @@
+# representative, not recorded from the owner's unit: SG300-10PP, firmware 1.4.x layout per the Sx300 CLI guide 1.4
+# and public 1.4.11.5 captures. Placeholder names/MACs. Lines starting with "# " at the top are this header, not output.
+                                             Flow Link          Back   Mdix
+Port     Type         Duplex  Speed Neg      ctrl State       Pressure Mode
+-------- ------------ ------  ----- -------- ---- ----------- -------- -------
+gi1      1G-Copper    Full    1000  Enabled  Off  Up          Disabled On
+gi2      1G-Copper    Full    1000  Enabled  Off  Up          Disabled Off
+gi3      1G-Copper    Full    100   Enabled  Off  Up          Disabled Off
+gi4      1G-Copper      --      --     --     --  Down           --     --
+gi5      1G-Copper    Full    100   Disabled Off  Up          Disabled Off
+gi6      1G-Copper      --      --     --     --  Down           --     --
+gi7      1G-Copper      --      --     --     --  Down           --     --
+gi8      1G-Copper      --      --     --     --  Down           --     --
+gi9      1G-Combo-C     --      --     --     --  Down           --     --
+gi10     1G-Combo-C     --      --     --     --  Down           --     --
+
+                                          Flow    Link
+Ch       Type    Duplex  Speed  Neg      control  State
+-------- ------- ------  -----  -------- -------  -----------
+Po1         --     --      --      --       --    Not Present
+Po2         --     --      --      --       --    Not Present

@@ -1,0 +1,34 @@
+[
+ {
+  ".id": "*V1",
+  "bridge": "bridge",
+  "comment": "lan",
+  "current-tagged": "bridge,ether1,ether3,ether4,ether7",
+  "current-untagged": "ether2,ether5",
+  "disabled": "false",
+  "dynamic": "false",
+  "tagged": "bridge,ether1,ether3,ether4,ether7",
+  "untagged": "ether2,ether5",
+  "vlan-ids": "10"
+ },
+ {
+  ".id": "*V2",
+  "bridge": "bridge",
+  "comment": "iot",
+  "disabled": "false",
+  "dynamic": "false",
+  "tagged": "bridge,ether1,ether3",
+  "untagged": "",
+  "vlan-ids": "20"
+ },
+ {
+  ".id": "*V9",
+  "bridge": "bridge",
+  "comment": "",
+  "disabled": "false",
+  "dynamic": "true",
+  "tagged": "",
+  "untagged": "bridge,ether1,ether3,ether4,ether6,ether7,ether8,sfp-sfpplus1",
+  "vlan-ids": "1"
+ }
+]

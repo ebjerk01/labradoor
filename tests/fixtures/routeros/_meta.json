@@ -1,0 +1,24 @@
+{
+ "brand": "routeros",
+ "device": "MikroTik CRS328-24P-4S+ (cut to ether1-8 + sfp-sfpplus1)",
+ "files": {
+  "GET_interface.json": "synthetic",
+  "GET_interface_bridge.json": "synthetic",
+  "GET_interface_bridge_host.json": "synthetic",
+  "GET_interface_bridge_port.json": "synthetic",
+  "GET_interface_bridge_vlan.json": "synthetic",
+  "GET_interface_ethernet.json": "synthetic",
+  "GET_interface_ethernet_poe.json": "synthetic",
+  "GET_ip_neighbor.json": "synthetic",
+  "GET_system_health.json": "synthetic",
+  "GET_system_identity.json": "synthetic",
+  "GET_system_resource.json": "synthetic",
+  "GET_system_routerboard.json": "synthetic",
+  "POST_interface_ethernet_monitor.json": "synthetic",
+  "POST_interface_ethernet_poe_monitor.json": "synthetic"
+ },
+ "firmware": "RouterOS 7.19.6",
+ "note": "SYNTHETIC: written from the RouterOS 7 REST/CLI documentation (help.mikrotik.com: REST API, Ethernet, PoE-Out, Bridging and Switching, IP/Neighbor discovery, System/Health) and the properties the driver reads, not recorded from a device. Replace with `tools/record-fixtures routeros ... --scrub` once a read-only user exists. Names, MACs (02:00:00:\u2026, 00:00:5e:00:53:\u2026), IPs (192.0.2.x) and serials are placeholders.",
+ "scrubbed": true,
+ "source": "synthetic"
+}

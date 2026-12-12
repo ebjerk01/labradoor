@@ -1,0 +1,7 @@
+# representative, not recorded from the owner's unit: SG300-10PP, firmware 1.4.x layout per the Sx300 CLI guide 1.4
+# and public 1.4.11.5 captures. Placeholder names/MACs. Lines starting with "# " at the top are this header, not output.
+NAME: "1"   DESCR: "SG300-10PP 10-Port Gigabit PoE+ Managed Switch"
+PID: SG300-10PP-K9   VID: V02   SN: PSZ00000000
+
+NAME: "GigabitEthernet9"   DESCR: "SFP-1000Base-SX"
+PID: MGBSX1   VID: V01   SN: TESTSFP0009

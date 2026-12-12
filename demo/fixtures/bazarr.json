@@ -1,0 +1,286 @@
+{
+ "_about": "Bazarr on the 'media' guest: wanted subtitles for the invented sonarr/radarr libraries, three providers (one throttled), the scheduler tasks.",
+ "config": {
+  "url": "http://media.example.com:6767",
+  "api_key": "demo",
+  "verify_tls": false
+ },
+ "settings": {
+  "parent": "media"
+ },
+ "answers": [
+  {
+   "method": "GET",
+   "path": "/api/system/status",
+   "json": {
+    "data": {
+     "bazarr_version": "1.5.3",
+     "sonarr_version": "4.0.15.2941",
+     "radarr_version": "5.26.2.10099",
+     "operating_system": "Linux",
+     "python_version": "3.12.11",
+     "start_time": "$now-518400"
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/badges",
+   "json": {
+    "episodes": 14,
+    "movies": 3,
+    "providers": 1,
+    "status": 1,
+    "sonarr_signalr": "LIVE",
+    "radarr_signalr": "LIVE",
+    "announcements": 0
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/system/health",
+   "json": {
+    "data": [
+     {
+      "object": "Opensubtitles Demo",
+      "issue": "Too many requests; throttled until tomorrow"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/providers",
+   "json": {
+    "data": [
+     {
+      "name": "subsource-demo",
+      "status": "Good",
+      "retry": "-"
+     },
+     {
+      "name": "opensubtitles-demo",
+      "status": "TooManyRequests",
+      "retry": "13:40:00"
+     },
+     {
+      "name": "podnapisi-demo",
+      "status": "Good",
+      "retry": "-"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/system/tasks",
+   "json": {
+    "data": [
+     {
+      "name": "Search for Missing Series Subtitles",
+      "job_id": "wanted_search_missing_subtitles_series",
+      "interval": "every 6 hours",
+      "next_run_in": "2 hours",
+      "next_run_time": "",
+      "job_running": false
+     },
+     {
+      "name": "Search for Missing Movies Subtitles",
+      "job_id": "wanted_search_missing_subtitles_movies",
+      "interval": "every 6 hours",
+      "next_run_in": "2 hours",
+      "next_run_time": "",
+      "job_running": false
+     },
+     {
+      "name": "Sync with Sonarr",
+      "job_id": "update_series",
+      "interval": "every 60 minutes",
+      "next_run_in": "41 minutes",
+      "next_run_time": "",
+      "job_running": true
+     },
+     {
+      "name": "Sync with Radarr",
+      "job_id": "update_movies",
+      "interval": "every 60 minutes",
+      "next_run_in": "41 minutes",
+      "next_run_time": "",
+      "job_running": false
+     },
+     {
+      "name": "Check Health",
+      "job_id": "check_health",
+      "interval": "every 6 hours",
+      "next_run_in": "5 hours",
+      "next_run_time": "",
+      "job_running": false
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/episodes/wanted",
+   "json": {
+    "total": 14,
+    "data": [
+     {
+      "seriesTitle": "The Quiet Harbor",
+      "episode_number": "2x08",
+      "episodeTitle": "The Storm Glass",
+      "sonarrSeriesId": 1,
+      "sonarrEpisodeId": 128,
+      "missing_subtitles": [
+       {
+        "name": "English",
+        "code2": "en",
+        "code3": "enx",
+        "forced": false,
+        "hi": false
+       },
+       {
+        "name": "Norwegian Bokmal",
+        "code2": "nb",
+        "code3": "nbx",
+        "forced": false,
+        "hi": false
+       }
+      ]
+     },
+     {
+      "seriesTitle": "The Quiet Harbor",
+      "episode_number": "2x07",
+      "episodeTitle": "Mooring Lines",
+      "sonarrSeriesId": 1,
+      "sonarrEpisodeId": 127,
+      "missing_subtitles": [
+       {
+        "name": "Norwegian Bokmal",
+        "code2": "nb",
+        "code3": "nbx",
+        "forced": false,
+        "hi": false
+       }
+      ]
+     },
+     {
+      "seriesTitle": "Copper Valley",
+      "episode_number": "1x07",
+      "episodeTitle": "Company Town",
+      "sonarrSeriesId": 3,
+      "sonarrEpisodeId": 307,
+      "missing_subtitles": [
+       {
+        "name": "English",
+        "code2": "en",
+        "code3": "enx",
+        "forced": false,
+        "hi": false
+       }
+      ]
+     },
+     {
+      "seriesTitle": "Night Shift at Orbit Station",
+      "episode_number": "3x05",
+      "episodeTitle": "Spin Gravity",
+      "sonarrSeriesId": 4,
+      "sonarrEpisodeId": 413,
+      "missing_subtitles": [
+       {
+        "name": "English",
+        "code2": "en",
+        "code3": "enx",
+        "forced": false,
+        "hi": false
+       },
+       {
+        "name": "German",
+        "code2": "de",
+        "code3": "dex",
+        "forced": false,
+        "hi": false
+       }
+      ]
+     },
+     {
+      "seriesTitle": "The Cartographer's Daughter",
+      "episode_number": "1x03",
+      "episodeTitle": "Scale Bar",
+      "sonarrSeriesId": 6,
+      "sonarrEpisodeId": 603,
+      "missing_subtitles": [
+       {
+        "name": "Norwegian Bokmal",
+        "code2": "nb",
+        "code3": "nbx",
+        "forced": false,
+        "hi": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/movies/wanted",
+   "json": {
+    "total": 3,
+    "data": [
+     {
+      "title": "Glasshouse",
+      "radarrId": 4,
+      "missing_subtitles": [
+       {
+        "name": "Norwegian Bokmal",
+        "code2": "nb",
+        "code3": "nbx",
+        "forced": false,
+        "hi": false
+       }
+      ]
+     },
+     {
+      "title": "The Tin Astronomer",
+      "radarrId": 9,
+      "missing_subtitles": [
+       {
+        "name": "English",
+        "code2": "en",
+        "code3": "enx",
+        "forced": false,
+        "hi": false
+       },
+       {
+        "name": "French",
+        "code2": "fr",
+        "code3": "frx",
+        "forced": false,
+        "hi": false
+       }
+      ]
+     },
+     {
+      "title": "Harvest of Lanterns",
+      "radarrId": 10,
+      "missing_subtitles": [
+       {
+        "name": "Norwegian Bokmal",
+        "code2": "nb",
+        "code3": "nbx",
+        "forced": false,
+        "hi": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/system/tasks",
+   "json": {}
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+[
+ {
+  ".id": "*D",
+  "name": "voltage",
+  "type": "V",
+  "value": "53.6"
+ },
+ {
+  ".id": "*E",
+  "name": "temperature",
+  "type": "C",
+  "value": "41"
+ },
+ {
+  ".id": "*F",
+  "name": "poe-out-consumption",
+  "type": "W",
+  "value": "14.2"
+ },
+ {
+  ".id": "*10",
+  "name": "fan1-speed",
+  "type": "RPM",
+  "value": "0"
+ },
+ {
+  ".id": "*11",
+  "name": "psu1-state",
+  "type": "",
+  "value": "ok"
+ }
+]

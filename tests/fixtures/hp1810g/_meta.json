@@ -1,0 +1,15 @@
+{
+ "brand": "hp1810g",
+ "device": "HP J9029A (ProCurve 1800-8G; the lab calls it 1810G)",
+ "files": {
+  "lldptbl.html": "synthetic (layout unverified)",
+  "ports_config.html": "recorded (PA.03.01, values reset)",
+  "snmpwalk.txt": "synthetic",
+  "status_ov.html": "synthetic",
+  "system_name.html": "recorded (PA.03.01, name placeholder)"
+ },
+ "firmware": "PA.03.01",
+ "note": "ports_config.html and system_name.html are pages of the real switch (names/values placeholder). The rest is SYNTHETIC (see each file's header): replace with `tools/record-fixtures hp1810g ... --scrub` (SNMP needs the read community; the web pages need nobody logged in).",
+ "scrubbed": true,
+ "source": "mixed"
+}

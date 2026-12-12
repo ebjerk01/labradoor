@@ -1,0 +1,11 @@
+# representative, not recorded from the owner's unit: SG300-10PP, firmware 1.4.x layout per the Sx300 CLI guide 1.4
+# and public 1.4.11.5 captures. Placeholder names/MACs. Lines starting with "# " at the top are this header, not output.
+
+Device ID: 00:00:5e:00:53:21
+Port ID: 00:00:5e:00:53:21
+Capabilities: Bridge, WLAN Access Point
+System Name: ap-office
+System description: UniFi AP-AC-Lite 6.6.77
+Port description: eth0
+Management address: 192.0.2.22 (IP)
+Time To Live: 118 seconds

@@ -1,0 +1,1752 @@
+{
+ "_about": "Seerr through the lab connector `seerr`: invented requests (two pending, one failed, one downloading), recently added titles, issues, users. Posters are four generated colour gradients (base64 PNG answers), shown through ctx.image. The overview is the admin shape for every role: a guest in the demo sees it too.",
+ "config": {
+  "url": "http://media.example.com:5055",
+  "api_key": "demo",
+  "public_url": "https://requests.example.com"
+ },
+ "settings": {
+  "host": "media"
+ },
+ "answers": [
+  {
+   "method": "GET",
+   "path": "/api/img/*/demo-poster-1.png",
+   "base64": "iVBORw0KGgoAAAANSUhEUgAAACgAAAA8CAIAAACb22+3AAABGUlEQVR42sXNay9CAQDH4f9nULrf7+dUp87polIqlUpFwzAMYxiGYczHd77Fb3veP6of/CFUW/0i5Cx/EHIW3wjZ+18I2fNPhKqzD4Qq03eEKntvCFmTV4Ss8QtC5dEzwo2fECrtPiJUHD4gVBzcI2T27xAyd24RMno3CBnda4QK21cI5TuXCOXbFwjlWucINz5DKLt1ilC2eYJQpnGMULp+hFC6tkYo5RwilLJXCCWrS4QSlQVCCWuOULw8Q7jxFKFYaYJQrDhGKGqOEIoYQ4QihQFC4XwfoXCuh1Ao20UolOkgFEy3EQqkWgg3biLkTzYQ8ifqCPniDkK+mI3QZrSKkDdiIeQNlxHyhEoIeYImQhsBA+HGBcQ/14cHA5QOQmIAAAAASUVORK5CYII=",
+   "type": "image/png"
+  },
+  {
+   "method": "GET",
+   "path": "/api/img/*/demo-poster-2.png",
+   "base64": "iVBORw0KGgoAAAANSUhEUgAAACgAAAA8CAIAAACb22+3AAABHElEQVR42sXCDSsDAQDH4f9H2G63l9ttt9t2t7vd7W6z99kSEZGISEREIiISEclH9zF+T4/+Fj2kfuddpH6WU6S+ZylSX7MEqc9pgtTHpIPU+6SD1Ns4Rup1FCP1MoyQeh5GSD0N2kg99kOkHvohUvdLAVJ3vQCp224LqZtuC6nr1EfqKvGRukw8pC46HlLncROps6iB1GnUQOqkXUfqOKwjdRS6SB0GLlIHrRpS+34NqT3fQWrXc5DaaVaR2m5WkdpqVJDarNtIbbg2UutuGam1WhmpVcdCasWxkFpUS0jNKyWkZnYRqaldRGpcLiA1svJIDaw8Uv2SiVSvaCKVFnJIJYUcUnHeQCoyDaRCM4tUkMsi5RsZpDwjg/wHR1uNFO0uivAAAAAASUVORK5CYII=",
+   "type": "image/png"
+  },
+  {
+   "method": "GET",
+   "path": "/api/img/*/demo-poster-3.png",
+   "base64": "iVBORw0KGgoAAAANSUhEUgAAACgAAAA8CAIAAACb22+3AAABG0lEQVR42sXC6VJBAQCG4fcKEEJ2h4NjOZYsIUvIErKkpmWqaZlqqun+f3YZ3zMP5b+9JKXfK0nsn50k9vdWkuLXRpLi51qSwselJPn3lST5t6UkudeFJLmXC0ms57kk1tNMkuzjVJLMw0SSzP25JOm7sSTp25Ek5s1QEvP6TJLUfiBJcteXJLntSWJsupIY61NJEquOJIllW5L4oiVJbH4iSWzWlCQ6bUgSndQliYxrkoRHx5KEh1VJQoOKJKF+WZJgryRJsGtLctQpShJoFyQJtPKS+Js5SfwNSxJfPSuJr5aR5LCalsRbMSXxllOSeOykJJ6iIYm7kJDEnY9LcmDFJHFlo5K4MhFJnGZYEmcqJIkjGZTEYQQl/wE4z7v0K77ACQAAAABJRU5ErkJggg==",
+   "type": "image/png"
+  },
+  {
+   "method": "GET",
+   "path": "/api/img/*/demo-poster-4.png",
+   "base64": "iVBORw0KGgoAAAANSUhEUgAAACgAAAA8CAIAAACb22+3AAABGUlEQVR42sXCaU8BAADH4f8HkPu+7yOEKIQw5AhDCFOrVq1atb7/qz7G79mjv2Maqd9DCqmffQqp710Sqa/7JFKf2wRSH5sEUu/rOFJvd3GkXlcxpF6WMaSeF1GknuZRpB5nEaQephGkjrdhpA6TMFL7cQip3SiE1HYYRGpzE0RqPQgiteoHkFr2Akgtun6k5h0/UrO2D6nptQ+pScuL1LjpRWrU8CA1vPIgNai7kerX3Ej1qi6kupcupDoVJ1LtshOp1rkDqWbJgVSj6ECqXrAjVTuzI1XN25C6yNmQqmStSJVPrUiVMhakiikLUoWkGal8woxULm5CKhszIZWJGpFKR4xIpcInSCVCJ0jFgwakYgEDUlG/AfkPAXvFVKNt22sAAAAASUVORK5CYII=",
+   "type": "image/png"
+  },
+  {
+   "method": "GET",
+   "path": "/api/overview",
+   "json": {
+    "me": {
+     "linked": true,
+     "name": "alex",
+     "id": 1,
+     "public": "https://requests.example.com",
+     "role": "owner",
+     "quota": {
+      "movie": {
+       "limit": 10,
+       "days": 7,
+       "used": 2,
+       "remaining": 8,
+       "restricted": false
+      },
+      "tv": {
+       "limit": 0,
+       "days": 0,
+       "used": 1,
+       "remaining": null,
+       "restricted": false
+      }
+     },
+     "admin": true
+    },
+    "mine": [
+     {
+      "id": 39,
+      "type": "movie",
+      "tmdb": 900003,
+      "title": "Saltwater Kings",
+      "year": 2025,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-1.png",
+      "status": "approved",
+      "media": "processing",
+      "mediaId": 139,
+      "created": "$iso-32400",
+      "updated": "$iso-7200",
+      "seasons": [],
+      "downloads": [
+       {
+        "title": "Saltwater.Kings.2025.2160p.WEB.h265-DEMOGRP",
+        "status": "downloading",
+        "progress": 0.18,
+        "eta": null,
+        "left": "2:41:00"
+       }
+      ],
+      "url": "https://requests.example.com/movie/900003",
+      "seerr": "https://requests.example.com/movie/900003",
+      "is4k": false,
+      "object": "seerr:movie:900003",
+      "by": "alex",
+      "byId": 1,
+      "modifiedBy": "alex",
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/movies",
+      "service": null,
+      "auto": false
+     },
+     {
+      "id": 36,
+      "type": "tv",
+      "tmdb": 800003,
+      "title": "Copper Valley",
+      "year": 2024,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-2.png",
+      "status": "completed",
+      "media": "available",
+      "mediaId": 136,
+      "created": "$iso-3456000",
+      "updated": "$iso-72000",
+      "seasons": [
+       {
+        "n": 1,
+        "status": "available"
+       }
+      ],
+      "downloads": [],
+      "url": "https://requests.example.com/tv/800003",
+      "seerr": "https://requests.example.com/tv/800003",
+      "is4k": false,
+      "object": "seerr:tv:800003",
+      "by": "alex",
+      "byId": 1,
+      "modifiedBy": "alex",
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/tv",
+      "service": null,
+      "auto": false
+     }
+    ],
+    "recent": [
+     {
+      "type": "tv",
+      "tmdb": 800001,
+      "title": "The Quiet Harbor",
+      "year": 2023,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-3.png",
+      "status": "partial",
+      "added": "$iso-14400",
+      "url": "https://requests.example.com/tv/800001"
+     },
+     {
+      "type": "tv",
+      "tmdb": 800003,
+      "title": "Copper Valley",
+      "year": 2024,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-4.png",
+      "status": "available",
+      "added": "$iso-72000",
+      "url": "https://requests.example.com/tv/800003"
+     },
+     {
+      "type": "movie",
+      "tmdb": 900002,
+      "title": "The Long Thaw",
+      "year": 2023,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-1.png",
+      "status": "available",
+      "added": "$iso-259200",
+      "url": "https://requests.example.com/movie/900002"
+     },
+     {
+      "type": "movie",
+      "tmdb": 900004,
+      "title": "Glasshouse",
+      "year": 2022,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-2.png",
+      "status": "available",
+      "added": "$iso-691200",
+      "url": "https://requests.example.com/movie/900004"
+     },
+     {
+      "type": "movie",
+      "tmdb": 900001,
+      "title": "Paper Comet",
+      "year": 2024,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-3.png",
+      "status": "available",
+      "added": "$iso-4752000",
+      "url": "https://requests.example.com/movie/900001"
+     }
+    ],
+    "all": [
+     {
+      "id": 41,
+      "type": "movie",
+      "tmdb": 900008,
+      "title": "Second Sunrise",
+      "year": 2026,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-4.png",
+      "status": "pending",
+      "media": "pending",
+      "mediaId": 141,
+      "created": "$iso-10800",
+      "updated": "$iso-10740",
+      "seasons": [],
+      "downloads": [],
+      "url": "https://requests.example.com/movie/900008",
+      "seerr": "https://requests.example.com/movie/900008",
+      "is4k": false,
+      "object": "seerr:movie:900008",
+      "by": "robin",
+      "byId": 2,
+      "modifiedBy": null,
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/movies",
+      "service": null,
+      "auto": false
+     },
+     {
+      "id": 40,
+      "type": "tv",
+      "tmdb": 800008,
+      "title": "Signal & Noise",
+      "year": 2026,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-1.png",
+      "status": "pending",
+      "media": "pending",
+      "mediaId": 140,
+      "created": "$iso-72000",
+      "updated": "$iso-71940",
+      "seasons": [
+       {
+        "n": 1,
+        "status": "pending"
+       }
+      ],
+      "downloads": [],
+      "url": "https://requests.example.com/tv/800008",
+      "seerr": "https://requests.example.com/tv/800008",
+      "is4k": false,
+      "object": "seerr:tv:800008",
+      "by": "kids",
+      "byId": 3,
+      "modifiedBy": null,
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/tv",
+      "service": null,
+      "auto": false
+     },
+     {
+      "id": 39,
+      "type": "movie",
+      "tmdb": 900003,
+      "title": "Saltwater Kings",
+      "year": 2025,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-2.png",
+      "status": "approved",
+      "media": "processing",
+      "mediaId": 139,
+      "created": "$iso-32400",
+      "updated": "$iso-7200",
+      "seasons": [],
+      "downloads": [
+       {
+        "title": "Saltwater.Kings.2025.2160p.WEB.h265-DEMOGRP",
+        "status": "downloading",
+        "progress": 0.18,
+        "eta": null,
+        "left": "2:41:00"
+       }
+      ],
+      "url": "https://requests.example.com/movie/900003",
+      "seerr": "https://requests.example.com/movie/900003",
+      "is4k": false,
+      "object": "seerr:movie:900003",
+      "by": "alex",
+      "byId": 1,
+      "modifiedBy": "alex",
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/movies",
+      "service": null,
+      "auto": false
+     },
+     {
+      "id": 38,
+      "type": "tv",
+      "tmdb": 800006,
+      "title": "The Cartographer's Daughter",
+      "year": 2025,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-3.png",
+      "status": "approved",
+      "media": "partial",
+      "mediaId": 138,
+      "created": "$iso-345600",
+      "updated": "$iso-21600",
+      "seasons": [
+       {
+        "n": 1,
+        "status": "partial"
+       }
+      ],
+      "downloads": [],
+      "url": "https://requests.example.com/tv/800006",
+      "seerr": "https://requests.example.com/tv/800006",
+      "is4k": false,
+      "object": "seerr:tv:800006",
+      "by": "robin",
+      "byId": 2,
+      "modifiedBy": "alex",
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/tv",
+      "service": null,
+      "auto": false
+     },
+     {
+      "id": 37,
+      "type": "movie",
+      "tmdb": 900006,
+      "title": "A Map of Small Rivers",
+      "year": 2024,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-4.png",
+      "status": "failed",
+      "media": "processing",
+      "mediaId": 137,
+      "created": "$iso-172800",
+      "updated": "$iso-10800",
+      "seasons": [],
+      "downloads": [],
+      "url": "https://requests.example.com/movie/900006",
+      "seerr": "https://requests.example.com/movie/900006",
+      "is4k": false,
+      "object": "seerr:movie:900006",
+      "by": "sam",
+      "byId": 4,
+      "modifiedBy": "alex",
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/movies",
+      "service": null,
+      "auto": false
+     },
+     {
+      "id": 36,
+      "type": "tv",
+      "tmdb": 800003,
+      "title": "Copper Valley",
+      "year": 2024,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-1.png",
+      "status": "completed",
+      "media": "available",
+      "mediaId": 136,
+      "created": "$iso-3456000",
+      "updated": "$iso-72000",
+      "seasons": [
+       {
+        "n": 1,
+        "status": "available"
+       }
+      ],
+      "downloads": [],
+      "url": "https://requests.example.com/tv/800003",
+      "seerr": "https://requests.example.com/tv/800003",
+      "is4k": false,
+      "object": "seerr:tv:800003",
+      "by": "alex",
+      "byId": 1,
+      "modifiedBy": "alex",
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/tv",
+      "service": null,
+      "auto": false
+     },
+     {
+      "id": 35,
+      "type": "movie",
+      "tmdb": 900001,
+      "title": "Paper Comet",
+      "year": 2024,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-2.png",
+      "status": "completed",
+      "media": "available",
+      "mediaId": 135,
+      "created": "$iso-5184000",
+      "updated": "$iso-4752000",
+      "seasons": [],
+      "downloads": [],
+      "url": "https://requests.example.com/movie/900001",
+      "seerr": "https://requests.example.com/movie/900001",
+      "is4k": false,
+      "object": "seerr:movie:900001",
+      "by": "robin",
+      "byId": 2,
+      "modifiedBy": "alex",
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/movies",
+      "service": null,
+      "auto": false
+     },
+     {
+      "id": 34,
+      "type": "movie",
+      "tmdb": 900011,
+      "title": "Brass Orchestra",
+      "year": 2022,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-3.png",
+      "status": "declined",
+      "media": "unknown",
+      "mediaId": 134,
+      "created": "$iso-864000",
+      "updated": "$iso-777600",
+      "seasons": [],
+      "downloads": [],
+      "url": "https://requests.example.com/movie/900011",
+      "seerr": "https://requests.example.com/movie/900011",
+      "is4k": false,
+      "object": "seerr:movie:900011",
+      "by": "kids",
+      "byId": 3,
+      "modifiedBy": "alex",
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/movies",
+      "service": null,
+      "auto": false
+     }
+    ],
+    "pending": [
+     {
+      "id": 41,
+      "type": "movie",
+      "tmdb": 900008,
+      "title": "Second Sunrise",
+      "year": 2026,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-4.png",
+      "status": "pending",
+      "media": "pending",
+      "mediaId": 141,
+      "created": "$iso-10800",
+      "updated": "$iso-10740",
+      "seasons": [],
+      "downloads": [],
+      "url": "https://requests.example.com/movie/900008",
+      "seerr": "https://requests.example.com/movie/900008",
+      "is4k": false,
+      "object": "seerr:movie:900008",
+      "by": "robin",
+      "byId": 2,
+      "modifiedBy": null,
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/movies",
+      "service": null,
+      "auto": false
+     },
+     {
+      "id": 40,
+      "type": "tv",
+      "tmdb": 800008,
+      "title": "Signal & Noise",
+      "year": 2026,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-1.png",
+      "status": "pending",
+      "media": "pending",
+      "mediaId": 140,
+      "created": "$iso-72000",
+      "updated": "$iso-71940",
+      "seasons": [
+       {
+        "n": 1,
+        "status": "pending"
+       }
+      ],
+      "downloads": [],
+      "url": "https://requests.example.com/tv/800008",
+      "seerr": "https://requests.example.com/tv/800008",
+      "is4k": false,
+      "object": "seerr:tv:800008",
+      "by": "kids",
+      "byId": 3,
+      "modifiedBy": null,
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/tv",
+      "service": null,
+      "auto": false
+     }
+    ],
+    "failed": [
+     {
+      "id": 37,
+      "type": "movie",
+      "tmdb": 900006,
+      "title": "A Map of Small Rivers",
+      "year": 2024,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-2.png",
+      "status": "failed",
+      "media": "processing",
+      "mediaId": 137,
+      "created": "$iso-172800",
+      "updated": "$iso-10800",
+      "seasons": [],
+      "downloads": [],
+      "url": "https://requests.example.com/movie/900006",
+      "seerr": "https://requests.example.com/movie/900006",
+      "is4k": false,
+      "object": "seerr:movie:900006",
+      "by": "sam",
+      "byId": 4,
+      "modifiedBy": "alex",
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/movies",
+      "service": null,
+      "auto": false
+     }
+    ],
+    "counts": {
+     "total": 34,
+     "movie": 21,
+     "tv": 13,
+     "pending": 2,
+     "approved": 2,
+     "declined": 1,
+     "processing": 2,
+     "available": 27,
+     "completed": 27
+    },
+    "issues": {
+     "open": 2,
+     "total": 5
+    },
+    "version": "3.0.1",
+    "updateAvailable": false,
+    "commitsBehind": 0,
+    "restartRequired": false,
+    "users": [
+     {
+      "id": 1,
+      "name": "alex",
+      "requests": 14
+     },
+     {
+      "id": 2,
+      "name": "robin",
+      "requests": 11
+     },
+     {
+      "id": 3,
+      "name": "kids",
+      "requests": 6
+     },
+     {
+      "id": 4,
+      "name": "sam",
+      "requests": 3
+     }
+    ],
+    "at": "$now"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/requests",
+   "query": {
+    "filter": "pending"
+   },
+   "json": {
+    "results": [
+     {
+      "id": 41,
+      "type": "movie",
+      "tmdb": 900008,
+      "title": "Second Sunrise",
+      "year": 2026,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-3.png",
+      "status": "pending",
+      "media": "pending",
+      "mediaId": 141,
+      "created": "$iso-10800",
+      "updated": "$iso-10740",
+      "seasons": [],
+      "downloads": [],
+      "url": "https://requests.example.com/movie/900008",
+      "seerr": "https://requests.example.com/movie/900008",
+      "is4k": false,
+      "object": "seerr:movie:900008",
+      "by": "robin",
+      "byId": 2,
+      "modifiedBy": null,
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/movies",
+      "service": null,
+      "auto": false
+     },
+     {
+      "id": 40,
+      "type": "tv",
+      "tmdb": 800008,
+      "title": "Signal & Noise",
+      "year": 2026,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-4.png",
+      "status": "pending",
+      "media": "pending",
+      "mediaId": 140,
+      "created": "$iso-72000",
+      "updated": "$iso-71940",
+      "seasons": [
+       {
+        "n": 1,
+        "status": "pending"
+       }
+      ],
+      "downloads": [],
+      "url": "https://requests.example.com/tv/800008",
+      "seerr": "https://requests.example.com/tv/800008",
+      "is4k": false,
+      "object": "seerr:tv:800008",
+      "by": "kids",
+      "byId": 3,
+      "modifiedBy": null,
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/tv",
+      "service": null,
+      "auto": false
+     }
+    ],
+    "total": 2,
+    "take": 30,
+    "skip": 0,
+    "filter": "pending"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/requests",
+   "query": {
+    "filter": "failed"
+   },
+   "json": {
+    "results": [
+     {
+      "id": 37,
+      "type": "movie",
+      "tmdb": 900006,
+      "title": "A Map of Small Rivers",
+      "year": 2024,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-1.png",
+      "status": "failed",
+      "media": "processing",
+      "mediaId": 137,
+      "created": "$iso-172800",
+      "updated": "$iso-10800",
+      "seasons": [],
+      "downloads": [],
+      "url": "https://requests.example.com/movie/900006",
+      "seerr": "https://requests.example.com/movie/900006",
+      "is4k": false,
+      "object": "seerr:movie:900006",
+      "by": "sam",
+      "byId": 4,
+      "modifiedBy": "alex",
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/movies",
+      "service": null,
+      "auto": false
+     }
+    ],
+    "total": 1,
+    "take": 30,
+    "skip": 0,
+    "filter": "failed"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/requests",
+   "json": {
+    "results": [
+     {
+      "id": 41,
+      "type": "movie",
+      "tmdb": 900008,
+      "title": "Second Sunrise",
+      "year": 2026,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-2.png",
+      "status": "pending",
+      "media": "pending",
+      "mediaId": 141,
+      "created": "$iso-10800",
+      "updated": "$iso-10740",
+      "seasons": [],
+      "downloads": [],
+      "url": "https://requests.example.com/movie/900008",
+      "seerr": "https://requests.example.com/movie/900008",
+      "is4k": false,
+      "object": "seerr:movie:900008",
+      "by": "robin",
+      "byId": 2,
+      "modifiedBy": null,
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/movies",
+      "service": null,
+      "auto": false
+     },
+     {
+      "id": 40,
+      "type": "tv",
+      "tmdb": 800008,
+      "title": "Signal & Noise",
+      "year": 2026,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-3.png",
+      "status": "pending",
+      "media": "pending",
+      "mediaId": 140,
+      "created": "$iso-72000",
+      "updated": "$iso-71940",
+      "seasons": [
+       {
+        "n": 1,
+        "status": "pending"
+       }
+      ],
+      "downloads": [],
+      "url": "https://requests.example.com/tv/800008",
+      "seerr": "https://requests.example.com/tv/800008",
+      "is4k": false,
+      "object": "seerr:tv:800008",
+      "by": "kids",
+      "byId": 3,
+      "modifiedBy": null,
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/tv",
+      "service": null,
+      "auto": false
+     },
+     {
+      "id": 39,
+      "type": "movie",
+      "tmdb": 900003,
+      "title": "Saltwater Kings",
+      "year": 2025,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-4.png",
+      "status": "approved",
+      "media": "processing",
+      "mediaId": 139,
+      "created": "$iso-32400",
+      "updated": "$iso-7200",
+      "seasons": [],
+      "downloads": [
+       {
+        "title": "Saltwater.Kings.2025.2160p.WEB.h265-DEMOGRP",
+        "status": "downloading",
+        "progress": 0.18,
+        "eta": null,
+        "left": "2:41:00"
+       }
+      ],
+      "url": "https://requests.example.com/movie/900003",
+      "seerr": "https://requests.example.com/movie/900003",
+      "is4k": false,
+      "object": "seerr:movie:900003",
+      "by": "alex",
+      "byId": 1,
+      "modifiedBy": "alex",
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/movies",
+      "service": null,
+      "auto": false
+     },
+     {
+      "id": 38,
+      "type": "tv",
+      "tmdb": 800006,
+      "title": "The Cartographer's Daughter",
+      "year": 2025,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-1.png",
+      "status": "approved",
+      "media": "partial",
+      "mediaId": 138,
+      "created": "$iso-345600",
+      "updated": "$iso-21600",
+      "seasons": [
+       {
+        "n": 1,
+        "status": "partial"
+       }
+      ],
+      "downloads": [],
+      "url": "https://requests.example.com/tv/800006",
+      "seerr": "https://requests.example.com/tv/800006",
+      "is4k": false,
+      "object": "seerr:tv:800006",
+      "by": "robin",
+      "byId": 2,
+      "modifiedBy": "alex",
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/tv",
+      "service": null,
+      "auto": false
+     },
+     {
+      "id": 37,
+      "type": "movie",
+      "tmdb": 900006,
+      "title": "A Map of Small Rivers",
+      "year": 2024,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-2.png",
+      "status": "failed",
+      "media": "processing",
+      "mediaId": 137,
+      "created": "$iso-172800",
+      "updated": "$iso-10800",
+      "seasons": [],
+      "downloads": [],
+      "url": "https://requests.example.com/movie/900006",
+      "seerr": "https://requests.example.com/movie/900006",
+      "is4k": false,
+      "object": "seerr:movie:900006",
+      "by": "sam",
+      "byId": 4,
+      "modifiedBy": "alex",
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/movies",
+      "service": null,
+      "auto": false
+     },
+     {
+      "id": 36,
+      "type": "tv",
+      "tmdb": 800003,
+      "title": "Copper Valley",
+      "year": 2024,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-3.png",
+      "status": "completed",
+      "media": "available",
+      "mediaId": 136,
+      "created": "$iso-3456000",
+      "updated": "$iso-72000",
+      "seasons": [
+       {
+        "n": 1,
+        "status": "available"
+       }
+      ],
+      "downloads": [],
+      "url": "https://requests.example.com/tv/800003",
+      "seerr": "https://requests.example.com/tv/800003",
+      "is4k": false,
+      "object": "seerr:tv:800003",
+      "by": "alex",
+      "byId": 1,
+      "modifiedBy": "alex",
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/tv",
+      "service": null,
+      "auto": false
+     },
+     {
+      "id": 35,
+      "type": "movie",
+      "tmdb": 900001,
+      "title": "Paper Comet",
+      "year": 2024,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-4.png",
+      "status": "completed",
+      "media": "available",
+      "mediaId": 135,
+      "created": "$iso-5184000",
+      "updated": "$iso-4752000",
+      "seasons": [],
+      "downloads": [],
+      "url": "https://requests.example.com/movie/900001",
+      "seerr": "https://requests.example.com/movie/900001",
+      "is4k": false,
+      "object": "seerr:movie:900001",
+      "by": "robin",
+      "byId": 2,
+      "modifiedBy": "alex",
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/movies",
+      "service": null,
+      "auto": false
+     },
+     {
+      "id": 34,
+      "type": "movie",
+      "tmdb": 900011,
+      "title": "Brass Orchestra",
+      "year": 2022,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-1.png",
+      "status": "declined",
+      "media": "unknown",
+      "mediaId": 134,
+      "created": "$iso-864000",
+      "updated": "$iso-777600",
+      "seasons": [],
+      "downloads": [],
+      "url": "https://requests.example.com/movie/900011",
+      "seerr": "https://requests.example.com/movie/900011",
+      "is4k": false,
+      "object": "seerr:movie:900011",
+      "by": "kids",
+      "byId": 3,
+      "modifiedBy": "alex",
+      "serverId": 0,
+      "profileId": 4,
+      "rootFolder": "/data/media/movies",
+      "service": null,
+      "auto": false
+     }
+    ],
+    "total": 8,
+    "take": 30,
+    "skip": 0,
+    "filter": "all"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/search",
+   "json": {
+    "results": [
+     {
+      "type": "movie",
+      "tmdb": 900008,
+      "title": "Second Sunrise",
+      "year": 2026,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-2.png",
+      "rating": 0,
+      "status": "pending",
+      "pop": 40.0,
+      "role": null
+     },
+     {
+      "type": "movie",
+      "tmdb": 900003,
+      "title": "Saltwater Kings",
+      "year": 2025,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-3.png",
+      "rating": 6.8,
+      "status": "processing",
+      "pop": 40.0,
+      "role": null
+     },
+     {
+      "type": "tv",
+      "tmdb": 800008,
+      "title": "Signal & Noise",
+      "year": 2026,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-4.png",
+      "rating": 0,
+      "status": "pending",
+      "pop": 40.0,
+      "role": null
+     },
+     {
+      "type": "tv",
+      "tmdb": 800009,
+      "title": "The Owl Lighthouse",
+      "year": 2025,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-1.png",
+      "rating": 7.9,
+      "status": "unknown",
+      "pop": 40.0,
+      "role": null
+     },
+     {
+      "type": "movie",
+      "tmdb": 900011,
+      "title": "Brass Orchestra",
+      "year": 2022,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-2.png",
+      "rating": 6.2,
+      "status": "unknown",
+      "pop": 40.0,
+      "role": null
+     }
+    ],
+    "page": 1,
+    "pages": 1,
+    "total": 5
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/discover/*",
+   "json": {
+    "results": [
+     {
+      "type": "movie",
+      "tmdb": 900008,
+      "title": "Second Sunrise",
+      "year": 2026,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-3.png",
+      "rating": 0,
+      "status": "pending",
+      "pop": 40.0,
+      "role": null
+     },
+     {
+      "type": "movie",
+      "tmdb": 900003,
+      "title": "Saltwater Kings",
+      "year": 2025,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-4.png",
+      "rating": 6.8,
+      "status": "processing",
+      "pop": 40.0,
+      "role": null
+     },
+     {
+      "type": "tv",
+      "tmdb": 800008,
+      "title": "Signal & Noise",
+      "year": 2026,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-1.png",
+      "rating": 0,
+      "status": "pending",
+      "pop": 40.0,
+      "role": null
+     },
+     {
+      "type": "tv",
+      "tmdb": 800009,
+      "title": "The Owl Lighthouse",
+      "year": 2025,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-2.png",
+      "rating": 7.9,
+      "status": "unknown",
+      "pop": 40.0,
+      "role": null
+     },
+     {
+      "type": "movie",
+      "tmdb": 900011,
+      "title": "Brass Orchestra",
+      "year": 2022,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-3.png",
+      "rating": 6.2,
+      "status": "unknown",
+      "pop": 40.0,
+      "role": null
+     },
+     {
+      "type": "tv",
+      "tmdb": 800001,
+      "title": "The Quiet Harbor",
+      "year": 2023,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-4.png",
+      "rating": 8.3,
+      "status": "partial",
+      "pop": 40.0,
+      "role": null
+     },
+     {
+      "type": "movie",
+      "tmdb": 900001,
+      "title": "Paper Comet",
+      "year": 2024,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-1.png",
+      "rating": 7.4,
+      "status": "available",
+      "pop": 40.0,
+      "role": null
+     },
+     {
+      "type": "movie",
+      "tmdb": 900004,
+      "title": "Glasshouse",
+      "year": 2022,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-2.png",
+      "rating": 7.7,
+      "status": "available",
+      "pop": 40.0,
+      "role": null
+     }
+    ],
+    "page": 1,
+    "pages": 1
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/tv/800001",
+   "json": {
+    "type": "tv",
+    "tmdb": 800001,
+    "title": "The Quiet Harbor",
+    "year": 2023,
+    "poster": "/api/m/seerr/api/img/w185/demo-poster-3.png",
+    "overview": "A harbour town keeps its secrets until a stranger buys the old ferry. (Invented for the demo.)",
+    "rating": 7.4,
+    "genres": [
+     "Drama",
+     "Mystery"
+    ],
+    "runtime": 48,
+    "state": "Returning Series",
+    "media": {
+     "id": 201,
+     "status": "partial",
+     "status4k": "unknown",
+     "jellyfin": null,
+     "jellyfin4k": null,
+     "seasons": {
+      "1": "available",
+      "2": "partial"
+     },
+     "requests": [],
+     "downloads": [],
+     "service": null,
+     "service4k": null,
+     "added": "$iso-2592000",
+     "issues": 1,
+     "slug": null,
+     "serviceId": 0,
+     "externalId": 1
+    },
+    "seerr": "https://requests.example.com/tv/800001",
+    "object": "seerr:tv:800001",
+    "can4k": false,
+    "partial": true,
+    "cast": [
+     {
+      "id": 70001,
+      "name": "Mira Example",
+      "role": "Harbourmaster"
+     },
+     {
+      "id": 70002,
+      "name": "Tomas Sample",
+      "role": "Ferryman"
+     }
+    ],
+    "tvdb": null,
+    "network": "Northlight",
+    "seasons": [
+     {
+      "n": 1,
+      "name": "Season 1",
+      "episodes": 10,
+      "air": "2023-03-01",
+      "status": "available"
+     },
+     {
+      "n": 2,
+      "name": "Season 2",
+      "episodes": 10,
+      "air": "2026-10-01",
+      "status": "partial"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/tv/*",
+   "json": {
+    "type": "tv",
+    "tmdb": 800008,
+    "title": "Signal & Noise",
+    "year": 2026,
+    "poster": "/api/m/seerr/api/img/w185/demo-poster-4.png",
+    "overview": "Two radio operators hear something on the wrong frequency. (Invented.)",
+    "rating": 7.4,
+    "genres": [
+     "Sci-Fi"
+    ],
+    "runtime": 48,
+    "state": "Returning Series",
+    "media": {
+     "id": 208,
+     "status": "partial",
+     "status4k": "unknown",
+     "jellyfin": null,
+     "jellyfin4k": null,
+     "seasons": {
+      "1": "available",
+      "2": "partial"
+     },
+     "requests": [],
+     "downloads": [],
+     "service": null,
+     "service4k": null,
+     "added": "$iso-2592000",
+     "issues": 1,
+     "slug": null,
+     "serviceId": 0,
+     "externalId": 1
+    },
+    "seerr": "https://requests.example.com/tv/800008",
+    "object": "seerr:tv:800008",
+    "can4k": false,
+    "partial": true,
+    "cast": [
+     {
+      "id": 70001,
+      "name": "Mira Example",
+      "role": "Harbourmaster"
+     },
+     {
+      "id": 70002,
+      "name": "Tomas Sample",
+      "role": "Ferryman"
+     }
+    ],
+    "tvdb": null,
+    "network": "Kestrel+",
+    "seasons": [
+     {
+      "n": 1,
+      "name": "Season 1",
+      "episodes": 8,
+      "air": "2026-12-05",
+      "status": "pending"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/movie/*",
+   "json": {
+    "type": "movie",
+    "tmdb": 900003,
+    "title": "Saltwater Kings",
+    "year": 2025,
+    "poster": "/api/m/seerr/api/img/w185/demo-poster-1.png",
+    "overview": "Three siblings inherit a failing oyster farm. (Invented.)",
+    "rating": 7.4,
+    "genres": [
+     "Comedy",
+     "Drama"
+    ],
+    "runtime": 112,
+    "state": "Released",
+    "media": {
+     "id": 203,
+     "status": "processing",
+     "status4k": "unknown",
+     "jellyfin": null,
+     "jellyfin4k": null,
+     "seasons": {},
+     "requests": [],
+     "downloads": [],
+     "service": null,
+     "service4k": null,
+     "added": "$iso-2592000",
+     "issues": 1,
+     "slug": null,
+     "serviceId": 0,
+     "externalId": 1
+    },
+    "seerr": "https://requests.example.com/movie/900003",
+    "object": "seerr:movie:900003",
+    "can4k": false,
+    "partial": true,
+    "cast": [
+     {
+      "id": 70001,
+      "name": "Mira Example",
+      "role": "Harbourmaster"
+     },
+     {
+      "id": 70002,
+      "name": "Tomas Sample",
+      "role": "Ferryman"
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/person/*",
+   "json": {
+    "id": 70001,
+    "name": "Mira Example",
+    "poster": "/api/m/seerr/api/img/w185/demo-poster-2.png",
+    "dept": "Acting",
+    "born": "1980-01-01",
+    "bio": "An invented actor for the demo.",
+    "credits": [
+     {
+      "type": "movie",
+      "tmdb": 900011,
+      "title": "Brass Orchestra",
+      "year": 2022,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-3.png",
+      "rating": 6.2,
+      "status": "unknown",
+      "pop": 40.0,
+      "role": null
+     },
+     {
+      "type": "tv",
+      "tmdb": 800001,
+      "title": "The Quiet Harbor",
+      "year": 2023,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-4.png",
+      "rating": 8.3,
+      "status": "partial",
+      "pop": 40.0,
+      "role": null
+     },
+     {
+      "type": "movie",
+      "tmdb": 900001,
+      "title": "Paper Comet",
+      "year": 2024,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-1.png",
+      "rating": 7.4,
+      "status": "available",
+      "pop": 40.0,
+      "role": null
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/issues/7",
+   "json": {
+    "id": 7,
+    "type": "subtitles",
+    "status": "open",
+    "season": 2,
+    "episode": 7,
+    "by": "robin",
+    "created": "$iso-172800",
+    "updated": "$iso-86400",
+    "mediaType": "tv",
+    "tmdb": 800001,
+    "title": "The Quiet Harbor",
+    "year": 2023,
+    "poster": "/api/m/seerr/api/img/w185/demo-poster-2.png",
+    "mediaId": 201,
+    "object": "seerr:tv:800001",
+    "comments": 2,
+    "thread": [
+     {
+      "id": 1,
+      "by": "robin",
+      "at": "$iso-172800",
+      "message": "The Norwegian subtitles are out of sync by about two seconds."
+     },
+     {
+      "id": 2,
+      "by": "alex",
+      "at": "$iso-86400",
+      "message": "Searching for another release in Bazarr."
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/issues/*",
+   "json": {
+    "id": 6,
+    "type": "audio",
+    "status": "open",
+    "season": null,
+    "episode": null,
+    "by": "kids",
+    "created": "$iso-432000",
+    "updated": "$iso-432000",
+    "mediaType": "movie",
+    "tmdb": 900004,
+    "title": "Glasshouse",
+    "year": 2022,
+    "poster": "/api/m/seerr/api/img/w185/demo-poster-3.png",
+    "mediaId": 204,
+    "object": "seerr:movie:900004",
+    "comments": 1,
+    "thread": [
+     {
+      "id": 3,
+      "by": "kids",
+      "at": "$iso-432000",
+      "message": "No sound after the first scene."
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/issues",
+   "json": {
+    "results": [
+     {
+      "id": 7,
+      "type": "subtitles",
+      "status": "open",
+      "season": 2,
+      "episode": 7,
+      "by": "robin",
+      "created": "$iso-172800",
+      "updated": "$iso-86400",
+      "mediaType": "tv",
+      "tmdb": 800001,
+      "title": "The Quiet Harbor",
+      "year": 2023,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-4.png",
+      "mediaId": 201,
+      "object": "seerr:tv:800001",
+      "comments": 2
+     },
+     {
+      "id": 6,
+      "type": "audio",
+      "status": "open",
+      "season": null,
+      "episode": null,
+      "by": "kids",
+      "created": "$iso-432000",
+      "updated": "$iso-432000",
+      "mediaType": "movie",
+      "tmdb": 900004,
+      "title": "Glasshouse",
+      "year": 2022,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-1.png",
+      "mediaId": 204,
+      "object": "seerr:movie:900004",
+      "comments": 1
+     },
+     {
+      "id": 5,
+      "type": "video",
+      "status": "resolved",
+      "season": null,
+      "episode": null,
+      "by": "alex",
+      "created": "$iso-1728000",
+      "updated": "$iso-1555200",
+      "mediaType": "movie",
+      "tmdb": 900001,
+      "title": "Paper Comet",
+      "year": 2024,
+      "poster": "/api/m/seerr/api/img/w185/demo-poster-2.png",
+      "mediaId": 135,
+      "object": "seerr:movie:900001",
+      "comments": 3
+     }
+    ],
+    "total": 3,
+    "counts": {
+     "total": 5,
+     "open": 2,
+     "closed": 3,
+     "video": 1,
+     "audio": 2,
+     "subtitles": 2,
+     "others": 0
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/users/jellyfin",
+   "json": {
+    "users": [
+     {
+      "id": "00000001000040008000000000000001",
+      "name": "alex",
+      "imported": true
+     },
+     {
+      "id": "00000002000040008000000000000002",
+      "name": "robin",
+      "imported": true
+     },
+     {
+      "id": "00000003000040008000000000000003",
+      "name": "kids",
+      "imported": true
+     },
+     {
+      "id": "00000004000040008000000000000004",
+      "name": "guest-tv",
+      "imported": false
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/users",
+   "json": {
+    "users": [
+     {
+      "id": 1,
+      "name": "alex",
+      "jellyfin": "alex",
+      "type": "jellyfin",
+      "permissions": 2,
+      "flags": [
+       "ADMIN"
+      ],
+      "admin": true,
+      "requests": 14,
+      "created": "$iso-30240000",
+      "lab": [
+       "alex"
+      ],
+      "quotaSet": {
+       "movieLimit": null,
+       "movieDays": null,
+       "tvLimit": null,
+       "tvDays": null
+      },
+      "quota": {
+       "movie": {
+        "limit": 10,
+        "days": 7,
+        "used": 2,
+        "remaining": 8,
+        "restricted": false
+       },
+       "tv": {
+        "limit": 0,
+        "days": 0,
+        "used": 1,
+        "remaining": null,
+        "restricted": false
+       }
+      }
+     },
+     {
+      "id": 2,
+      "name": "robin",
+      "jellyfin": "robin",
+      "type": "jellyfin",
+      "permissions": 4194848,
+      "flags": [
+       "REQUEST",
+       "AUTO_APPROVE_TV",
+       "CREATE_ISSUES"
+      ],
+      "admin": false,
+      "requests": 11,
+      "created": "$iso-25920000",
+      "lab": [
+       "robin"
+      ],
+      "quotaSet": {
+       "movieLimit": 10,
+       "movieDays": 7,
+       "tvLimit": null,
+       "tvDays": null
+      },
+      "quota": {
+       "movie": {
+        "limit": 10,
+        "days": 7,
+        "used": 2,
+        "remaining": 8,
+        "restricted": false
+       },
+       "tv": {
+        "limit": 0,
+        "days": 0,
+        "used": 1,
+        "remaining": null,
+        "restricted": false
+       }
+      }
+     },
+     {
+      "id": 3,
+      "name": "kids",
+      "jellyfin": "kids",
+      "type": "jellyfin",
+      "permissions": 4194336,
+      "flags": [
+       "REQUEST",
+       "CREATE_ISSUES"
+      ],
+      "admin": false,
+      "requests": 6,
+      "created": "$iso-21600000",
+      "lab": [
+       "kids"
+      ],
+      "quotaSet": {
+       "movieLimit": 10,
+       "movieDays": 7,
+       "tvLimit": null,
+       "tvDays": null
+      },
+      "quota": {
+       "movie": {
+        "limit": 10,
+        "days": 7,
+        "used": 2,
+        "remaining": 8,
+        "restricted": false
+       },
+       "tv": {
+        "limit": 0,
+        "days": 0,
+        "used": 1,
+        "remaining": null,
+        "restricted": false
+       }
+      }
+     },
+     {
+      "id": 4,
+      "name": "sam",
+      "jellyfin": "sam",
+      "type": "jellyfin",
+      "permissions": 32,
+      "flags": [
+       "REQUEST"
+      ],
+      "admin": false,
+      "requests": 3,
+      "created": "$iso-17280000",
+      "lab": [],
+      "quotaSet": {
+       "movieLimit": 10,
+       "movieDays": 7,
+       "tvLimit": null,
+       "tvDays": null
+      },
+      "quota": {
+       "movie": {
+        "limit": 10,
+        "days": 7,
+        "used": 2,
+        "remaining": 8,
+        "restricted": false
+       },
+       "tv": {
+        "limit": 0,
+        "days": 0,
+        "used": 1,
+        "remaining": null,
+        "restricted": false
+       }
+      }
+     }
+    ],
+    "perms": {
+     "ADMIN": 2,
+     "MANAGE_SETTINGS": 4,
+     "MANAGE_USERS": 8,
+     "MANAGE_REQUESTS": 16,
+     "REQUEST": 32,
+     "VOTE": 64,
+     "AUTO_APPROVE": 128,
+     "AUTO_APPROVE_MOVIE": 256,
+     "AUTO_APPROVE_TV": 512,
+     "REQUEST_4K": 1024,
+     "REQUEST_ADVANCED": 8192,
+     "REQUEST_VIEW": 16384,
+     "REQUEST_MOVIE": 262144,
+     "REQUEST_TV": 524288,
+     "MANAGE_ISSUES": 1048576,
+     "VIEW_ISSUES": 2097152,
+     "CREATE_ISSUES": 4194304
+    },
+    "privileged": 14
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/request-options",
+   "json": {
+    "radarr": [
+     {
+      "id": 0,
+      "name": "Radarr",
+      "is4k": false,
+      "isDefault": true,
+      "profile": 4,
+      "root": "/data/media/movies",
+      "profiles": [
+       {
+        "id": 4,
+        "name": "HD-1080p"
+       },
+       {
+        "id": 5,
+        "name": "Ultra-HD"
+       }
+      ],
+      "roots": [
+       {
+        "path": "/data/media/movies",
+        "free": 1438814044160
+       }
+      ]
+     }
+    ],
+    "sonarr": [
+     {
+      "id": 0,
+      "name": "Sonarr",
+      "is4k": false,
+      "isDefault": true,
+      "profile": 4,
+      "root": "/data/media/tv",
+      "profiles": [
+       {
+        "id": 4,
+        "name": "HD-1080p"
+       },
+       {
+        "id": 6,
+        "name": "HD - 720p/1080p"
+       }
+      ],
+      "roots": [
+       {
+        "path": "/data/media/tv",
+        "free": 1438814044160
+       }
+      ]
+     }
+    ],
+    "users": [
+     {
+      "id": 1,
+      "name": "alex"
+     },
+     {
+      "id": 2,
+      "name": "robin"
+     },
+     {
+      "id": 3,
+      "name": "kids"
+     },
+     {
+      "id": 4,
+      "name": "sam"
+     }
+    ]
+   }
+  }
+ ]
+}

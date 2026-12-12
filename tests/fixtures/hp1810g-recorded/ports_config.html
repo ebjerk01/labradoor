@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html><head>
+<meta name=Copyright content="Copyright (c) 2005 HP Networks, Inc. All Rights Reserved.">
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta http-equiv="Pragma" content="no-cache">
+<title>Configuration</title>
+<link rel="stylesheet" type="text/css" href="../mainstyle.css">
+<script src="../mainjs.js" language=javascript type="text/javascript"></script>
+<script language="JavaScript" type="text/javascript">
+var portTrunkArray = new Array("&nbsp;","&nbsp;","&nbsp;","&nbsp;","&nbsp;","&nbsp;","&nbsp;","&nbsp;")
+var fcDisabledArray = new Array("","","","","","","","")
+var fcCheckedArray = new Array("","","","","","","","")
+var spdDupArray = new Array("3","3","3","3","3","3","3","3")
+var numPorts = 8
+var jumbo_checked = " "
+function loadConfiguration() {
+var i, j, t
+for (i=1; i<=numPorts; i++) {
+j=i-1
+if (portTrunkArray[j] != "&nbsp;") {
+eval('document.getElementById("trunk_'+j+'").innerHTML=portTrunkArray['+j+']');
+}
+t = (i<10?"0"+i:i)
+eval("document.tF.S"+t+".value=(spdDupArray["+j+"])")
+eval("document.tF.F"+t+".checked=(fcCheckedArray["+j+"])")
+eval("document.tF.S"+t+".disabled=(fcDisabledArray["+j+"])")
+eval("document.tF.F"+t+".disabled=(fcDisabledArray["+j+"])")
+}
+document.getElementById("R10").checked = (jumbo_checked != " ")
+parent.menuFrame.warning = false;
+}
+function onChge()
+{
+parent.menuFrame.warning = true
+}
+function validateForm()
+{
+parent.menuFrame.warning = false
+document.tF.submit()
+}
+function issel(pix, val)
+{
+return (spdDupArray[pix] == val) ? "selected" : ""
+}
+</script>
+</head>
+<body onload="loadConfiguration();">
+<form name="tF" method="POST" action="/ports/ports_config.html">
+<input type="hidden" value="Apply" name="_submit">
+<table class="main" width="100%">
+
+<tr><td class="page_title">Port Configuration</td></tr>
+<tr><td class="descr">This page enables you to configure each switch port.</td></tr>
+<tr><td>
+<table width="100%">
+<tr><td class="headcenter" >Enable Jumbo Frames <input type="checkbox" id="R10" name="R10" value="1" onClick="onChge()"></td><td colspan="3">&nbsp;</td></tr>
+<tr><td colspan="4">&nbsp;</td></tr>
+<tr>
+<td class="headcenter">Port</td>
+<td class="headcenter">Speed/Duplex</td>
+<td class="headcenter">Flow Control</td>
+<td class="headcenter">Trunk</td>
+</tr>
+<script type="text/javascript" language="JavaScript">
+var xx, i
+for (pc=1; pc<=numPorts; pc++) {
+xx = (pc < 10) ? "0" + pc: pc
+i = pc - 1
+document.write('<tr><td class="datacenter">' + pc +
+'<\/td><td class="datacenter"><select name="S' + xx +
+'" onchange="onChge();" ' + fcDisabledArray[i] +
+'><option value="3" ' + issel(i, '3') +
+'>Auto<\/option><option value="4" ' + issel(i, '4') +
+'>10HDX<\/option><option value="0" ' + issel(i, '0') +
+'>10FDX<\/option><option value="5" ' + issel(i, '5') +
+'>100HDX<\/option><option value="1" ' + issel(i, '1') +
+'>100FDX<\/option><option value="2" ' + issel(i, '2') +
+'>1000FDX<\/option><\/select><\/td><td class="datacenter"><input type="checkbox" name="F' +
+xx + '" onchange="onChge();" ' + fcCheckedArray[i] + ' ' + fcDisabledArray[i] +
+'><\/td><td class="datacenter" id="trunk_' + i + '" >' + portTrunkArray[i] + '<\/td><\/tr>')
+}
+</script>
+</table>
+</td></tr>
+
+
+<tr><td>
+<table width="100%">
+<tr><td class="buttons">
+<input class="button" type="button" value="HELP" name="btnHelp" onclick="GUIpopup('top.topFrame.helpTop', '../help/help_port_configuration.htm', 'Port Configuration Help', 'yes', 'yes');">
+<input class="button" type="button" value="APPLY" name="btnSaveSettings" onClick="validateForm();">
+<input class="button" type="button" value="CANCEL" name="btnCancel" onclick="loadConfiguration();">
+</td></tr>
+</table>
+</td></tr>
+
+</table>
+</form>
+</body>
+</html>

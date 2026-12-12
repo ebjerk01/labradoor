@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html><head>
+<meta name=Copyright content="Copyright (c) 2005 HP Networks, Inc. All Rights Reserved.">
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta http-equiv="Pragma" content="no-cache">
+<title>LLDP Neighbor Table</title>
+<link rel="stylesheet" type="text/css" href="../mainstyle.css">
+<script src="../mainjs.js" language=javascript type="text/javascript"></script>
+<script src="../validation2.js" language=javascript type="text/javascript"></script>
+</head>
+<body>
+<form method="post" action="/lldp/lldptbl.html">
+<table class="main">
+
+<tr><td class="page_title">LLDP Neighbor Table</td></tr>
+<tr><td class="descr">This page allows you to monitor LLDP neighbor information.</td></tr>
+<tr><td>
+<table width="100%">
+
+<script type="text/javascript">
+var i;
+var chassis_id_str = new Array("", "EntPhysicalAlias", "ifAlias", "EntPhysicalAlias", "MAC-address", "Network Address", "ifName", "local");
+var port_id_str = new Array("", "ifAlias", "entPhysicalAlias", "MAC-address", "Network Address", "ifName", "Agent circuit ID", "local");    
+var inUse = new Array(0,0,0,0,0,0,0,0);
+var port = new Array(0,0,0,0,0,0,0,0);
+var chassisType = new Array(0,0,0,0,0,0,0,0);
+var chassisId = new Array(" "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," ");
+var portType = new Array(0,0,0,0,0,0,0,0);
+var portId = new Array(" "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," ");
+var sysName = new Array(" "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," ");
+var portDescr = new Array(" "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," ");
+var sysCapa = new Array(" "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," ");
+var mgmtAddr = new Array(" "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," "," ");
+var found = false;
+var neighbors = new Array();
+function neighbor(lp, pi, ct, ci, pt, sn, pd, sc, ma) {
+this.local_port = lp;
+this.port_id = pi;
+this.chassis_type = ct;
+this.chassis_id = ci;
+this.port_type = pt;
+this.sys_name = sn;
+this.port_descr = pd;
+this.sys_capa = sc;
+this.mgmt_addr = ma;
+}
+function compareNeighbors(a, b) {
+var x = parseInt(a.local_port);
+var y = parseInt(b.local_port);
+return ((x < y) ? -1 : ((x > y) ? 1 : 0));
+}
+/* build array with neighbor objects */
+for(i=0; i < inUse.length; i++) {
+if(inUse[i]) {
+neighbors[neighbors.length++] = new neighbor(port[i], portId[i], chassisType[i], chassisId[i], portType[i], sysName[i], portDescr[i], sysCapa[i], mgmtAddr[i]); 
+}
+}
+/* sort array prior to using it */
+neighbors.sort(compareNeighbors);
+function convertIpV4Href(idx)
+{
+var ipstr = neighbors[i].mgmt_addr;
+var re = /^(\d)*\.(\d)*\.(\d)*\.(\d)*\w*.*\((IPv4)\)$/;
+if(re.test(ipstr)) {
+var a = ipstr.split(" ");
+return ('<a href="http://'+a[0]+'" target="new">'+ ipstr +'<\/a>');
+} else {
+return ipstr;
+}
+}
+document.write('<tr>' + 
+'<td class="smhead">Local Port<\/td>' +
+'<td class="smhead">Chassis ID<\/td>' +
+'<td class="smhead">Remote Port ID<\/td>' +
+'<td class="smhead">System Name<\/td>' +
+'<td class="smhead">Port Description<\/td>' +
+'<td class="smhead">System Capabilities<\/td>' +
+'<td class="smhead">Management Address<\/td>' +
+'<\/tr>');
+for(i = 0; i < neighbors.length; i++) {
+document.write('<tr>' + 
+'<td class="smdata">' + neighbors[i].local_port + '<\/td>' +
+'<td class="smdata">' + neighbors[i].chassis_id + '<br\/>('+chassis_id_str[neighbors[i].chassis_type]+')<\/td>' +
+'<td class="smdata">' + neighbors[i].port_id + '<br\/>('+port_id_str[neighbors[i].port_type]+')<\/td>' +
+'<td class="smdata">' + neighbors[i].sys_name + '<\/td>' +
+'<td class="smdata">' + neighbors[i].port_descr + '<\/td>' +
+'<td class="smdata">' + neighbors[i].sys_capa + '<\/td>' +
+'<td class="smdata">' + convertIpV4Href(i) + '<\/td>' +
+'<\/tr>');
+found = true;
+}
+if(!found) {
+document.write('<tr><td class="datacenter" colspan="7">No entries in table<\/td><\/tr>');
+}
+</script>
+
+
+<tr><td colspan="7">
+<table width="100%">
+<tr><td class="buttons">
+<input class="button" type="button" value="HELP" name="btnHelp" onclick="GUIpopup('top.topFrame.helpTop', '../help/help_lldp_neighbor.htm', 'LLDP Neighbour Help', 'yes', 'yes');">    
+<input class="button" type="submit" value="REFRESH" name="submit" />
+</td></tr>
+</table>
+</td></tr>
+
+</table>
+</td></tr>
+</table>
+</form>
+</body>
+</html>

@@ -1,0 +1,188 @@
+{
+ "_about": "Prowlarr on the 'media' guest: five invented indexers (one backed off, one failing often, one disabled), stats for the last 7 days, the apps querying it.",
+ "config": {
+  "url": "http://media.example.com:9696",
+  "api_key": "demo",
+  "verify_tls": false
+ },
+ "settings": {
+  "parent": "media"
+ },
+ "answers": [
+  {
+   "method": "GET",
+   "path": "/api/v1/system/status",
+   "json": {
+    "appName": "Prowlarr",
+    "version": "2.0.5.5160",
+    "branch": "master",
+    "isDocker": true
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/health",
+   "json": [
+    {
+     "source": "IndexerStatusCheck",
+     "type": "warning",
+     "message": "Indexers unavailable due to failures: Lighthouse Index"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/indexerstats",
+   "json": {
+    "indexers": [
+     {
+      "indexerId": 1,
+      "indexerName": "Harbor Trackers",
+      "averageResponseTime": 640,
+      "numberOfQueries": 412,
+      "numberOfGrabs": 37,
+      "numberOfRssQueries": 960,
+      "numberOfAuthQueries": 0,
+      "numberOfFailedQueries": 3,
+      "numberOfFailedGrabs": 0,
+      "numberOfFailedRssQueries": 2,
+      "numberOfFailedAuthQueries": 0
+     },
+     {
+      "indexerId": 2,
+      "indexerName": "Open Archive",
+      "averageResponseTime": 2210,
+      "numberOfQueries": 388,
+      "numberOfGrabs": 22,
+      "numberOfRssQueries": 955,
+      "numberOfAuthQueries": 0,
+      "numberOfFailedQueries": 61,
+      "numberOfFailedGrabs": 2,
+      "numberOfFailedRssQueries": 140,
+      "numberOfFailedAuthQueries": 0
+     },
+     {
+      "indexerId": 3,
+      "indexerName": "Fernway Usenet",
+      "averageResponseTime": 310,
+      "numberOfQueries": 301,
+      "numberOfGrabs": 18,
+      "numberOfRssQueries": 958,
+      "numberOfAuthQueries": 0,
+      "numberOfFailedQueries": 0,
+      "numberOfFailedGrabs": 0,
+      "numberOfFailedRssQueries": 1,
+      "numberOfFailedAuthQueries": 0
+     },
+     {
+      "indexerId": 4,
+      "indexerName": "Lighthouse Index",
+      "averageResponseTime": 9800,
+      "numberOfQueries": 120,
+      "numberOfGrabs": 4,
+      "numberOfRssQueries": 400,
+      "numberOfAuthQueries": 0,
+      "numberOfFailedQueries": 118,
+      "numberOfFailedGrabs": 1,
+      "numberOfFailedRssQueries": 390,
+      "numberOfFailedAuthQueries": 0
+     }
+    ],
+    "userAgents": [
+     {
+      "userAgent": "Sonarr",
+      "numberOfQueries": 1104,
+      "numberOfGrabs": 52
+     },
+     {
+      "userAgent": "Radarr",
+      "numberOfQueries": 892,
+      "numberOfGrabs": 29
+     }
+    ],
+    "hosts": []
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/indexerstatus",
+   "json": [
+    {
+     "id": 1,
+     "indexerId": 4,
+     "initialFailure": "$iso-93600",
+     "mostRecentFailure": "$iso-1500",
+     "disabledTill": "$iso+12900"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/v1/indexer",
+   "json": [
+    {
+     "id": 1,
+     "name": "Harbor Trackers",
+     "enable": true,
+     "priority": 10,
+     "privacy": "private",
+     "protocol": "torrent",
+     "appProfileId": 1,
+     "implementation": "Cardigann",
+     "tags": []
+    },
+    {
+     "id": 2,
+     "name": "Open Archive",
+     "enable": true,
+     "priority": 25,
+     "privacy": "public",
+     "protocol": "torrent",
+     "appProfileId": 1,
+     "implementation": "Cardigann",
+     "tags": []
+    },
+    {
+     "id": 3,
+     "name": "Fernway Usenet",
+     "enable": true,
+     "priority": 20,
+     "privacy": "private",
+     "protocol": "usenet",
+     "appProfileId": 1,
+     "implementation": "Cardigann",
+     "tags": []
+    },
+    {
+     "id": 4,
+     "name": "Lighthouse Index",
+     "enable": true,
+     "priority": 25,
+     "privacy": "public",
+     "protocol": "torrent",
+     "appProfileId": 1,
+     "implementation": "Cardigann",
+     "tags": []
+    },
+    {
+     "id": 5,
+     "name": "Kestrel Books",
+     "enable": false,
+     "priority": 50,
+     "privacy": "semiPrivate",
+     "protocol": "torrent",
+     "appProfileId": 1,
+     "implementation": "Cardigann",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/v1/**",
+   "json": {
+    "ok": true
+   }
+  }
+ ]
+}

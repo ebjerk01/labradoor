@@ -1,0 +1,16 @@
+{
+ "brand": "hp1810g",
+ "files": {
+  "ports_config.html": "recorded",
+  "snmpwalk.txt": "recorded",
+  "status_ov.html": "recorded",
+  "system_name.html": "recorded",
+  "lldptbl.html": "recorded (read-only GET of the page, 2026-12-11; no names or addresses on it)",
+  "vlan_mconf.html": "recorded (read-only GET of the page, 2026-12-11; no names or addresses on it)",
+  "vlan_pconf.html": "recorded (read-only GET of the page, 2026-12-11; no names or addresses on it)"
+ },
+ "note": "J9029A ProCurve 1800-8G, PA.03.01, recorded 2026-12-11. lldptbl.html: the real LLDP page is JS arrays (no neighbours at recording time).",
+ "recorded": "2026-12-11",
+ "scrubbed": true,
+ "source": "recorded"
+}

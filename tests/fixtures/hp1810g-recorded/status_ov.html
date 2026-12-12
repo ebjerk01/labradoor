@@ -1,0 +1,200 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html><head>
+<meta name=Copyright content="Copyright (c) 2005 HP Networks, Inc. All Rights Reserved.">
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta http-equiv="Pragma" content="no-cache">
+<title>System Information</title>
+<link rel="stylesheet" type="text/css" href="../mainstyle.css">
+<script src="../mainjs.js" language="javascript" type="text/javascript"></script>
+<script type="text/javascript" language="JavaScript">
+var dc = document
+var vlanList = new Array("1")
+var vlanPorts = new Array("1,2,3,4,5,6,7,8"                              )
+var linkStatus = new Array ("   Up    ","   Up    ","  Down   ","   Up    ","  Down   ","  Down   ","   Up    ","  Down   ")
+var duplexStatus = new Array ("1000FDX","1000FDX","Auto","1000FDX","Auto","Auto","1000FDX","Auto")
+var fcStatus = new Array ("Disabled","Disabled","Disabled","Disabled","Disabled","Disabled","Disabled","Disabled")
+var autoNeg = new Array (" Enabled"," Enabled"," Enabled"," Enabled"," Enabled"," Enabled"," Enabled"," Enabled")
+var frameType = new Array ("All","All","All","All","All","All","All","All")
+var pvid = new Array ("1","1","1","1","1","1","1","1")
+var trunkNames = new Array (""  )
+var trunkMembers = new Array (""  )
+var trunkFirstport = new Array (""  )
+var lacpViews = new Array ("no","no","no","no","no","no","no","no")
+var lacpMembers = new Array ("1","2","3","4","5","6","7","8")
+var lacpFirstport = new Array ("1","2","3","4","5","6","7","8")
+var i
+function tdout(value)
+{
+dc.writeln('<td nowrap class="datacenter">' + value + '<\/td>');
+}
+</script>
+</head>
+<body>
+<form name="tF" method="POST" action="/status/status_ov.html">
+<table class="main">
+<tr><td>
+<table width="100%">
+
+<tr><td class="page_title">System Information</td></tr>
+
+<tr><td>
+<table width="100%">
+<tr><td class="descr">This page displays the status of your switch.</td>
+<td class="buttons">
+<input class="button" type="button" value="REFRESH" name="btnRefresh" onclick='dc.location.href="status_ov.html"'>
+</td></tr>
+</table>
+</td></tr>
+
+<tr><td>
+<table width="100%">
+<tr>
+<td class="mainhead" colspan="2">System Identity</td>
+</tr>
+<tr>
+<td class="head">System Name</td>
+<td class="data">scrubbed2</td>
+</tr>
+<tr>
+<td class="head">System Location</td>
+<td class="data"></td>
+</tr>
+<tr>
+<td class="head">System Contact</td>
+<td class="data"></td>
+</tr>
+<tr>
+<td class="head">Number of Ports</td>
+<td class="data">8</td>
+</tr>
+<tr>
+<td class="head">Hardware Version</td>
+<td class="data">R01</td>
+</tr>
+<tr>
+<td class="head">Software Version</td>
+<td class="data">PA.03.01</td>
+</tr>
+<tr>
+<td class="head">Serial Number</td>
+<td class="data">scrubbed1</td>
+</tr>
+<tr><td>&nbsp;</td></tr>
+<tr>
+<td class="mainhead" colspan="2">Address Information</td>
+</tr>
+<tr>
+<td class="head">Management VLAN</td>
+<td class="data">1</td>
+</tr>
+<tr>
+<td class="head">IP Address</td>
+<td class="data">192.0.2.1</td>
+</tr>
+<tr>
+<td class="head">Subnet Mask</td>
+<td class="data">255.255.255.0</td>
+</tr>
+<tr>
+<td class="head">Gateway IP Address</td>
+<td class="data">192.0.2.2</td>
+</tr>
+<tr>
+<td class="head">MAC Address</td>
+<td class="data">02-00-00-00-00-01</td>
+</tr>
+<tr><td colspan="2">&nbsp;</td></tr>
+</table>
+<table width="100%">
+<tr><td class="mainhead" colspan="8">Port Information</td></tr>
+<tr>
+<td class="headcenter">Port</td>
+<td class="headcenter">Type</td>
+<td class="headcenter">Link Status</td>
+<td class="headcenter">Speed/Duplex Status</td>
+<td class="headcenter">Flow Control Status</td>
+<td class="headcenter">Auto-negotiation</td>
+<td class="headcenter">Frame Type</td>
+<td class="headcenter">PVID</td>
+</tr>
+<script type="text/javascript" language="JavaScript">
+for (i = 0; i < linkStatus.length; i++) {
+dc.writeln('<tr>')
+tdout(i + 1)
+tdout('10/100/1000-T')
+tdout(linkStatus[i])
+tdout(duplexStatus[i])
+tdout(fcStatus[i])
+tdout(autoNeg[i])
+tdout(frameType[i])
+tdout(pvid[i])
+dc.writeln('<\/tr>')
+}
+</script>
+</table></td></tr>
+<tr><td colspan="2">&nbsp;</td></tr>
+<tr><td width="100%" colspan="2"><table width="100%">
+<tr><td class="mainhead" colspan="4">Trunk/LACP Information</td></tr>
+<tr>
+<td class="headcenter">Trunk/LACP</td>
+<td class="headcenter">Type</td>
+<td class="headcenter">Trunk/LACP Status</td>
+<td class="headcenter">Ports</td>
+</tr>
+<script type="text/javascript" language="JavaScript">
+var lacpFound=false;
+for (i = 1; i < trunkNames.length; i++) {
+dc.writeln('<tr>')
+tdout('T' + trunkNames[i])
+tdout('Static')
+tdout(duplexStatus[trunkFirstport[i] - 1])
+tdout(trunkMembers[i])
+dc.writeln('<\/tr>')
+}
+for (i = 1; i <= lacpViews.length; i++) {
+if (lacpViews[i - 1] == "yes") {
+dc.writeln('<tr>')
+tdout('L' + i)
+tdout('Dynamic')
+tdout(duplexStatus[lacpFirstport[i - 1] - 1])
+tdout(lacpMembers[i - 1])
+dc.writeln('<\/tr>')
+lacpFound=true;
+}
+}
+if (trunkNames.length == 1 && !lacpFound) {
+dc.writeln('<tr><td class="datacenter" colspan="4">No Trunks Configured or No LACP alive<\/td><\/tr>');
+}
+</script>
+</table>
+<tr><td colspan="2">&nbsp;</td></tr>
+<tr><td width="100%" colspan="2"><table width="100%">
+<tr><td class="mainhead" colspan="2">VLAN Information</td></tr>
+<tr><td class="headcenter">VLAN ID</td><td class="headcenter">VLAN Members</td></tr>
+<script type="text/javascript" language="JavaScript">
+for (i = 0; i < vlanList.length; i++) {
+dc.writeln('<tr>')
+tdout(vlanList[i])
+tdout(vlanPorts[i])
+dc.writeln('<\/tr>')
+}
+</script>
+</table>
+</td></tr>
+</table>
+</td></tr>
+
+
+<tr><td>
+<table width="100%">
+<tr><td class="buttons">
+<input class="button" type="button" value="HELP" name="btnHelp" onclick="GUIpopup('top.topFrame.helpTop', '../help/help_system_information.htm', 'Status Overview Help', 'yes', 'yes');">
+<input class="button" type="button" value="REFRESH" name="btnRefresh" onclick='dc.location.href="status_ov.html"'><br>&nbsp;
+</td></tr>
+</table>
+</td></tr>
+
+</table>
+</form>
+</body>
+</html>

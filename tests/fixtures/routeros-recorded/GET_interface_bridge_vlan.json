@@ -1,0 +1,103 @@
+[
+ {
+  ".id": "*6",
+  "bridge": "bridge-2",
+  "current-tagged": "ether24,ether5",
+  "current-untagged": "",
+  "disabled": "false",
+  "dynamic": "false",
+  "mvrp-forbidden": "",
+  "tagged": "ether24,ether5",
+  "untagged": "",
+  "vlan-ids": "1"
+ },
+ {
+  ".id": "*12",
+  "bridge": "bridge-2",
+  "current-tagged": "ether23,ether24,ether5,ether22",
+  "current-untagged": "",
+  "disabled": "false",
+  "dynamic": "false",
+  "mvrp-forbidden": "",
+  "tagged": "ether24,ether5,ether23,ether22,ether21,ether6,ether20",
+  "untagged": "",
+  "vlan-ids": "10"
+ },
+ {
+  ".id": "*17",
+  "bridge": "bridge-2",
+  "current-tagged": "ether23,ether24,ether22",
+  "current-untagged": "ether5,ether12",
+  "disabled": "false",
+  "dynamic": "false",
+  "mvrp-forbidden": "",
+  "tagged": "ether23,ether24,ether22,ether21,ether6,ether20",
+  "untagged": "ether12,ether5",
+  "vlan-ids": "20"
+ },
+ {
+  ".id": "*1C",
+  "bridge": "bridge-2",
+  "comment": "comment 13",
+  "current-tagged": "ether24",
+  "current-untagged": "",
+  "disabled": "false",
+  "dynamic": "false",
+  "mvrp-forbidden": "",
+  "tagged": "ether24,ether20,ether7,ether8,ether9,ether10,ether11",
+  "untagged": "",
+  "vlan-ids": "40,50,60,70,80"
+ },
+ {
+  ".id": "*1D",
+  "bridge": "bridge-2",
+  "comment": "comment 14",
+  "current-tagged": "ether24",
+  "current-untagged": "",
+  "disabled": "false",
+  "dynamic": "false",
+  "mvrp-forbidden": "",
+  "tagged": "ether24",
+  "untagged": "ether7,ether8,ether9,ether10,ether11",
+  "vlan-ids": "30"
+ },
+ {
+  ".id": "*1F",
+  "bridge": "bridge-2",
+  "comment": "added by vlan on bridge",
+  "current-tagged": "bridge-2",
+  "current-untagged": "",
+  "disabled": "false",
+  "dynamic": "true",
+  "mvrp-forbidden": "",
+  "tagged": "bridge-2",
+  "untagged": "",
+  "vlan-ids": "1,10,20"
+ },
+ {
+  ".id": "*20",
+  "bridge": "bridge-2",
+  "comment": "added by pvid",
+  "current-tagged": "",
+  "current-untagged": "ether4,ether2,ether3",
+  "disabled": "false",
+  "dynamic": "true",
+  "mvrp-forbidden": "",
+  "tagged": "",
+  "untagged": "ether4,ether2,ether3",
+  "vlan-ids": "20"
+ },
+ {
+  ".id": "*21",
+  "bridge": "bridge-2",
+  "comment": "added by pvid",
+  "current-tagged": "",
+  "current-untagged": "ether23,ether22",
+  "disabled": "false",
+  "dynamic": "true",
+  "mvrp-forbidden": "",
+  "tagged": "",
+  "untagged": "ether23,ether22",
+  "vlan-ids": "1"
+ }
+]

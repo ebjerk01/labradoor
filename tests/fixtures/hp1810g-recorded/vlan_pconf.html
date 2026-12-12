@@ -1,0 +1,165 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html><head>
+<meta name=Copyright content="Copyright (c) 2005 HP Networks, Inc. All Rights Reserved.">
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta http-equiv="Pragma" content="no-cache">
+<title>VLAN Port Configuration</title>
+<link rel="stylesheet" type="text/css" href="../mainstyle.css">
+<script src="../mainjs.js" language=javascript type="text/javascript"></script>
+<script src="../validation2.js" language=javascript type="text/javascript"></script>
+</head>
+<body>
+<form name="tF" method="POST" action="/vlans/vlan_pconf.html">
+<input type="hidden" value="Apply" name="_submit">
+<table class="main">
+<tr><td>
+<table width="100%">
+
+<tr><td class="page_title">802.1Q Per Port Configuration</td></tr>
+<tr><td class="descr">This page allows you to configure the VLAN settings per port.</td></tr>
+<tr><td>
+<table width="100%">
+<tr><td class="mainhead" colspan="5">VLAN Per Port Configuration</td></tr>
+<tr><td class="headcenter">Port/<br>Trunk</td><td class="headcenter">VLAN aware<br>Enabled</td><td class="headcenter">Ingress Filtering<br/>Enabled</td><td class="headcenter">Packet Type</td><td class="headcenter">PVID</td></tr>
+
+<script type="text/javascript" language="JavaScript">
+var dc = document;
+function onChg()
+{
+parent.menuFrame.warning = true;
+}
+function validateForm()
+{
+parent.menuFrame.warning = false;
+dc.tF.submit();
+}
+var number_of_ports = 8;
+var trunNo = 4;
+var nlacps = 8;
+var VlanAware = new Array("checked","checked","checked","checked","checked","checked","checked","checked","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled");
+var FrameType = new Array("0","0","0","0","0","0","0","0","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled");
+var Pvid = new Array("1","1","1","1","1","1","1","1","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled");
+var Vids = new Array("1");
+var ingr = new Array("","","","","","","","","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled","disabled");
+var VidMasks = new Array("1","1","1","1","1","1","1","1","0","0","0","0","0","0","0","0","0","0","0","0");
+function loadConfiguration()
+{
+var i;
+for (i = 0; i < p_and_t ; i++) {
+if(VlanAware[i] != "disabled")
+eval("document.tF.R"+(0x10+i).toString(16)+".checked="+ (VlanAware[i]=="checked"?"true":"false"));
+if(ingr[i] != "disabled")
+eval("document.tF.R"+(0x50+i).toString(16)+".checked="+ (ingr[i]=="checked"?"true":"false"));
+if(FrameType[i] != "disabled") {
+eval("document.tF.R"+(0x90+i).toString(16)+"["+ FrameType[i] + "].checked=true");
+}
+if(Pvid[i] != "disabled")
+try{
+eval("document.tF.pvid"+ (1+i) +".selectedIndex="+ Pvid[i]);
+} catch(e) {}
+}
+parent.menuFrame.warning = false;
+}
+function newpkttype(field, dis)
+{
+if (dis) {
+if (field.options[0].selected) {
+field.options[0].selected = false;
+field.options[1].selected = true;
+}
+field.options[0].style.color = 'gray';
+}
+else {
+field.options[0].style.color = 'black';
+}
+field.options[0].disabled = dis;
+}
+function emulate_dis(field)
+{
+if (field.options[0].disabled) {
+newpkttype(field, true)
+}
+onChg();
+}
+var i;
+var j;
+var x;
+var p_and_t = number_of_ports + trunNo + nlacps;
+for (i = 0; i < p_and_t ; i++) {
+j = i + 1;
+if (j <= number_of_ports) {
+dc.writeln('<tr><td class="smhead">Port ' + j + '<\/td>');
+} else if (j <= number_of_ports + trunNo) {
+dc.writeln('<tr><td class="smhead">Trunk ' + (j-number_of_ports )  + '<\/td>');   
+} else {
+dc.writeln('<tr><td class="smhead">LACP ' + (j - number_of_ports - trunNo )  + '<\/td>');           
+}    
+dc.writeln('<td class="smdata">' +
+'<input type="checkbox" name="R' + (0x10+i).toString(16) + '" value="1" ' + VlanAware[i] + ' onchange="onChg()" \/>' +
+'<\/td>');
+dc.writeln('<\/select><\/td>');
+dc.writeln('<td class="smdata">' +
+'<input type="checkbox" name="R' + (0x50+i).toString(16) + '" value="1" ' + ingr[i] + ' onchange="onChg()" \/>' +
+'<\/td>');
+dc.write('<td nowrap class="smdata"><input name="R' + (0x90+i).toString(16) + '" type="radio" value="0" onchange="onChg()" onclick="newpkttype(dc.tF.pvid' + j + ', true)"');
+if (FrameType[i] == "disabled") {
+dc.write(' disabled');
+}
+else if (FrameType[i] == 0) {
+dc.write(' checked');
+}
+dc.write('>All <input name="R' + (0x90+i).toString(16) + '" type="radio" value="1" onclick="newpkttype(dc.tF.pvid' + j + ', false)"');
+if (FrameType[i] == "disabled") {
+dc.write(' disabled');
+}
+else if (FrameType[i] != 0) {
+dc.write(' checked');
+}
+dc.writeln('>Tagged Only <\/td>');
+dc.writeln('<td nowrap class="smdata"><select name="pvid' + j + '" size="1" onchange="emulate_dis(dc.tF.pvid' + j + ')"');
+if (FrameType[i] == "disabled") {
+dc.write(' disabled');
+}
+dc.write('><option value="0"');
+if (Pvid[i] == 0 || Pvid[i] == "disabled") {
+dc.write(' selected');
+}
+if (FrameType[i] == 0) {
+dc.write(' disabled style="color: gray"');
+}
+dc.writeln('>None<\/option>');
+if (Pvid[i] != "disabled") {
+for (x = 0; x < Vids.length; x++) {
+if (VidMasks[i] & (1 << x)) {
+dc.write('<option value="' + Vids[x] + '" ');
+if (Pvid[i] == Vids[x]) {
+dc.write('selected');
+}
+dc.writeln('>' + Vids[x] + '<\/option>');
+}
+}
+}
+dc.writeln('<\/tr>');
+}
+//-->
+</script>
+</table>
+</td></tr>
+
+
+<tr><td>
+<table width="100%">
+<tr><td class="buttons">
+<input class="button" type="button" value="HELP" name="btnHelp" onclick="GUIpopup('top.topFrame.helpTop', '../help/help_vlan_portConfig.htm', 'VLAN Port Config Help', 'yes', 'yes')" >
+<input class="button" type="button" value="APPLY" name="btnSaveSettings" onClick="validateForm()" />
+<input class="button" type="button" value="CANCEL" name="btnCancel" onClick="loadConfiguration()"/>
+</td></tr>
+</table>
+</td></tr>
+
+</table>
+</td></tr>
+</table>
+</form>
+</body>
+</html>

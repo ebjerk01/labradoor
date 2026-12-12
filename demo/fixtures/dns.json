@@ -1,0 +1,1464 @@
+{
+ "_about": "Technitium DNS on the 'dns' guest (192.0.2.21): 24 h stats, zones example.com + reverse zones, allow/block lists. Paths are the Technitium HTTP API (the gateway talks to it directly). All data fictional.",
+ "config": {
+  "url": "http://dns.example.com:5380",
+  "token": "demo",
+  "verify_tls": true
+ },
+ "settings": {
+  "machine_id": "dns", "lan_resolver": "the router (192.0.2.1)"
+ },
+ "answers": [
+  {
+   "method": "GET",
+   "path": "/api/dashboard/stats/get",
+   "json": {
+    "status": "ok",
+    "response": {
+     "stats": {
+      "totalQueries": 48213,
+      "totalNoError": 41870,
+      "totalServerFailure": 14,
+      "totalNxDomain": 1426,
+      "totalRefused": 0,
+      "totalAuthoritative": 9310,
+      "totalRecursive": 21842,
+      "totalCached": 12158,
+      "totalBlocked": 4903,
+      "totalDropped": 0,
+      "totalClients": 14,
+      "zones": 4,
+      "cachedEntries": 2841,
+      "allowedZones": 2,
+      "blockedZones": 4,
+      "allowListZones": 0,
+      "blockListZones": 184352
+     },
+     "mainChartData": {
+      "labelFormat": "HH:mm",
+      "labels": [],
+      "datasets": []
+     },
+     "topClients": [
+      {
+       "name": "192.0.2.1",
+       "domain": "gw.example.com",
+       "hits": 21480,
+       "rateLimited": false
+      },
+      {
+       "name": "192.0.2.22",
+       "domain": "proxy.example.com",
+       "hits": 6120,
+       "rateLimited": false
+      },
+      {
+       "name": "192.0.2.25",
+       "domain": "homeassistant.example.com",
+       "hits": 5874,
+       "rateLimited": false
+      },
+      {
+       "name": "192.0.2.23",
+       "domain": "media.example.com",
+       "hits": 4310,
+       "rateLimited": false
+      },
+      {
+       "name": "192.0.2.27",
+       "domain": "monitoring.example.com",
+       "hits": 3902,
+       "rateLimited": false
+      },
+      {
+       "name": "192.0.2.26",
+       "domain": "git.example.com",
+       "hits": 1288,
+       "rateLimited": false
+      },
+      {
+       "name": "192.0.2.24",
+       "domain": "backup.example.com",
+       "hits": 803,
+       "rateLimited": false
+      },
+      {
+       "name": "192.0.2.11",
+       "domain": "pve1.example.com",
+       "hits": 611,
+       "rateLimited": false
+      },
+      {
+       "name": "192.0.2.12",
+       "domain": "pve2.example.com",
+       "hits": 590,
+       "rateLimited": false
+      },
+      {
+       "name": "192.0.2.29",
+       "domain": "dev.example.com",
+       "hits": 344,
+       "rateLimited": false
+      }
+     ],
+     "topDomains": [
+      {
+       "name": "git.example.com",
+       "hits": 3120
+      },
+      {
+       "name": "time.example",
+       "hits": 2894
+      },
+      {
+       "name": "updates.distro.example",
+       "hits": 2210
+      },
+      {
+       "name": "media.example.com",
+       "hits": 1980
+      },
+      {
+       "name": "api.weather.example",
+       "hits": 1544
+      },
+      {
+       "name": "push.phone.example",
+       "hits": 1312
+      },
+      {
+       "name": "backup.example.com",
+       "hits": 980
+      },
+      {
+       "name": "cdn.video.example",
+       "hits": 871
+      },
+      {
+       "name": "metadata.media.example",
+       "hits": 640
+      }
+     ],
+     "topBlockedDomains": [
+      {
+       "name": "telemetry.tv.example",
+       "hits": 1842
+      },
+      {
+       "name": "ads.tracker.example",
+       "hits": 1120
+      },
+      {
+       "name": "pixel.adnet.test",
+       "hits": 744
+      },
+      {
+       "name": "metrics.vendor.example",
+       "hits": 512
+      },
+      {
+       "name": "beacon.analytics.test",
+       "hits": 301
+      },
+      {
+       "name": "ads.video.example",
+       "hits": 188
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/dashboard/stats/getTop",
+   "json": {
+    "status": "ok",
+    "response": {
+     "topClients": [
+      {
+       "name": "192.0.2.1",
+       "domain": "gw.example.com",
+       "hits": 21480,
+       "rateLimited": false
+      },
+      {
+       "name": "192.0.2.22",
+       "domain": "proxy.example.com",
+       "hits": 6120,
+       "rateLimited": false
+      },
+      {
+       "name": "192.0.2.25",
+       "domain": "homeassistant.example.com",
+       "hits": 5874,
+       "rateLimited": false
+      },
+      {
+       "name": "192.0.2.23",
+       "domain": "media.example.com",
+       "hits": 4310,
+       "rateLimited": false
+      },
+      {
+       "name": "192.0.2.27",
+       "domain": "monitoring.example.com",
+       "hits": 3902,
+       "rateLimited": false
+      },
+      {
+       "name": "192.0.2.26",
+       "domain": "git.example.com",
+       "hits": 1288,
+       "rateLimited": false
+      },
+      {
+       "name": "192.0.2.24",
+       "domain": "backup.example.com",
+       "hits": 803,
+       "rateLimited": false
+      },
+      {
+       "name": "192.0.2.11",
+       "domain": "pve1.example.com",
+       "hits": 611,
+       "rateLimited": false
+      },
+      {
+       "name": "192.0.2.12",
+       "domain": "pve2.example.com",
+       "hits": 590,
+       "rateLimited": false
+      },
+      {
+       "name": "192.0.2.29",
+       "domain": "dev.example.com",
+       "hits": 344,
+       "rateLimited": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/zones/list",
+   "json": {
+    "status": "ok",
+    "response": {
+     "pageNumber": 1,
+     "totalPages": 1,
+     "totalZones": 4,
+     "zones": [
+      {
+       "name": "example.com",
+       "type": "Primary",
+       "lastModified": "$iso-259200",
+       "disabled": false,
+       "dnssecStatus": "Unsigned",
+       "soaSerial": 2026112403,
+       "expiry": null,
+       "isExpired": false,
+       "syncFailed": false,
+       "notifyFailed": false,
+       "internal": false
+      },
+      {
+       "name": "2.0.192.in-addr.arpa",
+       "type": "Primary",
+       "lastModified": "$iso-259200",
+       "disabled": false,
+       "dnssecStatus": "Unsigned",
+       "soaSerial": 2026112402,
+       "expiry": null,
+       "isExpired": false,
+       "syncFailed": false,
+       "notifyFailed": false,
+       "internal": false
+      },
+      {
+       "name": "100.51.198.in-addr.arpa",
+       "type": "Primary",
+       "lastModified": "$iso-3456000",
+       "disabled": false,
+       "dnssecStatus": "Unsigned",
+       "soaSerial": 2026101801,
+       "expiry": null,
+       "isExpired": false,
+       "syncFailed": false,
+       "notifyFailed": false,
+       "internal": false
+      },
+      {
+       "name": "lab.test",
+       "type": "Forwarder",
+       "lastModified": "$iso-7776000",
+       "disabled": true,
+       "dnssecStatus": "Unsigned",
+       "soaSerial": 1,
+       "expiry": null,
+       "isExpired": false,
+       "syncFailed": false,
+       "notifyFailed": false,
+       "internal": false
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/zones/records/get",
+   "query": {
+    "zone": "example.com"
+   },
+   "json": {
+    "status": "ok",
+    "response": {
+     "zone": {
+      "name": "example.com",
+      "type": "Primary",
+      "lastModified": "$iso-259200",
+      "disabled": false,
+      "dnssecStatus": "Unsigned",
+      "soaSerial": 2026112403,
+      "expiry": null,
+      "isExpired": false,
+      "syncFailed": false,
+      "notifyFailed": false,
+      "internal": false
+     },
+     "records": [
+      {
+       "disabled": false,
+       "name": "example.com",
+       "type": "SOA",
+       "ttl": 900,
+       "rData": {
+        "primaryNameServer": "dns.example.com",
+        "responsiblePerson": "hostmaster.example.com",
+        "serial": 2026112403,
+        "refresh": 900,
+        "retry": 300,
+        "expire": 604800,
+        "minimum": 900
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "example.com",
+       "type": "NS",
+       "ttl": 3600,
+       "rData": {
+        "nameServer": "dns.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "example.com",
+       "type": "A",
+       "ttl": 300,
+       "rData": {
+        "ipAddress": "203.0.113.10"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "example.com",
+       "type": "TXT",
+       "ttl": 3600,
+       "rData": {
+        "text": "v=spf1 -all"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "gw.example.com",
+       "type": "A",
+       "ttl": 3600,
+       "rData": {
+        "ipAddress": "192.0.2.1"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "sw-core.example.com",
+       "type": "A",
+       "ttl": 3600,
+       "rData": {
+        "ipAddress": "192.0.2.2"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "ap-living.example.com",
+       "type": "A",
+       "ttl": 3600,
+       "rData": {
+        "ipAddress": "192.0.2.3"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "ap-office.example.com",
+       "type": "A",
+       "ttl": 3600,
+       "rData": {
+        "ipAddress": "192.0.2.4"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "pve1.example.com",
+       "type": "A",
+       "ttl": 3600,
+       "rData": {
+        "ipAddress": "192.0.2.11"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "pve2.example.com",
+       "type": "A",
+       "ttl": 3600,
+       "rData": {
+        "ipAddress": "192.0.2.12"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "dns.example.com",
+       "type": "A",
+       "ttl": 3600,
+       "rData": {
+        "ipAddress": "192.0.2.21"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "proxy.example.com",
+       "type": "A",
+       "ttl": 3600,
+       "rData": {
+        "ipAddress": "192.0.2.22"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "media.example.com",
+       "type": "A",
+       "ttl": 3600,
+       "rData": {
+        "ipAddress": "192.0.2.23"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "backup.example.com",
+       "type": "A",
+       "ttl": 3600,
+       "rData": {
+        "ipAddress": "192.0.2.24"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "homeassistant.example.com",
+       "type": "A",
+       "ttl": 3600,
+       "rData": {
+        "ipAddress": "192.0.2.25"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "git.example.com",
+       "type": "A",
+       "ttl": 3600,
+       "rData": {
+        "ipAddress": "192.0.2.26"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "monitoring.example.com",
+       "type": "A",
+       "ttl": 3600,
+       "rData": {
+        "ipAddress": "192.0.2.27"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "dev.example.com",
+       "type": "A",
+       "ttl": 3600,
+       "rData": {
+        "ipAddress": "192.0.2.29"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "dns.example.com",
+       "type": "AAAA",
+       "ttl": 3600,
+       "rData": {
+        "ipAddress": "2001:db8:0:1::21"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "ha.example.com",
+       "type": "CNAME",
+       "ttl": 3600,
+       "rData": {
+        "cname": "proxy.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-30",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "status.example.com",
+       "type": "CNAME",
+       "ttl": 3600,
+       "rData": {
+        "cname": "proxy.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-45",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "torrent.example.com",
+       "type": "CNAME",
+       "ttl": 3600,
+       "rData": {
+        "cname": "proxy.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "www.example.com",
+       "type": "CNAME",
+       "ttl": 3600,
+       "rData": {
+        "cname": "example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": true,
+       "name": "old.example.com",
+       "type": "A",
+       "ttl": 3600,
+       "rData": {
+        "ipAddress": "192.0.2.28"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-5184000",
+       "comments": ""
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/zones/records/get",
+   "query": {
+    "zone": "2.0.192.in-addr.arpa"
+   },
+   "json": {
+    "status": "ok",
+    "response": {
+     "zone": {
+      "name": "2.0.192.in-addr.arpa",
+      "type": "Primary",
+      "lastModified": "$iso-259200",
+      "disabled": false,
+      "dnssecStatus": "Unsigned",
+      "soaSerial": 2026112402,
+      "expiry": null,
+      "isExpired": false,
+      "syncFailed": false,
+      "notifyFailed": false,
+      "internal": false
+     },
+     "records": [
+      {
+       "disabled": false,
+       "name": "2.0.192.in-addr.arpa",
+       "type": "SOA",
+       "ttl": 900,
+       "rData": {
+        "primaryNameServer": "dns.example.com",
+        "responsiblePerson": "hostmaster.example.com",
+        "serial": 2026112402,
+        "refresh": 900,
+        "retry": 300,
+        "expire": 604800,
+        "minimum": 900
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "2.0.192.in-addr.arpa",
+       "type": "NS",
+       "ttl": 3600,
+       "rData": {
+        "nameServer": "dns.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "1.2.0.192.in-addr.arpa",
+       "type": "PTR",
+       "ttl": 3600,
+       "rData": {
+        "ptrName": "gw.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "2.2.0.192.in-addr.arpa",
+       "type": "PTR",
+       "ttl": 3600,
+       "rData": {
+        "ptrName": "sw-core.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "3.2.0.192.in-addr.arpa",
+       "type": "PTR",
+       "ttl": 3600,
+       "rData": {
+        "ptrName": "ap-living.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "4.2.0.192.in-addr.arpa",
+       "type": "PTR",
+       "ttl": 3600,
+       "rData": {
+        "ptrName": "ap-office.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "11.2.0.192.in-addr.arpa",
+       "type": "PTR",
+       "ttl": 3600,
+       "rData": {
+        "ptrName": "pve1.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "12.2.0.192.in-addr.arpa",
+       "type": "PTR",
+       "ttl": 3600,
+       "rData": {
+        "ptrName": "pve2.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "21.2.0.192.in-addr.arpa",
+       "type": "PTR",
+       "ttl": 3600,
+       "rData": {
+        "ptrName": "dns.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "22.2.0.192.in-addr.arpa",
+       "type": "PTR",
+       "ttl": 3600,
+       "rData": {
+        "ptrName": "proxy.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "23.2.0.192.in-addr.arpa",
+       "type": "PTR",
+       "ttl": 3600,
+       "rData": {
+        "ptrName": "media.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "24.2.0.192.in-addr.arpa",
+       "type": "PTR",
+       "ttl": 3600,
+       "rData": {
+        "ptrName": "backup.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "25.2.0.192.in-addr.arpa",
+       "type": "PTR",
+       "ttl": 3600,
+       "rData": {
+        "ptrName": "homeassistant.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "26.2.0.192.in-addr.arpa",
+       "type": "PTR",
+       "ttl": 3600,
+       "rData": {
+        "ptrName": "git.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "27.2.0.192.in-addr.arpa",
+       "type": "PTR",
+       "ttl": 3600,
+       "rData": {
+        "ptrName": "monitoring.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "29.2.0.192.in-addr.arpa",
+       "type": "PTR",
+       "ttl": 3600,
+       "rData": {
+        "ptrName": "dev.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/zones/records/get",
+   "query": {
+    "zone": "100.51.198.in-addr.arpa"
+   },
+   "json": {
+    "status": "ok",
+    "response": {
+     "zone": {
+      "name": "100.51.198.in-addr.arpa",
+      "type": "Primary",
+      "lastModified": "$iso-3456000",
+      "disabled": false,
+      "dnssecStatus": "Unsigned",
+      "soaSerial": 2026101801,
+      "expiry": null,
+      "isExpired": false,
+      "syncFailed": false,
+      "notifyFailed": false,
+      "internal": false
+     },
+     "records": [
+      {
+       "disabled": false,
+       "name": "100.51.198.in-addr.arpa",
+       "type": "SOA",
+       "ttl": 900,
+       "rData": {
+        "primaryNameServer": "dns.example.com",
+        "responsiblePerson": "hostmaster.example.com",
+        "serial": 2026101801,
+        "refresh": 900,
+        "retry": 300,
+        "expire": 604800,
+        "minimum": 900
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "100.51.198.in-addr.arpa",
+       "type": "NS",
+       "ttl": 3600,
+       "rData": {
+        "nameServer": "dns.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "20.100.51.198.in-addr.arpa",
+       "type": "PTR",
+       "ttl": 3600,
+       "rData": {
+        "ptrName": "thermostat.iot.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "21.100.51.198.in-addr.arpa",
+       "type": "PTR",
+       "ttl": 3600,
+       "rData": {
+        "ptrName": "doorbell.iot.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "22.100.51.198.in-addr.arpa",
+       "type": "PTR",
+       "ttl": 3600,
+       "rData": {
+        "ptrName": "plug-desk.iot.example.com"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/zones/records/get",
+   "query": {
+    "zone": "lab.test"
+   },
+   "json": {
+    "status": "ok",
+    "response": {
+     "zone": {
+      "name": "lab.test",
+      "type": "Forwarder",
+      "lastModified": "$iso-7776000",
+      "disabled": true,
+      "dnssecStatus": "Unsigned",
+      "soaSerial": 1,
+      "expiry": null,
+      "isExpired": false,
+      "syncFailed": false,
+      "notifyFailed": false,
+      "internal": false
+     },
+     "records": [
+      {
+       "disabled": false,
+       "name": "lab.test",
+       "type": "SOA",
+       "ttl": 900,
+       "rData": {
+        "primaryNameServer": "dns.example.com",
+        "responsiblePerson": "hostmaster.example.com",
+        "serial": 1,
+        "refresh": 900,
+        "retry": 300,
+        "expire": 604800,
+        "minimum": 900
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      },
+      {
+       "disabled": false,
+       "name": "lab.test",
+       "type": "FWD",
+       "ttl": 3600,
+       "rData": {
+        "protocol": "Udp",
+        "forwarder": "192.0.2.53"
+       },
+       "dnssecStatus": "Unknown",
+       "lastUsedOn": "$iso-600",
+       "comments": ""
+      }
+     ]
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/zones/records/get",
+   "json": {
+    "status": "ok",
+    "response": {
+     "zone": {
+      "name": "example.com",
+      "type": "Primary",
+      "lastModified": "$iso-259200",
+      "disabled": false,
+      "dnssecStatus": "Unsigned",
+      "soaSerial": 2026112403,
+      "expiry": null,
+      "isExpired": false,
+      "syncFailed": false,
+      "notifyFailed": false,
+      "internal": false
+     },
+     "records": []
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/blocked/list",
+   "json": {
+    "status": "ok",
+    "response": {
+     "domain": "metrics.vendor.example",
+     "zones": [],
+     "records": [
+      {
+       "disabled": false,
+       "name": "metrics.vendor.example",
+       "type": "SOA",
+       "ttl": 14400,
+       "rData": {
+        "primaryNameServer": "dns.example.com",
+        "responsiblePerson": "hostmaster.example.com",
+        "serial": 1,
+        "refresh": 14400,
+        "retry": 3600,
+        "expire": 604800,
+        "minimum": 60
+       }
+      }
+     ]
+    }
+   },
+   "query": {
+    "domain": "metrics.vendor.example"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/blocked/list",
+   "json": {
+    "status": "ok",
+    "response": {
+     "domain": "telemetry.tv.example",
+     "zones": [],
+     "records": [
+      {
+       "disabled": false,
+       "name": "telemetry.tv.example",
+       "type": "SOA",
+       "ttl": 14400,
+       "rData": {
+        "primaryNameServer": "dns.example.com",
+        "responsiblePerson": "hostmaster.example.com",
+        "serial": 1,
+        "refresh": 14400,
+        "retry": 3600,
+        "expire": 604800,
+        "minimum": 60
+       }
+      }
+     ]
+    }
+   },
+   "query": {
+    "domain": "telemetry.tv.example"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/blocked/list",
+   "json": {
+    "status": "ok",
+    "response": {
+     "domain": "ads.tracker.example",
+     "zones": [],
+     "records": [
+      {
+       "disabled": false,
+       "name": "ads.tracker.example",
+       "type": "SOA",
+       "ttl": 14400,
+       "rData": {
+        "primaryNameServer": "dns.example.com",
+        "responsiblePerson": "hostmaster.example.com",
+        "serial": 1,
+        "refresh": 14400,
+        "retry": 3600,
+        "expire": 604800,
+        "minimum": 60
+       }
+      }
+     ]
+    }
+   },
+   "query": {
+    "domain": "ads.tracker.example"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/blocked/list",
+   "json": {
+    "status": "ok",
+    "response": {
+     "domain": "pixel.adnet.test",
+     "zones": [],
+     "records": [
+      {
+       "disabled": false,
+       "name": "pixel.adnet.test",
+       "type": "SOA",
+       "ttl": 14400,
+       "rData": {
+        "primaryNameServer": "dns.example.com",
+        "responsiblePerson": "hostmaster.example.com",
+        "serial": 1,
+        "refresh": 14400,
+        "retry": 3600,
+        "expire": 604800,
+        "minimum": 60
+       }
+      }
+     ]
+    }
+   },
+   "query": {
+    "domain": "pixel.adnet.test"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/blocked/list",
+   "json": {
+    "status": "ok",
+    "response": {
+     "domain": "tracker.example",
+     "zones": [
+      "ads"
+     ],
+     "records": []
+    }
+   },
+   "query": {
+    "domain": "tracker.example"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/blocked/list",
+   "json": {
+    "status": "ok",
+    "response": {
+     "domain": "vendor.example",
+     "zones": [
+      "metrics"
+     ],
+     "records": []
+    }
+   },
+   "query": {
+    "domain": "vendor.example"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/blocked/list",
+   "json": {
+    "status": "ok",
+    "response": {
+     "domain": "adnet.test",
+     "zones": [
+      "pixel"
+     ],
+     "records": []
+    }
+   },
+   "query": {
+    "domain": "adnet.test"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/blocked/list",
+   "json": {
+    "status": "ok",
+    "response": {
+     "domain": "tv.example",
+     "zones": [
+      "telemetry"
+     ],
+     "records": []
+    }
+   },
+   "query": {
+    "domain": "tv.example"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/blocked/list",
+   "json": {
+    "status": "ok",
+    "response": {
+     "domain": "example",
+     "zones": [
+      "tracker",
+      "tv",
+      "vendor"
+     ],
+     "records": []
+    }
+   },
+   "query": {
+    "domain": "example"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/blocked/list",
+   "json": {
+    "status": "ok",
+    "response": {
+     "domain": "test",
+     "zones": [
+      "adnet"
+     ],
+     "records": []
+    }
+   },
+   "query": {
+    "domain": "test"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/blocked/list",
+   "json": {
+    "status": "ok",
+    "response": {
+     "domain": "",
+     "zones": [
+      "example",
+      "test"
+     ],
+     "records": []
+    }
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/allowed/list",
+   "json": {
+    "status": "ok",
+    "response": {
+     "domain": "updates.distro.example",
+     "zones": [],
+     "records": [
+      {
+       "disabled": false,
+       "name": "updates.distro.example",
+       "type": "SOA",
+       "ttl": 14400,
+       "rData": {
+        "primaryNameServer": "dns.example.com",
+        "responsiblePerson": "hostmaster.example.com",
+        "serial": 1,
+        "refresh": 14400,
+        "retry": 3600,
+        "expire": 604800,
+        "minimum": 60
+       }
+      }
+     ]
+    }
+   },
+   "query": {
+    "domain": "updates.distro.example"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/allowed/list",
+   "json": {
+    "status": "ok",
+    "response": {
+     "domain": "cdn.video.example",
+     "zones": [],
+     "records": [
+      {
+       "disabled": false,
+       "name": "cdn.video.example",
+       "type": "SOA",
+       "ttl": 14400,
+       "rData": {
+        "primaryNameServer": "dns.example.com",
+        "responsiblePerson": "hostmaster.example.com",
+        "serial": 1,
+        "refresh": 14400,
+        "retry": 3600,
+        "expire": 604800,
+        "minimum": 60
+       }
+      }
+     ]
+    }
+   },
+   "query": {
+    "domain": "cdn.video.example"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/allowed/list",
+   "json": {
+    "status": "ok",
+    "response": {
+     "domain": "distro.example",
+     "zones": [
+      "updates"
+     ],
+     "records": []
+    }
+   },
+   "query": {
+    "domain": "distro.example"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/allowed/list",
+   "json": {
+    "status": "ok",
+    "response": {
+     "domain": "video.example",
+     "zones": [
+      "cdn"
+     ],
+     "records": []
+    }
+   },
+   "query": {
+    "domain": "video.example"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/allowed/list",
+   "json": {
+    "status": "ok",
+    "response": {
+     "domain": "example",
+     "zones": [
+      "distro",
+      "video"
+     ],
+     "records": []
+    }
+   },
+   "query": {
+    "domain": "example"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/api/allowed/list",
+   "json": {
+    "status": "ok",
+    "response": {
+     "domain": "",
+     "zones": [
+      "example"
+     ],
+     "records": []
+    }
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/zones/records/add",
+   "json": {
+    "status": "ok",
+    "response": {}
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/zones/records/update",
+   "json": {
+    "status": "ok",
+    "response": {}
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/zones/records/delete",
+   "json": {
+    "status": "ok",
+    "response": {}
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/cache/flush",
+   "json": {
+    "status": "ok",
+    "response": {}
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/allowed/add",
+   "json": {
+    "status": "ok",
+    "response": {}
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/allowed/delete",
+   "json": {
+    "status": "ok",
+    "response": {}
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/blocked/add",
+   "json": {
+    "status": "ok",
+    "response": {}
+   }
+  },
+  {
+   "method": "POST",
+   "path": "/api/blocked/delete",
+   "json": {
+    "status": "ok",
+    "response": {}
+   }
+  }
+ ]
+}

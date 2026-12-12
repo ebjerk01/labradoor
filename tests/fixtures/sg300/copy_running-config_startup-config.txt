@@ -1,0 +1,11 @@
+# representative, not recorded from the owner's unit: SG300-10PP, firmware 1.4.x layout per the Sx300 CLI guide 1.4
+# and public 1.4.11.5 captures. Placeholder names/MACs. Lines starting with "# " at the top are this header, not output.
+switch-a#terminal datadump
+switch-a#terminal width 511
+switch-a#copy running-config startup-config
+Overwrite file [startup-config].... (Y/N)[N] ?Y
+11-Dec-2026 10:00:00 %COPY-I-FILECPY: Files Copy - source URL running-config destination URL flash://startup-config
+11-Dec-2026 10:00:02 %COPY-N-TRAP: The copy operation was completed successfully
+
+Copy succeeded
+switch-a#exit

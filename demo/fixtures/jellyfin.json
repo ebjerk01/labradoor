@@ -1,0 +1,1925 @@
+{
+ "_about": "Jellyfin 10.11 on the 'media' guest: three libraries with invented movies and series, three live sessions (one transcoding), four users, tasks (one failed), plugins (one needs a restart), failed logins in the activity log.",
+ "config": {
+  "url": "http://media.example.com:8096",
+  "token": "demo"
+ },
+ "settings": {
+  "host": "media"
+ },
+ "answers": [
+  {
+   "method": "GET",
+   "path": "/System/Info",
+   "json": {
+    "ServerName": "media",
+    "Version": "10.11.3",
+    "Id": "demo",
+    "OperatingSystem": "Linux",
+    "HasPendingRestart": true,
+    "HasUpdateAvailable": false,
+    "CanSelfRestart": true,
+    "ProgramDataPath": "/var/lib/jellyfin",
+    "CachePath": "/var/cache/jellyfin",
+    "LogPath": "/var/log/jellyfin",
+    "InternalMetadataPath": "/var/lib/jellyfin/metadata",
+    "TranscodingTempPath": "/var/lib/jellyfin/transcodes",
+    "WebPath": "/usr/share/jellyfin/web"
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/System/Info/Storage",
+   "json": {
+    "ProgramDataFolder": {
+     "Path": "/var/lib/jellyfin",
+     "FreeSpace": 22978075033,
+     "UsedSpace": 19542101196,
+     "StorageType": "ext4",
+     "DeviceId": "demo"
+    },
+    "InternalMetadataFolder": {
+     "Path": "/var/lib/jellyfin/metadata",
+     "FreeSpace": 22978075033,
+     "UsedSpace": 19542101196,
+     "StorageType": "ext4",
+     "DeviceId": "demo"
+    },
+    "CacheFolder": {
+     "Path": "/var/cache/jellyfin",
+     "FreeSpace": 22978075033,
+     "UsedSpace": 19542101196,
+     "StorageType": "ext4",
+     "DeviceId": "demo"
+    },
+    "ImageCacheFolder": {
+     "Path": "/var/cache/jellyfin/images",
+     "FreeSpace": 22978075033,
+     "UsedSpace": 19542101196,
+     "StorageType": "ext4",
+     "DeviceId": "demo"
+    },
+    "TranscodingTempFolder": {
+     "Path": "/var/lib/jellyfin/transcodes",
+     "FreeSpace": 22978075033,
+     "UsedSpace": 19542101196,
+     "StorageType": "ext4",
+     "DeviceId": "demo"
+    },
+    "LogFolder": {
+     "Path": "/var/log/jellyfin",
+     "FreeSpace": 22978075033,
+     "UsedSpace": 19542101196,
+     "StorageType": "ext4",
+     "DeviceId": "demo"
+    },
+    "WebFolder": {
+     "Path": "/usr/share/jellyfin/web",
+     "FreeSpace": 22978075033,
+     "UsedSpace": 19542101196,
+     "StorageType": "ext4",
+     "DeviceId": "demo"
+    },
+    "Libraries": [
+     {
+      "Id": "f137a2dd21bbc1b99aa5c0f6bf02a805",
+      "Name": "Movies",
+      "Folders": [
+       {
+        "Path": "/data/media/movies",
+        "FreeSpace": 1438814044160,
+        "UsedSpace": 6227702579200,
+        "StorageType": "ext4",
+        "DeviceId": "demo"
+       }
+      ]
+     },
+     {
+      "Id": "a656b907eb3a73532e40e44b968d0225",
+      "Name": "Shows",
+      "Folders": [
+       {
+        "Path": "/data/media/tv",
+        "FreeSpace": 1438814044160,
+        "UsedSpace": 6227702579200,
+        "StorageType": "ext4",
+        "DeviceId": "demo"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/Library/VirtualFolders",
+   "json": [
+    {
+     "Name": "Movies",
+     "CollectionType": "movies",
+     "ItemId": "f137a2dd21bbc1b99aa5c0f6bf02a805",
+     "Locations": [
+      "/data/media/movies"
+     ],
+     "RefreshStatus": "Idle",
+     "LibraryOptions": {
+      "Enabled": true,
+      "EnableRealtimeMonitor": true,
+      "EnableChapterImageExtraction": false,
+      "AutomaticRefreshIntervalDays": 0,
+      "PreferredMetadataLanguage": "en",
+      "MetadataCountryCode": "NO",
+      "PathInfos": [
+       {
+        "Path": "/data/media/movies"
+       }
+      ],
+      "TypeOptions": []
+     }
+    },
+    {
+     "Name": "Shows",
+     "CollectionType": "tvshows",
+     "ItemId": "a656b907eb3a73532e40e44b968d0225",
+     "Locations": [
+      "/data/media/tv"
+     ],
+     "RefreshStatus": "Idle",
+     "LibraryOptions": {
+      "Enabled": true,
+      "EnableRealtimeMonitor": true,
+      "EnableChapterImageExtraction": false,
+      "AutomaticRefreshIntervalDays": 0,
+      "PreferredMetadataLanguage": "en",
+      "MetadataCountryCode": "NO",
+      "PathInfos": [
+       {
+        "Path": "/data/media/tv"
+       }
+      ],
+      "TypeOptions": []
+     }
+    },
+    {
+     "Name": "Music",
+     "CollectionType": "music",
+     "ItemId": "7e64e319657a9516ec78490da03edccb",
+     "Locations": [
+      "/data/media/music"
+     ],
+     "RefreshStatus": "Idle",
+     "LibraryOptions": {
+      "Enabled": true,
+      "EnableRealtimeMonitor": true,
+      "EnableChapterImageExtraction": false,
+      "AutomaticRefreshIntervalDays": 0,
+      "PreferredMetadataLanguage": "en",
+      "MetadataCountryCode": "NO",
+      "PathInfos": [
+       {
+        "Path": "/data/media/music"
+       }
+      ],
+      "TypeOptions": []
+     }
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/Items/Counts",
+   "json": {
+    "MovieCount": 214,
+    "SeriesCount": 38,
+    "EpisodeCount": 2410,
+    "AlbumCount": 96,
+    "SongCount": 1180,
+    "ArtistCount": 41,
+    "BoxSetCount": 6,
+    "ItemCount": 4011
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/Items",
+   "query": {
+    "IsMissing": "true"
+   },
+   "json": {
+    "Items": [
+     {
+      "Id": "00000000000000000000000000000310",
+      "Name": "Breakwater",
+      "Type": "Episode",
+      "ServerId": "demo",
+      "DateCreated": "$iso-4320000",
+      "IsFolder": false,
+      "RunTimeTicks": 31200000000,
+      "ProductionYear": 2026,
+      "SeriesName": "The Quiet Harbor",
+      "ParentIndexNumber": 2,
+      "IndexNumber": 5,
+      "SeriesId": "00000000000000000000000000000200",
+      "ProviderIds": {}
+     },
+     {
+      "Id": "00000000000000000000000000000311",
+      "Name": "Docking Clamp",
+      "Type": "Episode",
+      "ServerId": "demo",
+      "DateCreated": "$iso-864000",
+      "IsFolder": false,
+      "RunTimeTicks": 31200000000,
+      "ProductionYear": 2026,
+      "SeriesName": "Night Shift at Orbit Station",
+      "ParentIndexNumber": 3,
+      "IndexNumber": 4,
+      "SeriesId": "00000000000000000000000000000203",
+      "ProviderIds": {}
+     }
+    ],
+    "TotalRecordCount": 2,
+    "StartIndex": 0
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/Items",
+   "query": {
+    "SortBy": "DateCreated",
+    "Limit": "24"
+   },
+   "json": {
+    "Items": [
+     {
+      "Id": "00000000000000000000000000000300",
+      "Name": "The Storm Glass",
+      "Type": "Episode",
+      "ServerId": "demo",
+      "DateCreated": "$iso-14400",
+      "IsFolder": false,
+      "RunTimeTicks": 31200000000,
+      "ProductionYear": 2026,
+      "SeriesName": "The Quiet Harbor",
+      "ParentIndexNumber": 2,
+      "IndexNumber": 8,
+      "SeriesId": "00000000000000000000000000000200",
+      "Path": "/data/media/tv/The Quiet Harbor (2023)/Season 02/S02E08.mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000300",
+        "Size": 3328599654,
+        "Container": "mkv",
+        "Path": "/data/media/tv/The Quiet Harbor (2023)/Season 02/S02E08.mkv"
+       }
+      ],
+      "ProviderIds": {}
+     },
+     {
+      "Id": "00000000000000000000000000000302",
+      "Name": "Deep Seam",
+      "Type": "Episode",
+      "ServerId": "demo",
+      "DateCreated": "$iso-72000",
+      "IsFolder": false,
+      "RunTimeTicks": 31200000000,
+      "ProductionYear": 2026,
+      "SeriesName": "Copper Valley",
+      "ParentIndexNumber": 1,
+      "IndexNumber": 8,
+      "SeriesId": "00000000000000000000000000000202",
+      "Path": "/data/media/tv/Copper Valley (2024)/Season 01/S01E08.mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000302",
+        "Size": 2362232012,
+        "Container": "mkv",
+        "Path": "/data/media/tv/Copper Valley (2024)/Season 01/S01E08.mkv"
+       }
+      ],
+      "ProviderIds": {}
+     },
+     {
+      "Id": "00000000000000000000000000000100",
+      "Name": "Paper Comet",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-86400",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2024,
+      "Path": "/data/media/movies/Paper Comet (2024)/Paper Comet (2024).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000100",
+        "Size": 10522669875,
+        "Container": "mkv",
+        "Path": "/data/media/movies/Paper Comet (2024)/Paper Comet (2024).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900001"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000303",
+      "Name": "Spin Gravity",
+      "Type": "Episode",
+      "ServerId": "demo",
+      "DateCreated": "$iso-172800",
+      "IsFolder": false,
+      "RunTimeTicks": 31200000000,
+      "ProductionYear": 2026,
+      "SeriesName": "Night Shift at Orbit Station",
+      "ParentIndexNumber": 3,
+      "IndexNumber": 5,
+      "SeriesId": "00000000000000000000000000000203",
+      "Path": "/data/media/tv/Night Shift at Orbit Station (2022)/Season 03/S03E05.mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000303",
+        "Size": 2791728742,
+        "Container": "mkv",
+        "Path": "/data/media/tv/Night Shift at Orbit Station (2022)/Season 03/S03E05.mkv"
+       }
+      ],
+      "ProviderIds": {}
+     },
+     {
+      "Id": "00000000000000000000000000000101",
+      "Name": "The Long Thaw",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-345600",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2023,
+      "Path": "/data/media/movies/The Long Thaw (2023)/The Long Thaw (2023).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000101",
+        "Size": 5476083302,
+        "Container": "mkv",
+        "Path": "/data/media/movies/The Long Thaw (2023)/The Long Thaw (2023).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900002"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000102",
+      "Name": "Glasshouse",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-604800",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2022,
+      "Path": "/data/media/movies/Glasshouse (2022)/Glasshouse (2022).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000102",
+        "Size": 51754355916,
+        "Container": "mkv",
+        "Path": "/data/media/movies/Glasshouse (2022)/Glasshouse (2022).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900004"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000301",
+      "Name": "Mooring Lines",
+      "Type": "Episode",
+      "ServerId": "demo",
+      "DateCreated": "$iso-604800",
+      "IsFolder": false,
+      "RunTimeTicks": 31200000000,
+      "ProductionYear": 2026,
+      "SeriesName": "The Quiet Harbor",
+      "ParentIndexNumber": 2,
+      "IndexNumber": 7,
+      "SeriesId": "00000000000000000000000000000200",
+      "Path": "/data/media/tv/The Quiet Harbor (2023)/Season 02/S02E07.mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000301",
+        "Size": 3221225472,
+        "Container": "mkv",
+        "Path": "/data/media/tv/The Quiet Harbor (2023)/Season 02/S02E07.mkv"
+       }
+      ],
+      "ProviderIds": {}
+     },
+     {
+      "Id": "00000000000000000000000000000103",
+      "Name": "Midnight Orchard",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-864000",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2021,
+      "Path": "/data/media/movies/Midnight Orchard (2021)/Midnight Orchard (2021).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000103",
+        "Size": 4724464025,
+        "Container": "mkv",
+        "Path": "/data/media/movies/Midnight Orchard (2021)/Midnight Orchard (2021).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900005"
+      }
+     }
+    ],
+    "TotalRecordCount": 8,
+    "StartIndex": 0
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/Items",
+   "query": {
+    "IncludeItemTypes": "Movie"
+   },
+   "json": {
+    "Items": [
+     {
+      "Id": "00000000000000000000000000000100",
+      "Name": "Paper Comet",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-86400",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2024,
+      "Path": "/data/media/movies/Paper Comet (2024)/Paper Comet (2024).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000100",
+        "Size": 10522669875,
+        "Container": "mkv",
+        "Path": "/data/media/movies/Paper Comet (2024)/Paper Comet (2024).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900001"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000101",
+      "Name": "The Long Thaw",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-345600",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2023,
+      "Path": "/data/media/movies/The Long Thaw (2023)/The Long Thaw (2023).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000101",
+        "Size": 5476083302,
+        "Container": "mkv",
+        "Path": "/data/media/movies/The Long Thaw (2023)/The Long Thaw (2023).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900002"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000102",
+      "Name": "Glasshouse",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-604800",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2022,
+      "Path": "/data/media/movies/Glasshouse (2022)/Glasshouse (2022).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000102",
+        "Size": 51754355916,
+        "Container": "mkv",
+        "Path": "/data/media/movies/Glasshouse (2022)/Glasshouse (2022).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900004"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000103",
+      "Name": "Midnight Orchard",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-864000",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2021,
+      "Path": "/data/media/movies/Midnight Orchard (2021)/Midnight Orchard (2021).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000103",
+        "Size": 4724464025,
+        "Container": "mkv",
+        "Path": "/data/media/movies/Midnight Orchard (2021)/Midnight Orchard (2021).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900005"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000104",
+      "Name": "Ironwood Ridge",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-1123200",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2020,
+      "Path": "/data/media/movies/Ironwood Ridge (2020)/Ironwood Ridge (2020).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000104",
+        "Size": 12562779340,
+        "Container": "mkv",
+        "Path": "/data/media/movies/Ironwood Ridge (2020)/Ironwood Ridge (2020).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900007"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000105",
+      "Name": "The Tin Astronomer",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-1382400",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2019,
+      "Path": "/data/media/movies/The Tin Astronomer (2019)/The Tin Astronomer (2019).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000105",
+        "Size": 29957396889,
+        "Container": "mkv",
+        "Path": "/data/media/movies/The Tin Astronomer (2019)/The Tin Astronomer (2019).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900009"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000106",
+      "Name": "Harvest of Lanterns",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-1641600",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2023,
+      "Path": "/data/media/movies/Harvest of Lanterns (2023)/Harvest of Lanterns (2023).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000106",
+        "Size": 2791728742,
+        "Container": "mkv",
+        "Path": "/data/media/movies/Harvest of Lanterns (2023)/Harvest of Lanterns (2023).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900010"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000107",
+      "Name": "Ironwood Ridge",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-1900800",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2020,
+      "Path": "/data/media/movies/Ironwood Ridge (2020)/Ironwood Ridge (2020) - 720p.mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000107",
+        "Size": 6657199308,
+        "Container": "mkv",
+        "Path": "/data/media/movies/Ironwood Ridge (2020)/Ironwood Ridge (2020) - 720p.mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900007"
+      }
+     }
+    ],
+    "TotalRecordCount": 8,
+    "StartIndex": 0
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/Items",
+   "query": {
+    "IncludeItemTypes": "Series"
+   },
+   "json": {
+    "Items": [
+     {
+      "Id": "00000000000000000000000000000200",
+      "Name": "The Quiet Harbor",
+      "Type": "Series",
+      "ServerId": "demo",
+      "DateCreated": "$iso-172800",
+      "IsFolder": true,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2023,
+      "Path": "/data/media/tv/The Quiet Harbor (2023)",
+      "ProviderIds": {
+       "Tmdb": "800001"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000201",
+      "Name": "Lanterns of Vell",
+      "Type": "Series",
+      "ServerId": "demo",
+      "DateCreated": "$iso-1900800",
+      "IsFolder": true,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2021,
+      "Path": "/data/media/tv/Lanterns of Vell (2021)",
+      "ProviderIds": {
+       "Tmdb": "800002"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000202",
+      "Name": "Copper Valley",
+      "Type": "Series",
+      "ServerId": "demo",
+      "DateCreated": "$iso-3628800",
+      "IsFolder": true,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2024,
+      "Path": "/data/media/tv/Copper Valley (2024)",
+      "ProviderIds": {
+       "Tmdb": "800003"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000203",
+      "Name": "Night Shift at Orbit Station",
+      "Type": "Series",
+      "ServerId": "demo",
+      "DateCreated": "$iso-5356800",
+      "IsFolder": true,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2022,
+      "Path": "/data/media/tv/Night Shift at Orbit Station (2022)",
+      "ProviderIds": {
+       "Tmdb": "800004"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000204",
+      "Name": "Weekend Bakers",
+      "Type": "Series",
+      "ServerId": "demo",
+      "DateCreated": "$iso-7084800",
+      "IsFolder": true,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2020,
+      "Path": "/data/media/tv/Weekend Bakers (2020)",
+      "ProviderIds": {}
+     }
+    ],
+    "TotalRecordCount": 5,
+    "StartIndex": 0
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/Items",
+   "query": {
+    "IncludeItemTypes": "Episode"
+   },
+   "json": {
+    "Items": [
+     {
+      "Id": "00000000000000000000000000000300",
+      "Name": "The Storm Glass",
+      "Type": "Episode",
+      "ServerId": "demo",
+      "DateCreated": "$iso-14400",
+      "IsFolder": false,
+      "RunTimeTicks": 31200000000,
+      "ProductionYear": 2026,
+      "SeriesName": "The Quiet Harbor",
+      "ParentIndexNumber": 2,
+      "IndexNumber": 8,
+      "SeriesId": "00000000000000000000000000000200",
+      "Path": "/data/media/tv/The Quiet Harbor (2023)/Season 02/S02E08.mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000300",
+        "Size": 3328599654,
+        "Container": "mkv",
+        "Path": "/data/media/tv/The Quiet Harbor (2023)/Season 02/S02E08.mkv"
+       }
+      ],
+      "ProviderIds": {}
+     },
+     {
+      "Id": "00000000000000000000000000000301",
+      "Name": "Mooring Lines",
+      "Type": "Episode",
+      "ServerId": "demo",
+      "DateCreated": "$iso-604800",
+      "IsFolder": false,
+      "RunTimeTicks": 31200000000,
+      "ProductionYear": 2026,
+      "SeriesName": "The Quiet Harbor",
+      "ParentIndexNumber": 2,
+      "IndexNumber": 7,
+      "SeriesId": "00000000000000000000000000000200",
+      "Path": "/data/media/tv/The Quiet Harbor (2023)/Season 02/S02E07.mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000301",
+        "Size": 3221225472,
+        "Container": "mkv",
+        "Path": "/data/media/tv/The Quiet Harbor (2023)/Season 02/S02E07.mkv"
+       }
+      ],
+      "ProviderIds": {}
+     },
+     {
+      "Id": "00000000000000000000000000000302",
+      "Name": "Deep Seam",
+      "Type": "Episode",
+      "ServerId": "demo",
+      "DateCreated": "$iso-72000",
+      "IsFolder": false,
+      "RunTimeTicks": 31200000000,
+      "ProductionYear": 2026,
+      "SeriesName": "Copper Valley",
+      "ParentIndexNumber": 1,
+      "IndexNumber": 8,
+      "SeriesId": "00000000000000000000000000000202",
+      "Path": "/data/media/tv/Copper Valley (2024)/Season 01/S01E08.mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000302",
+        "Size": 2362232012,
+        "Container": "mkv",
+        "Path": "/data/media/tv/Copper Valley (2024)/Season 01/S01E08.mkv"
+       }
+      ],
+      "ProviderIds": {}
+     },
+     {
+      "Id": "00000000000000000000000000000303",
+      "Name": "Spin Gravity",
+      "Type": "Episode",
+      "ServerId": "demo",
+      "DateCreated": "$iso-172800",
+      "IsFolder": false,
+      "RunTimeTicks": 31200000000,
+      "ProductionYear": 2026,
+      "SeriesName": "Night Shift at Orbit Station",
+      "ParentIndexNumber": 3,
+      "IndexNumber": 5,
+      "SeriesId": "00000000000000000000000000000203",
+      "Path": "/data/media/tv/Night Shift at Orbit Station (2022)/Season 03/S03E05.mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000303",
+        "Size": 2791728742,
+        "Container": "mkv",
+        "Path": "/data/media/tv/Night Shift at Orbit Station (2022)/Season 03/S03E05.mkv"
+       }
+      ],
+      "ProviderIds": {}
+     }
+    ],
+    "TotalRecordCount": 4,
+    "StartIndex": 0
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/Items",
+   "json": {
+    "Items": [
+     {
+      "Id": "00000000000000000000000000000100",
+      "Name": "Paper Comet",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-86400",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2024,
+      "Path": "/data/media/movies/Paper Comet (2024)/Paper Comet (2024).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000100",
+        "Size": 10522669875,
+        "Container": "mkv",
+        "Path": "/data/media/movies/Paper Comet (2024)/Paper Comet (2024).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900001"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000101",
+      "Name": "The Long Thaw",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-345600",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2023,
+      "Path": "/data/media/movies/The Long Thaw (2023)/The Long Thaw (2023).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000101",
+        "Size": 5476083302,
+        "Container": "mkv",
+        "Path": "/data/media/movies/The Long Thaw (2023)/The Long Thaw (2023).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900002"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000102",
+      "Name": "Glasshouse",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-604800",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2022,
+      "Path": "/data/media/movies/Glasshouse (2022)/Glasshouse (2022).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000102",
+        "Size": 51754355916,
+        "Container": "mkv",
+        "Path": "/data/media/movies/Glasshouse (2022)/Glasshouse (2022).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900004"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000103",
+      "Name": "Midnight Orchard",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-864000",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2021,
+      "Path": "/data/media/movies/Midnight Orchard (2021)/Midnight Orchard (2021).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000103",
+        "Size": 4724464025,
+        "Container": "mkv",
+        "Path": "/data/media/movies/Midnight Orchard (2021)/Midnight Orchard (2021).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900005"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000104",
+      "Name": "Ironwood Ridge",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-1123200",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2020,
+      "Path": "/data/media/movies/Ironwood Ridge (2020)/Ironwood Ridge (2020).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000104",
+        "Size": 12562779340,
+        "Container": "mkv",
+        "Path": "/data/media/movies/Ironwood Ridge (2020)/Ironwood Ridge (2020).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900007"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000105",
+      "Name": "The Tin Astronomer",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-1382400",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2019,
+      "Path": "/data/media/movies/The Tin Astronomer (2019)/The Tin Astronomer (2019).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000105",
+        "Size": 29957396889,
+        "Container": "mkv",
+        "Path": "/data/media/movies/The Tin Astronomer (2019)/The Tin Astronomer (2019).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900009"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000106",
+      "Name": "Harvest of Lanterns",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-1641600",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2023,
+      "Path": "/data/media/movies/Harvest of Lanterns (2023)/Harvest of Lanterns (2023).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000106",
+        "Size": 2791728742,
+        "Container": "mkv",
+        "Path": "/data/media/movies/Harvest of Lanterns (2023)/Harvest of Lanterns (2023).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900010"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000107",
+      "Name": "Ironwood Ridge",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-1900800",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2020,
+      "Path": "/data/media/movies/Ironwood Ridge (2020)/Ironwood Ridge (2020) - 720p.mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000107",
+        "Size": 6657199308,
+        "Container": "mkv",
+        "Path": "/data/media/movies/Ironwood Ridge (2020)/Ironwood Ridge (2020) - 720p.mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900007"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000200",
+      "Name": "The Quiet Harbor",
+      "Type": "Series",
+      "ServerId": "demo",
+      "DateCreated": "$iso-172800",
+      "IsFolder": true,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2023,
+      "Path": "/data/media/tv/The Quiet Harbor (2023)",
+      "ProviderIds": {
+       "Tmdb": "800001"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000201",
+      "Name": "Lanterns of Vell",
+      "Type": "Series",
+      "ServerId": "demo",
+      "DateCreated": "$iso-1900800",
+      "IsFolder": true,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2021,
+      "Path": "/data/media/tv/Lanterns of Vell (2021)",
+      "ProviderIds": {
+       "Tmdb": "800002"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000202",
+      "Name": "Copper Valley",
+      "Type": "Series",
+      "ServerId": "demo",
+      "DateCreated": "$iso-3628800",
+      "IsFolder": true,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2024,
+      "Path": "/data/media/tv/Copper Valley (2024)",
+      "ProviderIds": {
+       "Tmdb": "800003"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000203",
+      "Name": "Night Shift at Orbit Station",
+      "Type": "Series",
+      "ServerId": "demo",
+      "DateCreated": "$iso-5356800",
+      "IsFolder": true,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2022,
+      "Path": "/data/media/tv/Night Shift at Orbit Station (2022)",
+      "ProviderIds": {
+       "Tmdb": "800004"
+      }
+     },
+     {
+      "Id": "00000000000000000000000000000204",
+      "Name": "Weekend Bakers",
+      "Type": "Series",
+      "ServerId": "demo",
+      "DateCreated": "$iso-7084800",
+      "IsFolder": true,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2020,
+      "Path": "/data/media/tv/Weekend Bakers (2020)",
+      "ProviderIds": {}
+     }
+    ],
+    "TotalRecordCount": 13,
+    "StartIndex": 0
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/Sessions",
+   "json": [
+    {
+     "Id": "5e551011aaaa0001",
+     "UserId": "00000001000040008000000000000001",
+     "UserName": "alex",
+     "Client": "Jellyfin Web",
+     "DeviceName": "Firefox",
+     "DeviceId": "demo-device-0001",
+     "ApplicationVersion": "10.11.3",
+     "LastActivityDate": "$iso-5",
+     "RemoteEndPoint": "192.0.2.31",
+     "SupportsRemoteControl": true,
+     "Capabilities": {
+      "SupportedCommands": [
+       "DisplayMessage",
+       "Play",
+       "Pause"
+      ]
+     },
+     "PlayState": {
+      "IsPaused": false,
+      "CanSeek": true,
+      "PositionTicks": 11544000000,
+      "PlayMethod": "DirectPlay"
+     },
+     "NowPlayingItem": {
+      "Id": "00000000000000000000000000000300",
+      "Name": "The Storm Glass",
+      "Type": "Episode",
+      "ServerId": "demo",
+      "DateCreated": "$iso-14400",
+      "IsFolder": false,
+      "RunTimeTicks": 31200000000,
+      "ProductionYear": 2026,
+      "SeriesName": "The Quiet Harbor",
+      "ParentIndexNumber": 2,
+      "IndexNumber": 8,
+      "SeriesId": "00000000000000000000000000000200",
+      "Path": "/data/media/tv/The Quiet Harbor (2023)/Season 02/S02E08.mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000300",
+        "Size": 3328599654,
+        "Container": "mkv",
+        "Path": "/data/media/tv/The Quiet Harbor (2023)/Season 02/S02E08.mkv"
+       }
+      ],
+      "ProviderIds": {}
+     }
+    },
+    {
+     "Id": "5e551011aaaa0002",
+     "UserId": "00000002000040008000000000000002",
+     "UserName": "robin",
+     "Client": "Jellyfin Android TV",
+     "DeviceName": "Living room TV",
+     "DeviceId": "demo-device-0002",
+     "ApplicationVersion": "0.19.2",
+     "LastActivityDate": "$iso-5",
+     "RemoteEndPoint": "198.51.100.14",
+     "SupportsRemoteControl": true,
+     "Capabilities": {
+      "SupportedCommands": [
+       "DisplayMessage",
+       "Play",
+       "Pause"
+      ]
+     },
+     "PlayState": {
+      "IsPaused": false,
+      "CanSeek": true,
+      "PositionTicks": 46008000000,
+      "PlayMethod": "Transcode"
+     },
+     "NowPlayingItem": {
+      "Id": "00000000000000000000000000000102",
+      "Name": "Glasshouse",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-604800",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2022,
+      "Path": "/data/media/movies/Glasshouse (2022)/Glasshouse (2022).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000102",
+        "Size": 51754355916,
+        "Container": "mkv",
+        "Path": "/data/media/movies/Glasshouse (2022)/Glasshouse (2022).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900004"
+      }
+     },
+     "TranscodingInfo": {
+      "IsVideoDirect": false,
+      "IsAudioDirect": true,
+      "VideoCodec": "h264",
+      "AudioCodec": "eac3",
+      "HardwareAccelerationType": "qsv",
+      "TranscodeReasons": [
+       "VideoCodecNotSupported",
+       "VideoBitrateNotSupported"
+      ],
+      "Framerate": 58.4,
+      "Bitrate": 12000000
+     }
+    },
+    {
+     "Id": "5e551011aaaa0003",
+     "UserId": "00000003000040008000000000000003",
+     "UserName": "kids",
+     "Client": "Jellyfin iOS",
+     "DeviceName": "Tablet",
+     "DeviceId": "demo-device-0003",
+     "ApplicationVersion": "1.6.2",
+     "LastActivityDate": "$iso-5",
+     "RemoteEndPoint": "192.0.2.31",
+     "SupportsRemoteControl": true,
+     "Capabilities": {
+      "SupportedCommands": [
+       "DisplayMessage",
+       "Play",
+       "Pause"
+      ]
+     },
+     "PlayState": {
+      "IsPaused": true,
+      "CanSeek": true,
+      "PositionTicks": 7776000000,
+      "PlayMethod": "DirectPlay"
+     },
+     "NowPlayingItem": {
+      "Id": "00000000000000000000000000000106",
+      "Name": "Harvest of Lanterns",
+      "Type": "Movie",
+      "ServerId": "demo",
+      "DateCreated": "$iso-1641600",
+      "IsFolder": false,
+      "RunTimeTicks": 64800000000,
+      "ProductionYear": 2023,
+      "Path": "/data/media/movies/Harvest of Lanterns (2023)/Harvest of Lanterns (2023).mkv",
+      "MediaSources": [
+       {
+        "Id": "00000000000000000000000000000106",
+        "Size": 2791728742,
+        "Container": "mkv",
+        "Path": "/data/media/movies/Harvest of Lanterns (2023)/Harvest of Lanterns (2023).mkv"
+       }
+      ],
+      "ProviderIds": {
+       "Tmdb": "900010"
+      }
+     }
+    },
+    {
+     "Id": "5e551011aaaa0004",
+     "UserId": "00000001000040008000000000000001",
+     "UserName": "alex",
+     "Client": "Jellyfin Media Player",
+     "DeviceName": "Office PC",
+     "DeviceId": "demo-device-0004",
+     "ApplicationVersion": "1.12.0",
+     "LastActivityDate": "$iso-600",
+     "RemoteEndPoint": "192.0.2.31",
+     "SupportsRemoteControl": true,
+     "Capabilities": {
+      "SupportedCommands": [
+       "DisplayMessage",
+       "Play",
+       "Pause"
+      ]
+     },
+     "PlayState": {
+      "IsPaused": false,
+      "CanSeek": true
+     }
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/ScheduledTasks",
+   "json": [
+    {
+     "Id": "6330ee8fb4a957f33981f89aa78b030f",
+     "Key": "RefreshLibrary",
+     "Name": "Scan Media Library",
+     "Category": "Library",
+     "State": "Running",
+     "Description": "Scan Media Library.",
+     "IsHidden": false,
+     "Triggers": [
+      {
+       "Type": "IntervalTrigger",
+       "IntervalTicks": 864000000000
+      }
+     ],
+     "LastExecutionResult": {
+      "Status": "Completed",
+      "StartTimeUtc": "$iso-10800",
+      "EndTimeUtc": "$iso-10488",
+      "Key": "RefreshLibrary",
+      "Name": "Scan Media Library",
+      "Id": "6330ee8fb4a957f33981f89aa78b030f"
+     },
+     "CurrentProgressPercentage": 42.5
+    },
+    {
+     "Id": "4e6637c832ed644d1af3370a2506e80a",
+     "Key": "RefreshChapterImages",
+     "Name": "Extract Chapter Images",
+     "Category": "Library",
+     "State": "Idle",
+     "Description": "Extract Chapter Images.",
+     "IsHidden": false,
+     "Triggers": [
+      {
+       "Type": "IntervalTrigger",
+       "IntervalTicks": 864000000000
+      }
+     ],
+     "LastExecutionResult": {
+      "Status": "Completed",
+      "StartTimeUtc": "$iso-72000",
+      "EndTimeUtc": "$iso-70520",
+      "Key": "RefreshChapterImages",
+      "Name": "Extract Chapter Images",
+      "Id": "4e6637c832ed644d1af3370a2506e80a"
+     }
+    },
+    {
+     "Id": "9a0bd3a4c7c2a1c95b5e0ac5b0f7e3a1",
+     "Key": "DownloadSubtitles",
+     "Name": "Download missing subtitles",
+     "Category": "Subtitles",
+     "State": "Idle",
+     "Description": "Download missing subtitles.",
+     "IsHidden": false,
+     "Triggers": [
+      {
+       "Type": "IntervalTrigger",
+       "IntervalTicks": 864000000000
+      }
+     ],
+     "LastExecutionResult": {
+      "Status": "Failed",
+      "StartTimeUtc": "$iso-21600",
+      "EndTimeUtc": "$iso-21591",
+      "Key": "DownloadSubtitles",
+      "Name": "Download missing subtitles",
+      "Id": "9a0bd3a4c7c2a1c95b5e0ac5b0f7e3a1",
+      "ErrorMessage": "The remote server returned 429 Too Many Requests"
+     }
+    },
+    {
+     "Id": "2dbde4a3a5fe03a4a5e1d0b1c8c4e7f2",
+     "Key": "CleanTranscodeFolder",
+     "Name": "Clean Transcode Directory",
+     "Category": "Maintenance",
+     "State": "Idle",
+     "Description": "Clean Transcode Directory.",
+     "IsHidden": false,
+     "Triggers": [
+      {
+       "Type": "IntervalTrigger",
+       "IntervalTicks": 864000000000
+      }
+     ],
+     "LastExecutionResult": {
+      "Status": "Completed",
+      "StartTimeUtc": "$iso-43200",
+      "EndTimeUtc": "$iso-43198",
+      "Key": "CleanTranscodeFolder",
+      "Name": "Clean Transcode Directory",
+      "Id": "2dbde4a3a5fe03a4a5e1d0b1c8c4e7f2"
+     }
+    },
+    {
+     "Id": "7738148ffcd07979c7ceb148e06b3aed",
+     "Key": "PluginUpdates",
+     "Name": "Update Plugins",
+     "Category": "Application",
+     "State": "Idle",
+     "Description": "Update Plugins.",
+     "IsHidden": false,
+     "Triggers": [
+      {
+       "Type": "IntervalTrigger",
+       "IntervalTicks": 864000000000
+      }
+     ],
+     "LastExecutionResult": {
+      "Status": "Completed",
+      "StartTimeUtc": "$iso-50400",
+      "EndTimeUtc": "$iso-50396",
+      "Key": "PluginUpdates",
+      "Name": "Update Plugins",
+      "Id": "7738148ffcd07979c7ceb148e06b3aed"
+     }
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/Users",
+   "json": [
+    {
+     "Name": "alex",
+     "Id": "00000001000040008000000000000001",
+     "HasPassword": true,
+     "LastLoginDate": "$iso-259200",
+     "LastActivityDate": "$iso-120",
+     "Policy": {
+      "IsAdministrator": true,
+      "IsHidden": false,
+      "IsDisabled": false,
+      "EnableAllFolders": true,
+      "EnabledFolders": [],
+      "MaxActiveSessions": 0,
+      "EnableRemoteAccess": true,
+      "LoginAttemptsBeforeLockout": 5,
+      "InvalidLoginAttemptCount": 0,
+      "RemoteClientBitrateLimit": 0,
+      "EnableContentDeletion": true,
+      "AuthenticationProviderId": "Jellyfin.Server.Implementations.Users.DefaultAuthenticationProvider",
+      "PasswordResetProviderId": "Jellyfin.Server.Implementations.Users.DefaultPasswordResetProvider",
+      "SyncPlayAccess": "CreateAndJoinGroups"
+     }
+    },
+    {
+     "Name": "robin",
+     "Id": "00000002000040008000000000000002",
+     "HasPassword": true,
+     "LastLoginDate": "$iso-777600",
+     "LastActivityDate": "$iso-2400",
+     "Policy": {
+      "IsAdministrator": false,
+      "IsHidden": true,
+      "IsDisabled": false,
+      "EnableAllFolders": true,
+      "EnabledFolders": [],
+      "MaxActiveSessions": 2,
+      "EnableRemoteAccess": true,
+      "LoginAttemptsBeforeLockout": 5,
+      "InvalidLoginAttemptCount": 0,
+      "RemoteClientBitrateLimit": 8000000,
+      "EnableContentDeletion": false,
+      "AuthenticationProviderId": "Jellyfin.Server.Implementations.Users.DefaultAuthenticationProvider",
+      "PasswordResetProviderId": "Jellyfin.Server.Implementations.Users.DefaultPasswordResetProvider",
+      "SyncPlayAccess": "CreateAndJoinGroups"
+     }
+    },
+    {
+     "Name": "kids",
+     "Id": "00000003000040008000000000000003",
+     "HasPassword": true,
+     "LastLoginDate": "$iso-2592000",
+     "LastActivityDate": "$iso-72000",
+     "Policy": {
+      "IsAdministrator": false,
+      "IsHidden": true,
+      "IsDisabled": false,
+      "EnableAllFolders": false,
+      "EnabledFolders": [
+       "f137a2dd21bbc1b99aa5c0f6bf02a805"
+      ],
+      "MaxActiveSessions": 2,
+      "EnableRemoteAccess": true,
+      "LoginAttemptsBeforeLockout": 5,
+      "InvalidLoginAttemptCount": 0,
+      "RemoteClientBitrateLimit": 8000000,
+      "EnableContentDeletion": false,
+      "AuthenticationProviderId": "Jellyfin.Server.Implementations.Users.DefaultAuthenticationProvider",
+      "PasswordResetProviderId": "Jellyfin.Server.Implementations.Users.DefaultPasswordResetProvider",
+      "SyncPlayAccess": "CreateAndJoinGroups",
+      "MaxParentalRating": 10
+     }
+    },
+    {
+     "Name": "guest-tv",
+     "Id": "00000004000040008000000000000004",
+     "HasPassword": false,
+     "LastActivityDate": "$iso-5184000",
+     "Policy": {
+      "IsAdministrator": false,
+      "IsHidden": true,
+      "IsDisabled": true,
+      "EnableAllFolders": false,
+      "EnabledFolders": [
+       "f137a2dd21bbc1b99aa5c0f6bf02a805",
+       "a656b907eb3a73532e40e44b968d0225"
+      ],
+      "MaxActiveSessions": 2,
+      "EnableRemoteAccess": true,
+      "LoginAttemptsBeforeLockout": 5,
+      "InvalidLoginAttemptCount": 0,
+      "RemoteClientBitrateLimit": 8000000,
+      "EnableContentDeletion": false,
+      "AuthenticationProviderId": "Jellyfin.Server.Implementations.Users.DefaultAuthenticationProvider",
+      "PasswordResetProviderId": "Jellyfin.Server.Implementations.Users.DefaultPasswordResetProvider",
+      "SyncPlayAccess": "CreateAndJoinGroups"
+     }
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/System/ActivityLog/Entries",
+   "json": {
+    "Items": [
+     {
+      "Id": 9001,
+      "Name": "alex is playing The Quiet Harbor - S02E08 - The Storm Glass on Firefox",
+      "Type": "VideoPlayback",
+      "Date": "$iso-1800",
+      "UserId": "00000001000040008000000000000001",
+      "ItemId": "00000000000000000000000000000300",
+      "Severity": "Information",
+      "ShortOverview": ""
+     },
+     {
+      "Id": 9000,
+      "Name": "Failed login attempt from Jellyfin Web",
+      "Type": "AuthenticationFailed",
+      "Date": "$iso-7200",
+      "UserId": "00000000000000000000000000000000",
+      "Severity": "Error",
+      "ShortOverview": "IP address: 203.0.113.99",
+      "Overview": "User name: admin"
+     },
+     {
+      "Id": 8999,
+      "Name": "Failed login attempt from Jellyfin Web",
+      "Type": "AuthenticationFailed",
+      "Date": "$iso-7240",
+      "UserId": "00000000000000000000000000000000",
+      "Severity": "Error",
+      "ShortOverview": "IP address: 203.0.113.99",
+      "Overview": "User name: admin"
+     },
+     {
+      "Id": 8998,
+      "Name": "robin has finished playing Paper Comet on Living room TV",
+      "Type": "VideoPlaybackStopped",
+      "Date": "$iso-18000",
+      "UserId": "00000002000040008000000000000002",
+      "Severity": "Information",
+      "ShortOverview": ""
+     },
+     {
+      "Id": 8997,
+      "Name": "Download missing subtitles failed",
+      "Type": "ScheduledTaskFailed",
+      "Date": "$iso-21600",
+      "Severity": "Error",
+      "ShortOverview": "The remote server returned 429 Too Many Requests"
+     },
+     {
+      "Id": 8996,
+      "Name": "robin is online from Living room TV",
+      "Type": "SessionStarted",
+      "Date": "$iso-21600",
+      "UserId": "00000002000040008000000000000002",
+      "Severity": "Information",
+      "ShortOverview": "IP address: 198.51.100.14"
+     },
+     {
+      "Id": 8995,
+      "Name": "Open Subtitles Demo was updated to version 20.0.0",
+      "Type": "PluginUpdated",
+      "Date": "$iso-50400",
+      "Severity": "Information",
+      "ShortOverview": ""
+     },
+     {
+      "Id": 8994,
+      "Name": "User guest-tv has been locked out",
+      "Type": "UserLockedOut",
+      "Date": "$iso-259200",
+      "Severity": "Warning",
+      "ShortOverview": ""
+     }
+    ],
+    "TotalRecordCount": 8,
+    "StartIndex": 0
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/Plugins",
+   "json": [
+    {
+     "Id": "a4df60c5-6ab4-412a-8f79-2cab93fb2bc5",
+     "Name": "TMDb",
+     "Version": "10.11.3",
+     "Status": "Active",
+     "CanUninstall": false,
+     "Description": "Metadata from TheMovieDb."
+    },
+    {
+     "Id": "b5ef71d6-7bc5-423b-9a80-3dbc04ac3cd6",
+     "Name": "Open Subtitles Demo",
+     "Version": "20.0.0",
+     "Status": "Restart",
+     "CanUninstall": true,
+     "Description": "Download subtitles (invented plugin)."
+    },
+    {
+     "Id": "c6f082e7-8cd6-434c-ab91-4ecd15bd4de7",
+     "Name": "Playback Reporting",
+     "Version": "16.0.0",
+     "Status": "Active",
+     "CanUninstall": true,
+     "Description": "Collects playback statistics."
+    },
+    {
+     "Id": "d70193f8-9de7-445d-bca2-5fde26ce5ef8",
+     "Name": "Old Skin Manager",
+     "Version": "2.0.1",
+     "Status": "NotSupported",
+     "CanUninstall": true,
+     "Description": "A plugin built for an older server."
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/Packages",
+   "json": [
+    {
+     "name": "Playback Reporting",
+     "guid": "c6f082e78cd6434cab914ecd15bd4de7",
+     "category": "General",
+     "overview": "Collects playback statistics.",
+     "versions": [
+      {
+       "version": "16.0.0",
+       "targetAbi": "10.11.0",
+       "changelog": "",
+       "timestamp": "$iso-2592000",
+       "repositoryName": "Demo repository"
+      }
+     ]
+    },
+    {
+     "name": "Open Subtitles Demo",
+     "guid": "b5ef71d67bc5423b9a803dbc04ac3cd6",
+     "category": "Subtitles",
+     "overview": "Download subtitles (invented).",
+     "versions": [
+      {
+       "version": "20.0.0",
+       "targetAbi": "10.11.0",
+       "changelog": "",
+       "timestamp": "$iso-1209600",
+       "repositoryName": "Demo repository"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/Repositories",
+   "json": [
+    {
+     "Name": "Demo repository",
+     "Url": "https://repo.example.com/jellyfin/manifest.json",
+     "Enabled": true
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/Devices",
+   "json": {
+    "Items": [
+     {
+      "Id": "demo-device-0001",
+      "Name": "Firefox",
+      "AppName": "Jellyfin Web",
+      "AppVersion": "10.11.3",
+      "LastUserName": "alex",
+      "LastUserId": "00000001000040008000000000000001",
+      "DateLastActivated": "$iso-60"
+     },
+     {
+      "Id": "demo-device-0002",
+      "Name": "Living room TV",
+      "AppName": "Jellyfin Android TV",
+      "AppVersion": "0.19.2",
+      "LastUserName": "robin",
+      "LastUserId": "00000002000040008000000000000002",
+      "DateLastActivated": "$iso-120"
+     },
+     {
+      "Id": "demo-device-0003",
+      "Name": "Tablet",
+      "AppName": "Jellyfin iOS",
+      "AppVersion": "1.6.2",
+      "LastUserName": "kids",
+      "LastUserId": "00000003000040008000000000000003",
+      "DateLastActivated": "$iso-300"
+     },
+     {
+      "Id": "demo-device-0004",
+      "Name": "Office PC",
+      "AppName": "Jellyfin Media Player",
+      "AppVersion": "1.12.0",
+      "LastUserName": "alex",
+      "LastUserId": "00000001000040008000000000000001",
+      "DateLastActivated": "$iso-600"
+     },
+     {
+      "Id": "demo-device-0005",
+      "Name": "Old phone",
+      "AppName": "Jellyfin Android",
+      "AppVersion": "2.6.1",
+      "LastUserName": "robin",
+      "LastUserId": "00000002000040008000000000000002",
+      "DateLastActivated": "$iso-7776000"
+     }
+    ],
+    "TotalRecordCount": 5,
+    "StartIndex": 0
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/System/Logs",
+   "json": [
+    {
+     "Name": "log_20261127.log",
+     "Size": 412000,
+     "DateCreated": "$iso-43200",
+     "DateModified": "$iso-60"
+    },
+    {
+     "Name": "log_20261126.log",
+     "Size": 2310000,
+     "DateCreated": "$iso-129600",
+     "DateModified": "$iso-43200"
+    },
+    {
+     "Name": "FFmpeg.Transcode-demo.log",
+     "Size": 88000,
+     "DateCreated": "$iso-1800",
+     "DateModified": "$iso-60"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/System/Logs/Log",
+   "text": "[12:00:01] [INF] [1] Main: Jellyfin version: 10.11.3\n[12:00:04] [INF] [7] Emby.Server.Implementations.ScheduledTasks.TaskManager: Scan Media Library Completed after 5 minute(s) and 12 seconds\n[12:04:10] [WRN] [12] MediaBrowser.Controller.MediaEncoding.TranscodeManager: Transcoding Glasshouse (2022) for Living room TV: VideoCodecNotSupported\n[12:10:33] [ERR] [19] Jellyfin.Server.Implementations.Users.UserManager: Invalid username or password entered. Attempted user name: admin\n[12:10:34] [ERR] [19] Jellyfin.Api.Controllers.UserController: Authentication failed from 203.0.113.99\n[12:20:41] [ERR] [22] Emby.Server.Implementations.ScheduledTasks.TaskManager: Error executing Download missing subtitles\n    System.Net.Http.HttpRequestException: Response status code does not indicate success: 429 (Too Many Requests).\n[12:30:00] [INF] [3] Emby.Server.Implementations.Session.SessionManager: Playback start reported by app Jellyfin Web 10.11.3 playing The Storm Glass\n"
+  },
+  {
+   "method": "GET",
+   "path": "/System/Configuration/encoding",
+   "json": {
+    "HardwareAccelerationType": "qsv",
+    "EnableHardwareEncoding": true,
+    "EnableTonemapping": true,
+    "TonemappingAlgorithm": "bt2390",
+    "EncodingThreadCount": -1,
+    "TranscodingTempPath": "/var/lib/jellyfin/transcodes",
+    "EnableThrottling": true,
+    "ThrottleDelaySeconds": 180,
+    "EnableSegmentDeletion": true,
+    "SegmentKeepSeconds": 720,
+    "H264Crf": 23,
+    "H265Crf": 28,
+    "EncoderPreset": "auto",
+    "HardwareDecodingCodecs": [
+     "h264",
+     "hevc",
+     "vp9",
+     "av1"
+    ],
+    "AllowHevcEncoding": false,
+    "AllowAv1Encoding": false,
+    "EnableDecodingColorDepth10Hevc": true,
+    "EnableDecodingColorDepth10Vp9": true,
+    "EnableIntelLowPowerH264HwEncoder": true
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/Localization/ParentalRatings",
+   "json": [
+    {
+     "Name": "G",
+     "Value": 1
+    },
+    {
+     "Name": "PG",
+     "Value": 5
+    },
+    {
+     "Name": "PG-13",
+     "Value": 7
+    },
+    {
+     "Name": "R",
+     "Value": 9
+    },
+    {
+     "Name": "12",
+     "Value": 10
+    },
+    {
+     "Name": "15",
+     "Value": 14
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/Localization/Cultures",
+   "json": [
+    {
+     "Name": "English",
+     "DisplayName": "English",
+     "TwoLetterISOLanguageName": "en",
+     "ThreeLetterISOLanguageName": "eng"
+    },
+    {
+     "Name": "Norwegian",
+     "DisplayName": "Norwegian",
+     "TwoLetterISOLanguageName": "no",
+     "ThreeLetterISOLanguageName": "nor"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/Localization/Countries",
+   "json": [
+    {
+     "Name": "NO",
+     "DisplayName": "Norway",
+     "TwoLetterISORegionName": "NO"
+    },
+    {
+     "Name": "US",
+     "DisplayName": "United States",
+     "TwoLetterISORegionName": "US"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/Auth/Keys",
+   "json": {
+    "Items": [
+     {
+      "Id": 1,
+      "AccessToken": "demo0000000000000000000000000001",
+      "AppName": "lab",
+      "DateCreated": "$iso-10368000",
+      "DateLastActivity": "$iso-30"
+     },
+     {
+      "Id": 2,
+      "AccessToken": "demo0000000000000000000000000002",
+      "AppName": "seerr",
+      "DateCreated": "$iso-25920000",
+      "DateLastActivity": "$iso-300"
+     }
+    ],
+    "TotalRecordCount": 2,
+    "StartIndex": 0
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/Libraries/AvailableOptions",
+   "json": {
+    "MetadataSavers": [
+     {
+      "Name": "Nfo",
+      "DefaultEnabled": false
+     }
+    ],
+    "MetadataReaders": [
+     {
+      "Name": "Nfo",
+      "DefaultEnabled": true
+     }
+    ],
+    "SubtitleFetchers": [
+     {
+      "Name": "Open Subtitles Demo",
+      "DefaultEnabled": true
+     }
+    ],
+    "LyricFetchers": [],
+    "TypeOptions": [
+     {
+      "Type": "Movie",
+      "MetadataFetchers": [
+       {
+        "Name": "TheMovieDb",
+        "DefaultEnabled": true
+       }
+      ],
+      "ImageFetchers": [
+       {
+        "Name": "TheMovieDb",
+        "DefaultEnabled": true
+       }
+      ],
+      "SupportedImageTypes": [
+       "Primary",
+       "Backdrop"
+      ],
+      "DefaultImageOptions": []
+     }
+    ]
+   }
+  },
+  {
+   "method": "GET",
+   "path": "/Environment/DirectoryContents",
+   "json": [
+    {
+     "Name": "movies",
+     "Path": "/data/media/movies",
+     "Type": "Directory"
+    },
+    {
+     "Name": "tv",
+     "Path": "/data/media/tv",
+     "Type": "Directory"
+    },
+    {
+     "Name": "music",
+     "Path": "/data/media/music",
+     "Type": "Directory"
+    }
+   ]
+  }
+ ]
+}

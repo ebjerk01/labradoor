@@ -1,0 +1,17 @@
+# representative, not recorded from the owner's unit: SG300-10PP, firmware 1.4.x layout per the Sx300 CLI guide 1.4
+# and public 1.4.11.5 captures. Placeholder names/MACs. Lines starting with "# " at the top are this header, not output.
+
+Device ID: 02:00:00:00:00:10
+Port ID: ether7
+Capabilities: Bridge, Router
+System Name: sw-core
+System description: MikroTik RouterOS 7.19.6 (stable) CRS328-24P-4S+
+Port description: ether7
+Management address: 192.0.2.10
+Time To Live: 104 seconds
+
+802.3 MAC/PHY Configuration/Status
+Auto-negotiation support: Supported
+Auto-negotiation status: Enabled
+Auto-negotiation Advertised Capabilities: 1000BASE-T full duplex, 100BASE-TX full duplex
+Operational MAU type: 1000BaseTFD

@@ -1,0 +1,11 @@
+{
+ "board-name": "CRS328-24P-4S+",
+ "current-firmware": "7.19.6",
+ "factory-firmware": "6.44.6",
+ "firmware-type": "dx3230L",
+ "model": "CRS328-24P-4S+",
+ "revision": "r2",
+ "routerboard": "true",
+ "serial-number": "TEST0000RB01",
+ "upgrade-firmware": "7.19.6"
+}

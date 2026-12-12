@@ -1,0 +1,51 @@
+[
+ {
+  "name": "ether1",
+  "poe-out": "auto-on",
+  "poe-out-status": "waiting-for-load"
+ },
+ {
+  "name": "ether2",
+  "poe-out": "auto-on",
+  "poe-out-current": "73",
+  "poe-out-power": "3.9",
+  "poe-out-status": "powered-on",
+  "poe-out-voltage": "53.5"
+ },
+ {
+  "name": "ether3",
+  "poe-out": "auto-on",
+  "poe-out-current": "127",
+  "poe-out-power": "6.8",
+  "poe-out-status": "powered-on",
+  "poe-out-voltage": "53.5"
+ },
+ {
+  "name": "ether4",
+  "poe-out": "auto-on",
+  "poe-out-status": "waiting-for-load"
+ },
+ {
+  "name": "ether5",
+  "poe-out": "auto-on",
+  "poe-out-current": "65",
+  "poe-out-power": "3.5",
+  "poe-out-status": "powered-on",
+  "poe-out-voltage": "53.5"
+ },
+ {
+  "name": "ether6",
+  "poe-out": "auto-on",
+  "poe-out-status": "waiting-for-load"
+ },
+ {
+  "name": "ether7",
+  "poe-out": "auto-on",
+  "poe-out-status": "waiting-for-load"
+ },
+ {
+  "name": "ether8",
+  "poe-out": "off",
+  "poe-out-status": "disabled"
+ }
+]

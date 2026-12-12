@@ -1,0 +1,38 @@
+[
+ {
+  ".id": "*1",
+  "address": "",
+  "comment": "system default user",
+  "disabled": "false",
+  "expired": "false",
+  "group": "full",
+  "inactivity-policy": "none",
+  "inactivity-timeout": "10m",
+  "last-logged-in": "2000-01-01 00:00:00",
+  "name": "admin"
+ },
+ {
+  ".id": "*2",
+  "address": "192.0.2.9/32",
+  "comment": "comment 15",
+  "disabled": "false",
+  "expired": "false",
+  "group": "monitor",
+  "inactivity-policy": "none",
+  "inactivity-timeout": "10m",
+  "last-logged-in": "2000-01-01 00:00:00",
+  "name": "mktxp"
+ },
+ {
+  ".id": "*F",
+  "address": "192.0.2.7/32",
+  "comment": "comment 16",
+  "disabled": "false",
+  "expired": "false",
+  "group": "lab-api",
+  "inactivity-policy": "none",
+  "inactivity-timeout": "10m",
+  "last-logged-in": "2000-01-01 00:00:00",
+  "name": "labradoor"
+ }
+]

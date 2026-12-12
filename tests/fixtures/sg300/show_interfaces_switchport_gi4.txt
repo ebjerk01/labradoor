@@ -1,0 +1,21 @@
+# representative, not recorded from the owner's unit: SG300-10PP, firmware 1.4.x layout per the Sx300 CLI guide 1.4
+# and public 1.4.11.5 captures. Placeholder names/MACs. Lines starting with "# " at the top are this header, not output.
+Port : gi4
+Port Mode: Access
+Gvrp Status: disabled
+Ingress Filtering: true
+Acceptable Frame Type: admitAll
+Ingress UnTagged VLAN ( NATIVE ): 1
+
+Port is member in:
+
+Vlan               Name               Egress rule     Added by
+---- -------------------------------- ----------- ----------------
+  1                 1                 Untagged          D
+
+Forbidden VLANS:
+Vlan               Name
+---- --------------------------------
+
+Classification rules:
+

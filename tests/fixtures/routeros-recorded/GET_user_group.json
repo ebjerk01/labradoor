@@ -1,0 +1,34 @@
+[
+ {
+  ".id": "*1",
+  "name": "read",
+  "policy": "local,telnet,ssh,reboot,read,test,winbox,password,web,sniff,sensitive,api,romon,rest-api,!ftp,!write,!policy",
+  "skin": "default"
+ },
+ {
+  ".id": "*2",
+  "name": "write",
+  "policy": "local,telnet,ssh,reboot,read,write,test,winbox,password,web,sniff,sensitive,api,romon,rest-api,!ftp,!policy",
+  "skin": "default"
+ },
+ {
+  ".id": "*3",
+  "name": "full",
+  "policy": "local,telnet,ssh,ftp,reboot,read,write,policy,test,winbox,password,web,sniff,sensitive,api,romon,rest-api",
+  "skin": "default"
+ },
+ {
+  ".id": "*4",
+  "comment": "comment 17",
+  "name": "monitor",
+  "policy": "read,api,rest-api,!local,!telnet,!ssh,!ftp,!reboot,!write,!policy,!test,!winbox,!password,!web,!sniff,!sensitive,!romon",
+  "skin": "default"
+ },
+ {
+  ".id": "*D",
+  "comment": "comment 18",
+  "name": "lab-api",
+  "policy": "read,write,test,api,rest-api,!local,!telnet,!ssh,!ftp,!reboot,!policy,!winbox,!password,!web,!sniff,!sensitive,!romon",
+  "skin": "default"
+ }
+]

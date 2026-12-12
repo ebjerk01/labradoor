@@ -1,0 +1,6 @@
+{
+ "_about": "The media hub has no backend of its own: an empty fixture only switches it on (demo mode turns off every module without one).",
+ "config": {},
+ "settings": {},
+ "answers": []
+}

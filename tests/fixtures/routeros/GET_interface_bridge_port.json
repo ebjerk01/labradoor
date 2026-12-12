@@ -1,0 +1,101 @@
+[
+ {
+  ".id": "*P1",
+  "bridge": "bridge",
+  "disabled": "false",
+  "dynamic": "false",
+  "edge": "auto",
+  "frame-types": "admit-all",
+  "hw": "true",
+  "interface": "ether1",
+  "pvid": "1"
+ },
+ {
+  ".id": "*P2",
+  "bridge": "bridge",
+  "disabled": "false",
+  "dynamic": "false",
+  "edge": "auto",
+  "frame-types": "admit-all",
+  "hw": "true",
+  "interface": "ether2",
+  "pvid": "10"
+ },
+ {
+  ".id": "*P3",
+  "bridge": "bridge",
+  "disabled": "false",
+  "dynamic": "false",
+  "edge": "auto",
+  "frame-types": "admit-all",
+  "hw": "true",
+  "interface": "ether3",
+  "pvid": "1"
+ },
+ {
+  ".id": "*P4",
+  "bridge": "bridge",
+  "disabled": "false",
+  "dynamic": "false",
+  "edge": "auto",
+  "frame-types": "admit-all",
+  "hw": "true",
+  "interface": "ether4",
+  "pvid": "1"
+ },
+ {
+  ".id": "*P5",
+  "bridge": "bridge",
+  "disabled": "false",
+  "dynamic": "false",
+  "edge": "auto",
+  "frame-types": "admit-all",
+  "hw": "true",
+  "interface": "ether5",
+  "pvid": "10"
+ },
+ {
+  ".id": "*P6",
+  "bridge": "bridge",
+  "disabled": "false",
+  "dynamic": "false",
+  "edge": "auto",
+  "frame-types": "admit-all",
+  "hw": "true",
+  "interface": "ether6",
+  "pvid": "1"
+ },
+ {
+  ".id": "*P7",
+  "bridge": "bridge",
+  "disabled": "false",
+  "dynamic": "false",
+  "edge": "auto",
+  "frame-types": "admit-all",
+  "hw": "true",
+  "interface": "ether7",
+  "pvid": "1"
+ },
+ {
+  ".id": "*P8",
+  "bridge": "bridge",
+  "disabled": "false",
+  "dynamic": "false",
+  "edge": "auto",
+  "frame-types": "admit-all",
+  "hw": "true",
+  "interface": "ether8",
+  "pvid": "1"
+ },
+ {
+  ".id": "*P9",
+  "bridge": "bridge",
+  "disabled": "false",
+  "dynamic": "false",
+  "edge": "auto",
+  "frame-types": "admit-all",
+  "hw": "true",
+  "interface": "sfp-sfpplus1",
+  "pvid": "1"
+ }
+]

@@ -1,0 +1,10 @@
+# representative, not recorded from the owner's unit: SG300-10PP, firmware 1.4.x layout per the Sx300 CLI guide 1.4
+# and public 1.4.11.5 captures. Placeholder names/MACs. Lines starting with "# " at the top are this header, not output.
+Created by: D-Default, S-Static, G-GVRP, R-Radius Assigned VLAN, V-Voice VLAN
+
+Vlan       Name           Tagged Ports      UnTagged Ports      Created by
+---- ----------------- ------------------ ------------------ ----------------
+ 1           1                             gi1,gi4,gi6-10,         D
+                                           Po1-8
+ 10        office         gi1,gi5             gi2-3                S
+ 20        lab            gi1                 gi5                  S

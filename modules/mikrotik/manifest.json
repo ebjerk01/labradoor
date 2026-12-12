@@ -1,0 +1,59 @@
+{
+  "manifest": 2,
+  "id": "mikrotik",
+  "name": "MikroTik switch",
+  "version": "2.0.0",
+  "kind": "community",
+  "category": "network",
+  "icon": "switch",
+  "description": "A MikroTik RouterOS switch or router through the lab connector mikrotik: ports (status, speed, traffic, errors, PoE), VLANs, system health, and owner-only changes (port on/off, comment, speed, flow control, PoE on/off/power-cycle, PVID and VLAN membership, identity) with preview, critical-port guard and a rollback timer kept on the switch.",
+  "config": {
+    "fields": [
+      { "key": "url", "type": "url", "label": "Device URL", "required": true, "placeholder": "http://switch.lan",
+        "help": "RouterOS 7 REST API: the device's address with http:// (www service) or https:// (www-ssl with a certificate). The module appends /rest." },
+      { "key": "username", "type": "text", "label": "Username", "required": true, "default": "lab" },
+      { "key": "password", "type": "secret", "label": "Password", "required": true,
+        "help": "A dedicated RouterOS user in a group with only: read, write, test, api, rest-api (test = PoE power-cycle; no ftp, ssh, policy, sensitive, password, reboot). Restrict its address to the lab gateway." },
+      { "key": "verify_tls", "type": "bool", "label": "Verify TLS certificate", "default": true }
+    ],
+    "validate": { "method": "POST", "path": "/api/_validate" }
+  },
+  "backend": { "url": "http://127.0.0.1:8120", "health": "/healthz", "timeout": 30 },
+  "connector": {},
+  "access": { "roles": ["owner", "admin"], "groups": [] },
+  "routes": [
+    { "method": "GET", "path": "/system/identity" },
+    { "method": "GET", "path": "/system/resource" },
+    { "method": "GET", "path": "/system/health" },
+    { "method": "GET", "path": "/interface", "query_keys": [".proplist"] },
+    { "method": "GET", "path": "/interface/ethernet", "query_keys": [".proplist"] },
+    { "method": "GET", "path": "/interface/ethernet/poe", "query_keys": [".proplist"] },
+    { "method": "GET", "path": "/interface/bridge/vlan", "query_keys": [".proplist"] },
+    { "method": "GET", "path": "/interface/bridge/port", "query_keys": [".proplist"] },
+    { "method": "POST", "path": "/interface/ethernet/monitor", "min": "admin", "audit": false, "label": "read port link status",
+      "body_keys": ["numbers", "once"], "max_body": 2000 },
+    { "method": "POST", "path": "/interface/ethernet/poe/monitor", "min": "admin", "audit": false, "label": "read PoE status",
+      "body_keys": ["numbers", "once"], "max_body": 2000 },
+    { "method": "GET", "path": "/api/sw/devices" },
+    { "method": "GET", "path": "/api/sw/devices/*/state" },
+    { "method": "GET", "path": "/api/sw/devices/*/changes" },
+    { "method": "POST", "path": "/api/sw/devices/*/plan", "min": "admin", "audit": false, "label": "preview a switch change", "max_body": 64000 },
+    { "method": "POST", "path": "/api/sw/devices/*/apply", "owner_only": true, "label": "change switch config", "max_body": 64000 },
+    { "method": "POST", "path": "/api/sw/devices/*/changes/*/confirm", "owner_only": true, "label": "keep a switch change", "max_body": 1000 },
+    { "method": "POST", "path": "/api/sw/devices/*/changes/*/revert", "owner_only": true, "label": "put a switch change back", "max_body": 1000 }
+  ],
+  "settings": [
+    { "key": "object_id", "type": "text", "default": "", "label": "object id of the switch",
+      "help": "Use another module's object id (e.g. the one your monitoring module uses) to merge this switch into it. Blank = the device's identity name." },
+    { "key": "temp_warn", "type": "int", "default": 70, "min": 40, "max": 110, "label": "CPU temperature warning (°C)" },
+    { "key": "slow_warn", "type": "bool", "default": true, "label": "warn when a port links below 1 Gbit/s",
+      "help": "Catches bad cables; list known slow ports in the next setting." },
+    { "key": "ignore_ports", "type": "list", "default": [], "label": "ports to leave out of alerts", "help": "e.g. ether2 for a known 100 Mbit device." },
+    { "key": "critical_ports", "type": "list", "default": [], "label": "critical ports",
+      "help": "Uplinks, servers, access points: any change to them needs a second confirmation that names the port (the connector enforces it). e.g. ether24" },
+    { "key": "protect_vlans", "type": "bool", "default": true, "label": "VLAN changes need the second confirmation too",
+      "help": "PVID and VLAN membership changes on any port are treated like changes to a critical port (and always get the rollback timer)." },
+    { "key": "rollback_s", "type": "int", "default": 60, "min": 20, "max": 600, "label": "rollback timer (s)",
+      "help": "A risky change (link, speed, PoE, VLAN) is put back unless you keep it within this time. The switch holds its own copy of the timer." }
+  ]
+}

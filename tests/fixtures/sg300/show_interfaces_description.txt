@@ -1,0 +1,19 @@
+# representative, not recorded from the owner's unit: SG300-10PP, firmware 1.4.x layout per the Sx300 CLI guide 1.4
+# and public 1.4.11.5 captures. Placeholder names/MACs. Lines starting with "# " at the top are this header, not output.
+Port      Descriptions
+-------   ---------------------------------------------
+gi1       uplink to core
+gi2       ap-office
+gi3       camera #1
+gi4
+gi5       lab-host
+gi6
+gi7
+gi8
+gi9
+gi10
+
+PO        Description
+----      -----------
+Po1
+Po2

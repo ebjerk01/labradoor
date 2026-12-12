@@ -1,0 +1,74 @@
+[
+ {
+  ".id": "*1",
+  "name": "ether1",
+  "poe-out": "auto-on",
+  "poe-priority": "10",
+  "poe-voltage": "auto",
+  "power-cycle-interval": "none",
+  "power-cycle-ping-enabled": "false"
+ },
+ {
+  ".id": "*2",
+  "name": "ether2",
+  "poe-out": "auto-on",
+  "poe-priority": "10",
+  "poe-voltage": "auto",
+  "power-cycle-interval": "none",
+  "power-cycle-ping-enabled": "false"
+ },
+ {
+  ".id": "*3",
+  "name": "ether3",
+  "poe-out": "auto-on",
+  "poe-priority": "10",
+  "poe-voltage": "auto",
+  "power-cycle-interval": "none",
+  "power-cycle-ping-enabled": "false"
+ },
+ {
+  ".id": "*4",
+  "name": "ether4",
+  "poe-out": "auto-on",
+  "poe-priority": "10",
+  "poe-voltage": "auto",
+  "power-cycle-interval": "none",
+  "power-cycle-ping-enabled": "false"
+ },
+ {
+  ".id": "*5",
+  "name": "ether5",
+  "poe-out": "auto-on",
+  "poe-priority": "10",
+  "poe-voltage": "auto",
+  "power-cycle-interval": "none",
+  "power-cycle-ping-enabled": "false"
+ },
+ {
+  ".id": "*6",
+  "name": "ether6",
+  "poe-out": "auto-on",
+  "poe-priority": "10",
+  "poe-voltage": "auto",
+  "power-cycle-interval": "none",
+  "power-cycle-ping-enabled": "false"
+ },
+ {
+  ".id": "*7",
+  "name": "ether7",
+  "poe-out": "auto-on",
+  "poe-priority": "10",
+  "poe-voltage": "auto",
+  "power-cycle-interval": "none",
+  "power-cycle-ping-enabled": "false"
+ },
+ {
+  ".id": "*8",
+  "name": "ether8",
+  "poe-out": "off",
+  "poe-priority": "10",
+  "poe-voltage": "auto",
+  "power-cycle-interval": "none",
+  "power-cycle-ping-enabled": "false"
+ }
+]

@@ -1,0 +1,174 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html><head>
+<meta name=Copyright content="Copyright (c) 2005 HP Networks, Inc. All Rights Reserved.">
+<meta http-equiv=Content-Type content="text/html; charset=iso-8859-1">
+<meta http-equiv="Pragma" content="no-cache">
+<title>VLAN Membership</title>
+<link rel="stylesheet" type="text/css" href="../mainstyle.css">
+<script src="../mainjs.js" language=javascript type="text/javascript"></script>
+<script src="../validation2.js" language=javascript type="text/javascript"></script>
+</head>
+<body>
+<script type="text/javascript">
+var isrefresh = false;
+//var isVlanFull =  ;
+var isVlanFull = 0;
+var mgmt_idx = 0;
+function validateForm() {
+parent.menuFrame.warning=false;
+ClearErrorString();
+if (!isrefresh) {
+ValidateString(document.form1.VID.value,'VLAN ID',0,-1,'integer',1,4094)
+if (errCount > 0) {
+DisplayErrorMessage();
+return false;
+}
+}
+return true;
+}
+function check_vlan() {
+var index = 0;
+for (i = 0; i < document.form1.R10.length; i++ ) {
+if (document.form1.R10[i].checked) index = i;
+else continue;         
+}
+if (parseInt(document.form1.R10[index].value) == mgmt_idx) {
+alert("Management vlan can not be deleted. Change management vlan to another if you go to delete the vlan");
+return false;
+}
+return true;
+}
+</script>
+<form name="form1" method="post" action="/vlans/vlan_mconf.html" >
+<table class="main">
+<tr><td>
+<table width="100%">
+<tr><td class="page_title">802.1Q VLAN Setup</td></tr>
+<tr><td class="descr">This page allows you to add up to 64 VLANs.</td></tr>
+<script type="text/javascript">
+if (!isVlanFull) {
+document.write('<tr><td>');
+document.write('<table width="100%">');
+document.write('<tr><td class="mainhead" colspan="2">Add VLAN<\/td><\/tr>');
+document.write('<tr>');
+document.write('<td class="head">VLAN ID<\/td>');
+document.write('<td class="data"><input type="text" name="VID" size="4" maxlength="4"><\/td>');
+document.write('<\/tr>');
+document.write('<\/table>');
+document.write('<\/td><\/tr>');
+document.write('<tr><td>');
+document.write('<table width="100%">');
+document.write('<tr><td class="buttons">');
+document.write('<input class="button" type="submit" value="Add" name="submit"  onClick="return validateForm();">');
+document.write('<\/td><\/tr>');
+document.write('<\/table>');
+document.write('<\/td><\/tr>');
+} else {
+document.write('<tr><td class="note"><b>Note:&nbsp;<\/b>The VLAN groups is up to the MAX VLANs. You could not add anymore.<\/td><\/tr>');
+}
+</script>
+<tr><td colspan="2">&nbsp;</td></tr>
+
+<tr><td>
+<table width="100%">
+<tr><td class="mainhead" colspan="8">VLAN List</td></tr>
+<tr>
+<td class="datacenter"><input name="R10" type="radio" value="0" checked  ><br> 1</td>
+<td class="datacenter"><input name="R10" type="radio" value="1" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="2" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="3" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="4" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="5" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="6" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="7" disabled><br>  </td>
+</tr>
+<tr>
+<td class="datacenter"><input name="R10" type="radio" value="8" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="9" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="10" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="11" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="12" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="13" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="14" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="15" disabled><br>  </td>
+</tr>
+<tr>
+<td class="datacenter"><input name="R10" type="radio" value="16" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="17" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="18" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="19" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="20" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="21" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="22" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="23" disabled><br>  </td>
+</tr>
+<tr>
+<td class="datacenter"><input name="R10" type="radio" value="24" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="25" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="26" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="27" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="28" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="29" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="30" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="31" disabled><br>  </td>
+</tr>
+<tr>
+<td class="datacenter"><input name="R10" type="radio" value="32" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="33" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="34" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="35" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="36" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="37" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="38" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="39" disabled><br>  </td>
+</tr>
+<tr>
+<td class="datacenter"><input name="R10" type="radio" value="40" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="41" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="42" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="43" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="44" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="45" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="46" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="47" disabled><br>  </td>
+</tr>
+<tr>
+<td class="datacenter"><input name="R10" type="radio" value="48" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="49" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="50" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="51" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="52" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="53" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="54" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="55" disabled><br>  </td>
+</tr>
+<tr>
+<td class="datacenter"><input name="R10" type="radio" value="56" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="57" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="58" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="59" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="60" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="61" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="62" disabled><br>  </td>
+<td class="datacenter"><input name="R10" type="radio" value="63" disabled><br>  </td>
+</tr>
+</table>
+</td></tr>
+
+
+<tr><td>
+<table width="100%">
+<tr><td class="buttons">
+<input class="button" type="submit" value="HELP" name="submit" onclick="GUIpopup('top.topFrame.helpTop', '../help/help_vlan_setup.htm', 'VLAN Member Config Help', 'yes', 'yes')" >	
+<input class="button" name="submit" type="submit" id="submit3" value="Modify" onClick="isrefresh=true" />
+<input class="button" name="submit" type="submit" id="submit5" value="Delete" onClick="isrefresh=true; return check_vlan();" />
+</td></tr>
+</table>
+</td></tr>
+
+</table>
+</td></tr>
+</table>
+</form>
+</body>
+</html>

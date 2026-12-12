@@ -1,0 +1,19 @@
+{
+ "architecture-name": "arm",
+ "board-name": "CRS328-24P-4S+",
+ "build-time": "2025-09-12 09:02:42",
+ "cpu": "ARM",
+ "cpu-count": "1",
+ "cpu-frequency": "800",
+ "cpu-load": "1",
+ "factory-software": "6.47.4",
+ "free-hdd-space": "3366912",
+ "free-memory": "466894848",
+ "platform": "MikroTik",
+ "total-hdd-space": "16777216",
+ "total-memory": "536870912",
+ "uptime": "1w4d4h51m42s",
+ "version": "7.19.6 (stable)",
+ "write-sect-since-reboot": "20413",
+ "write-sect-total": "26898"
+}

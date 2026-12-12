@@ -1,0 +1,134 @@
+[
+ {
+  "advertising": "",
+  "auto-negotiation": "failed",
+  "link-partner-advertising": "",
+  "name": "sfp-sfpplus1",
+  "sfp-module-present": "false",
+  "status": "no-link",
+  "supported": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full,1G-baseX,2.5G-baseT,2.5G-baseX,5G-baseT,10G-baseT,10G-baseSR-LR,10G-baseCR"
+ },
+ {
+  "advertising": "",
+  "auto-negotiation": "failed",
+  "link-partner-advertising": "",
+  "name": "sfp-sfpplus2",
+  "sfp-module-present": "false",
+  "status": "no-link",
+  "supported": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full,1G-baseX,2.5G-baseT,2.5G-baseX,5G-baseT,10G-baseT,10G-baseSR-LR,10G-baseCR"
+ },
+ {
+  "advertising": "",
+  "auto-negotiation": "failed",
+  "link-partner-advertising": "",
+  "name": "sfp-sfpplus3",
+  "sfp-module-present": "false",
+  "status": "no-link",
+  "supported": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full,1G-baseX,2.5G-baseT,2.5G-baseX,5G-baseT,10G-baseT,10G-baseSR-LR,10G-baseCR"
+ },
+ {
+  "advertising": "",
+  "auto-negotiation": "failed",
+  "link-partner-advertising": "",
+  "name": "sfp-sfpplus4",
+  "sfp-module-present": "false",
+  "status": "no-link",
+  "supported": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full,1G-baseX,2.5G-baseT,2.5G-baseX,5G-baseT,10G-baseT,10G-baseSR-LR,10G-baseCR"
+ },
+ {
+  "advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full",
+  "auto-negotiation": "done",
+  "full-duplex": "true",
+  "link-partner-advertising": "10M-baseT-half,10M-baseT-full",
+  "name": "ether2",
+  "rate": "10Mbps",
+  "rx-flow-control": "false",
+  "status": "link-ok",
+  "supported": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full",
+  "tx-flow-control": "false"
+ },
+ {
+  "advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full",
+  "auto-negotiation": "done",
+  "full-duplex": "true",
+  "link-partner-advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full",
+  "name": "ether3",
+  "rate": "1Gbps",
+  "rx-flow-control": "false",
+  "status": "link-ok",
+  "supported": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full",
+  "tx-flow-control": "false"
+ },
+ {
+  "advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full",
+  "auto-negotiation": "done",
+  "full-duplex": "true",
+  "link-partner-advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full",
+  "name": "ether4",
+  "rate": "1Gbps",
+  "rx-flow-control": "false",
+  "status": "link-ok",
+  "supported": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full",
+  "tx-flow-control": "false"
+ },
+ {
+  "advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full",
+  "auto-negotiation": "done",
+  "full-duplex": "true",
+  "link-partner-advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full",
+  "name": "ether5",
+  "rate": "1Gbps",
+  "rx-flow-control": "false",
+  "status": "link-ok",
+  "supported": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full",
+  "tx-flow-control": "false"
+ },
+ {
+  "advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full",
+  "auto-negotiation": "done",
+  "full-duplex": "true",
+  "link-partner-advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-full",
+  "name": "ether12",
+  "rate": "1Gbps",
+  "rx-flow-control": "false",
+  "status": "link-ok",
+  "supported": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full",
+  "tx-flow-control": "false"
+ },
+ {
+  "advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full",
+  "auto-negotiation": "done",
+  "full-duplex": "true",
+  "link-partner-advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-full",
+  "name": "ether22",
+  "rate": "1Gbps",
+  "rx-flow-control": "false",
+  "status": "link-ok",
+  "supported": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full",
+  "tx-flow-control": "false"
+ },
+ {
+  "advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full",
+  "auto-negotiation": "done",
+  "full-duplex": "true",
+  "link-partner-advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-full",
+  "name": "ether23",
+  "rate": "1Gbps",
+  "rx-flow-control": "false",
+  "status": "link-ok",
+  "supported": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full",
+  "tx-flow-control": "false"
+ },
+ {
+  "advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full",
+  "auto-negotiation": "done",
+  "full-duplex": "true",
+  "link-partner-advertising": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-full",
+  "name": "ether24",
+  "rate": "1Gbps",
+  "rx-flow-control": "false",
+  "status": "link-ok",
+  "supported": "10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full",
+  "tx-flow-control": "false"
+ }
+]

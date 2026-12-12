@@ -1,0 +1,36 @@
+[
+ {
+  ".id": "*1",
+  "actual-interface": "vlan1",
+  "address": "192.0.2.1/24",
+  "comment": "defconf",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "vlan1",
+  "invalid": "false",
+  "network": "192.0.2.2",
+  "slave": "false"
+ },
+ {
+  ".id": "*3",
+  "actual-interface": "vlan20",
+  "address": "192.0.2.3/32",
+  "disabled": "false",
+  "dynamic": "false",
+  "interface": "vlan20",
+  "invalid": "false",
+  "network": "192.0.2.4",
+  "slave": "false"
+ },
+ {
+  ".id": "*7",
+  "actual-interface": "ether2",
+  "address": "192.0.2.5/24",
+  "disabled": "true",
+  "dynamic": "false",
+  "interface": "ether2",
+  "invalid": "false",
+  "network": "192.0.2.2",
+  "slave": "false"
+ }
+]
