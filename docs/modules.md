@@ -77,6 +77,8 @@ Unknown keys are an **error** at every level. A misspelt `owner-only` must fail 
 
 No addresses, hostnames or credentials belong in a manifest. Each installation enters them in
 **Settings → `~/modules` → (expand the module) → connection** (or `lab-admin config <id> key=value key=@file`).
+`lab-admin config` saves without running the module's `validate` call (the form in Settings runs it): after setting
+values from the command line, test the connection yourself, for example with the module's page or its health dot.
 
 Each entry in `fields` has a `key`, a `type` and a `label`, plus optional `help`, `required`, `default`, `placeholder`,
 `options` (enum), `min`/`max` (int) and `multiline: true` (text/secret only: a PEM certificate, an ssh key). The types are:
@@ -161,7 +163,14 @@ database table `module_collection` (schema v4).
 | `metrics` | a path (`/metrics`) where the backend serves Prometheus text. The gateway passes it on at `GET /metrics/m/<id>` for the addresses in `LAB_METRICS_ALLOW` (like its own `/metrics`), signed as the scrape identity (`u` = `_scrape`, role guest): the way to scrape a connector, which listens on 127.0.0.1 only. Not with `backend.auth` |
 
 Without `auth`, the module talks to **your own backend**, which verifies the signed `X-Lab-Auth` header (HMAC-SHA256,
-60 s, bound to the module; see `sdk/python/labauth.py`). Create its key with `lab-admin keygen <id>`.
+60 s, bound to the module; see `sdk/python/labauth.py`). Create its key with `lab-admin keygen <id>`: it writes
+`/etc/lab/keys/<id>.key` (mode 0640, group `lab`, so the gateway can read it) and prints the key **once**: copy it to
+the backend then (`--force` makes a new one, and the backend must get that too). Until the key exists, `lab-admin
+modules` shows `NO KEY` next to the module, and `KEY UNREADABLE` when the gateway can't read the file.
+
+`sdk/python/example_backend.py` is a complete own backend in about 30 lines (stdlib only, next to `labauth.py`):
+it answers `GET /api/status` with the signed-in user. Start from it the way a connector starts from
+`connectors/_template`.
 
 With `auth`, the gateway holds one credential for everyone, and the backend can't tell users apart. That is why guest
 groups are refused on such modules unless `guest_safe: true` (the backend filters by user itself).

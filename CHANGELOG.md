@@ -3,6 +3,21 @@
 What changed in each Labradoor release. Versions follow [semver](https://semver.org/); modules carry their own
 versions (shown in Settings → `~/modules`).
 
+## Unreleased
+
+### Fixed
+
+- `lab-admin keygen` writes the key file 0640 group `lab` whatever the caller's umask (`pct exec` passes the host's;
+  with 077 the gateway couldn't read it). An unreadable key is now a 503 that names the file and the fix instead of an
+  unhandled 500, and `lab-admin modules` flags it as `KEY UNREADABLE` (#28).
+- Installer: Ctrl-C or a dropped session after Labradoor is installed (at the last questions) now says to run the
+  installer again to finish, not that the container was left for a look (#31). The Debian template download says its
+  size.
+- docs/install.md uses the GitHub release URLs instead of `RELEASE-SERVER` placeholders (#30), and says how to let
+  `local` hold containers on Proxmox installed over Debian (#32).
+- docs/modules.md: where `keygen` puts the key and that it prints it once, that `lab-admin config` does not run the
+  connection test, and a minimal own backend, `sdk/python/example_backend.py` (#32).
+
 ## 0.2.0 (2026-12-11)
 
 ### New

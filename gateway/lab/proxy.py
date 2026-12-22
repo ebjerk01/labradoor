@@ -25,6 +25,7 @@ class Keys:
 
     def __init__(self, keys_dir, lookup=None):
         self.dir, self._cache = keys_dir, {}
+        self.unreadable = {}  # mid -> why its key file exists but can't be used (wrong mode/group, not hex)
         self.lookup = lookup  # (module, field) -> config value or opened secret (v2 modules), set by the App
 
     def credentials(self, module):
@@ -69,9 +70,23 @@ class Keys:
         hit = self._cache.get(mid)
         if hit and hit[0] == mtime:
             return hit[1]
-        key = labauth.load_key(path)
+        try:
+            key = labauth.load_key(path)
+        except (OSError, ValueError) as e:  # e.g. made under umask 077: -rw------- root:lab (GitHub #28)
+            why = e.strerror if isinstance(e, OSError) and e.strerror else "not a hex key"
+            self.unreadable[mid] = f"{mid}.key: {why}"
+            return None
+        self.unreadable.pop(mid, None)
         self._cache[mid] = (mtime, key)
         return key
+
+    def missing(self, mid):
+        """The 503 text when a module has no usable key: an unreadable file says so (and how to fix it)."""
+        why = self.unreadable.get(mid)
+        if why:
+            path = os.path.join(self.dir, f"{mid}.key")
+            return f"module {mid}: the gateway can't read its key ({why}); fix: chgrp lab {path}; chmod 640 {path}"
+        return f"module {mid} has no key on this gateway"
 
 
 def claims_for(user, module, approved_by=None):

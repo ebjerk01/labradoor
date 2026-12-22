@@ -19,8 +19,10 @@ signed release in it, and prints a one-time link that creates your owner account
   and a handful of modules. Add more if you enable many connectors.
 - **Network.** The container needs an address (DHCP by default) and internet access while installing, to fetch the
   Debian template, a few packages and the release.
-- **Storage.** A storage that can hold containers (for example `local-lvm` or `local-zfs`), and one that holds
-  templates (`local` by default).
+- **Storage.** A storage with the content type *Container* (for example `local-lvm` or `local-zfs`), and one that
+  holds templates (`local` by default). Proxmox installed on top of plain Debian has no `local-lvm`; the installer then
+  falls back to `local`, which holds containers only after you allow it once:
+  `pvesm set local --content iso,vztmpl,backup,rootdir` (keep the content types it already lists).
 
 What the installer creates:
 
@@ -35,16 +37,16 @@ the host.
 
 ## Install
 
-> **Before 0.1.0 there is no public release server.** The commands below use `https://RELEASE-SERVER/` for the
-> address of a release server: until the first release ships, that is one you run yourself (the files
-> `deploy/make-release.sh` writes, served over HTTPS), or skip the server and give the installer a tarball with
-> `--release-file`. The installer has no built-in index yet, so pass `--index URL`, `--release-url URL` or
-> `--release-file PATH`.
+> Releases are published on [GitHub](https://github.com/ebjerk01/labradoor/releases): the commands below take the
+> installer from the repository and the signed index from the latest release. If you run your own release server (the
+> files `deploy/make-release.sh` writes, served over HTTPS), use its `install.sh` and `index.json` instead; without a
+> server, give the installer a tarball with `--release-file PATH`.
 
 On the Proxmox host, as root:
 
 ```
-bash -c "$(curl -fsSL https://RELEASE-SERVER/install.sh)" _ --index https://RELEASE-SERVER/index.json
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/ebjerk01/labradoor/main/install.sh)" _ \
+  --index https://github.com/ebjerk01/labradoor/releases/latest/download/index.json
 ```
 
 Everything after the `_` goes to the installer as options (the `_` only fills a slot `bash -c` needs). The script asks
@@ -53,14 +55,15 @@ a few questions. Press Enter to keep a default. It then shows a summary and asks
 If you'd rather read the script first, download it and run it from disk; the options are the same:
 
 ```
-curl -fsSLO https://RELEASE-SERVER/install.sh
-bash install.sh --index https://RELEASE-SERVER/index.json
+curl -fsSLO https://raw.githubusercontent.com/ebjerk01/labradoor/main/install.sh
+bash install.sh --index https://github.com/ebjerk01/labradoor/releases/latest/download/index.json
 ```
 
 For an unattended install, pipe it to `bash` and pass `--yes` with the options you need:
 
 ```
-curl -fsSL https://RELEASE-SERVER/install.sh | bash -s -- --yes --index https://RELEASE-SERVER/index.json \
+curl -fsSL https://raw.githubusercontent.com/ebjerk01/labradoor/main/install.sh | bash -s -- --yes \
+  --index https://github.com/ebjerk01/labradoor/releases/latest/download/index.json \
   --ctid 210 --storage local-zfs --ip dhcp
 ```
 
@@ -84,7 +87,7 @@ then `Task finished with 1 warning(s)!`). That is expected and harmless: Labrado
 | `--pool POOL` | none | Proxmox resource pool |
 | `--template-storage S` | `local` | where the Debian 13 template is kept (downloaded once with `pveam` if missing) |
 | `--ssh-key FILE` | none | public keys for `root` in the container; without it, use `pct enter ID` |
-| `--index URL` | `$LAB_RELEASE_INDEX` (no built-in default before 0.1.0) | the signed release index |
+| `--index URL` | `$LAB_RELEASE_INDEX` (no built-in default: pass the GitHub index above, or your own server's) | the signed release index |
 | `--version V` | the newest | install this version from the index |
 | `--release-url URL` | | install this tarball (`URL.sig` must be next to it) instead of using an index |
 | `--release-file PATH` | | install a local tarball (`PATH.sig` next to it), for offline installs |
@@ -222,10 +225,10 @@ No publisher is trusted by default, not even the Labradoor project's own key. Th
 
 ## Uninstall
 
-On the Proxmox host, with the same installer (from the release server, or the copy you downloaded):
+On the Proxmox host, with the same installer (from GitHub, or the copy you downloaded):
 
 ```
-bash -c "$(curl -fsSL https://RELEASE-SERVER/install.sh)" _ --uninstall --ctid 210
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/ebjerk01/labradoor/main/install.sh)" _ --uninstall --ctid 210
 bash install.sh --uninstall --ctid 210        # a downloaded copy
 ```
 

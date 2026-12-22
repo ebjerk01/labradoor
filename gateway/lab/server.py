@@ -881,7 +881,7 @@ class Handler(LoginRoutes, UpdateRoutes, ModuleStoreRoutes, BaseHTTPRequestHandl
             hdrs["Content-Type"] = "application/json"
         key, bearer = a.keys.credentials(mod)
         if not (key or bearer):
-            raise HTTPError(503, f"module {mid} has no key on this gateway")
+            raise HTTPError(503, a.keys.missing(mid))
         a.counters["proxied"] += 1
         code, rh, data = forward(mod, key, u, method, sub, query, body, hdrs,
                                  approved_by=approver if approver_ok else None, client_ip="127.0.0.1", bearer=bearer,
@@ -1176,7 +1176,7 @@ class Handler(LoginRoutes, UpdateRoutes, ModuleStoreRoutes, BaseHTTPRequestHandl
             raise HTTPError(403, "not allowed")
         key, bearer = a.keys.credentials(mod)
         if not (key or bearer):
-            raise HTTPError(503, f"module {mid} has no key on this gateway")
+            raise HTTPError(503, a.keys.missing(mid))
         body = b""
         if method != "GET":
             big = self._length() > ROUTE_BODY
@@ -1288,7 +1288,7 @@ class Handler(LoginRoutes, UpdateRoutes, ModuleStoreRoutes, BaseHTTPRequestHandl
             raise HTTPError(403, "this query string is not allowed for that route")
         key, bearer = a.keys.credentials(mod)
         if not (key or bearer):
-            raise HTTPError(503, f"module {mid} has no key on this gateway")
+            raise HTTPError(503, a.keys.missing(mid))
         a.counters["proxied"] += 1
         code, rh, data = forward(mod, key, u, "GET", sub, query, b"", {"Accept": "application/json"},
                                  client_ip="127.0.0.1", bearer=bearer)
@@ -1401,7 +1401,7 @@ class Handler(LoginRoutes, UpdateRoutes, ModuleStoreRoutes, BaseHTTPRequestHandl
             raise HTTPError(404, "no metrics for that module")
         key = a.keys.get(mid)
         if not key:
-            raise HTTPError(503, f"{mid}: no key")
+            raise HTTPError(503, a.keys.missing(mid))
         scrape = {"username": SCRAPE_USER, "name": "metrics scrape", "role": "guest", "groups": []}
         try:
             code, hdrs, data = forward(mod, key, scrape, "GET", be["metrics"], client_ip=self.client_address[0],

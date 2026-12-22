@@ -302,7 +302,7 @@ else
   confirm "Create it?" || die "cancelled: nothing created"
   T="$(pveam list "$TSTORAGE" 2>/dev/null | awk '{print $1}' | grep -E 'debian-13-standard_.*_amd64\.tar\.(zst|gz|xz)$' | sort -V | tail -n 1 || true)"
   if [ -z "$T" ]; then
-    say "downloading the Debian 13 template to $TSTORAGE"
+    say "downloading the Debian 13 template to $TSTORAGE (about 125 MB, once per host; this takes a minute)"
     pveam update >/dev/null || warn "pveam update failed (trying the cached list)"
     NAME="$(pveam available --section system | awk '{print $2}' | grep -E '^debian-13-standard_.*_amd64' | sort -V | tail -n 1)"
     [ -n "$NAME" ] || die "no Debian 13 template available from pveam"
@@ -319,7 +319,17 @@ else
   say "(Proxmox may warn about systemd and nesting when the container starts: expected, Labradoor runs without nesting on purpose)"
   NEW_CT=1
 fi
-trap 'rm -rf "$WORK"; [ "$NEW_CT" = 1 ] && echo "Container $CTID was left as it is for a look; remove it with: $ME --uninstall --ctid $CTID" >&2' EXIT
+DEPLOYED=0   # 1 once deploy/install.sh succeeded: from then on an interruption only skips the last steps (GitHub #31)
+on_exit() {
+  rm -rf "$WORK"
+  [ "$NEW_CT" = 1 ] || return 0
+  if [ "$DEPLOYED" = 1 ]; then
+    echo "Labradoor is installed in container $CTID, but the last steps (settings, gateway restart, first-run link) did not run: run the same install command again to finish." >&2
+  else
+    echo "Container $CTID was left as it is for a look; remove it with: $ME --uninstall --ctid $CTID" >&2
+  fi
+}
+trap on_exit EXIT
 [ "$(ct_status "$CTID")" = running ] || { say "starting $CTID"; pct start "$CTID"; }
 CTIP=""
 for _ in $(seq 1 60); do
@@ -356,6 +366,7 @@ else
     tail -n 40 "$WORK/install.log"; die "deploy/install.sh failed in the container"
   fi
   grep -E '^release .* live' "$WORK/install.log" || true
+  DEPLOYED=1
   in_ct rm -rf /root/labradoor-release
 fi
 

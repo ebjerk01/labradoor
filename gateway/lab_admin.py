@@ -50,8 +50,10 @@ Run as root, every command that opens the database first drops to the gateway's 
 root must not open, write or chown files there that lab could have replaced with links (security review 2026-11-15, H2).
 """
 import argparse
+import grp
 import json
 import os
+import pwd
 import re
 import secrets
 import shutil
@@ -106,6 +108,18 @@ def _registry(args):
     return reg
 
 
+def _key_unreadable(path):
+    """' · KEY UNREADABLE …' when the gateway's user `lab` can't read an own backend's key file, else ''."""
+    try:
+        st, lab_gid = os.stat(path), grp.getgrnam("lab").gr_gid
+        lab_uid = pwd.getpwnam("lab").pw_uid
+    except (OSError, KeyError):
+        return ""  # no such file, or no `lab` user here (dev checkout): nothing to say
+    if st.st_uid == lab_uid and st.st_mode & 0o400 or st.st_gid == lab_gid and st.st_mode & 0o040 or st.st_mode & 0o004:
+        return ""
+    return f" · KEY UNREADABLE by lab (chgrp lab {path}; chmod 640 {path})"
+
+
 def modules(args):
     reg = _registry(args)
     v2cfg = {}
@@ -119,6 +133,8 @@ def modules(args):
                else "v2 NEEDS SETUP: " + ",".join(m.get("_missing") or []))
         if m.get("_backend_tpl") and not auth and not os.path.exists(os.path.join(config.KEYS_DIR, f"{m['id']}.key")):
             key += " · NO KEY"  # an own backend (signed X-Lab-Auth) needs lab-admin keygen
+        elif m.get("_backend_tpl") and not auth:
+            key += _key_unreadable(os.path.join(config.KEYS_DIR, f"{m['id']}.key"))
         sbx, why = reg.sandbox_why(m)
         if sbx or m.get("_installed"):   # bundled modules run in the page: only say so for the others
             key += f" · UI {'sandboxed' if sbx else 'unsandboxed'} ({why})"
@@ -385,13 +401,15 @@ def keygen(args):
     if os.path.exists(path) and not args.force:
         sys.exit(f"{path} exists (use --force to rotate; the backend must get the new key)")
     key = secrets.token_hex(32)
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o640)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
     with os.fdopen(fd, "w") as f:
+        try:
+            os.fchown(f.fileno(), -1, grp.getgrnam("lab").gr_gid)
+        except (KeyError, PermissionError):
+            pass
+        # explicit, so the caller's umask (pct exec passes the host's, e.g. 077) can't take the gateway's read away
+        os.fchmod(f.fileno(), 0o640)  # GitHub #28
         f.write(key + "\n")
-    try:
-        shutil.chown(path, group="lab")
-    except (LookupError, PermissionError):
-        pass
     print(key)
 
 
