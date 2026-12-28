@@ -6,7 +6,10 @@
   "public_url": "https://requests.example.com"
  },
  "settings": {
-  "host": "media"
+  "host": "media",
+  "_groups": [
+   "demo"
+  ]
  },
  "answers": [
   {

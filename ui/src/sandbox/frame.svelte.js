@@ -101,7 +101,7 @@ function makeCtx(mid) {
     },
     can: (method, path) => verdict({ routes: st().routes || [] }, method, path),
     ask: (method, path, body, label, reason) => request('ask', { module: mid, method, path, body, label, reason }),
-    confirm: (text) => request('confirm', { text: String(text) }),
+    confirm: (text, opts) => request('confirm', { text: String(text), action: String(opts?.action ?? '') }),
     save: (body, filename, type) => request('save', { blob: toBlob(body, type), name: String(filename ?? ''), type: type ?? '' }),
     image: (src, query) => image(mid, src, query),
     notify: (text, kind) => send('notify', { text: String(text), kind }),
@@ -264,9 +264,9 @@ document.addEventListener('click', (e) => {
   if (href.startsWith('#/')) send('hash', { hash: href });
   else if (/^https?:\/\//i.test(href)) send('link', { url: href });
 }, true);
-// the shell's own keys (Ctrl-K palette, Escape) work while the focus is in a module's frame
+// the shell's own keys (Ctrl-K palette, ? help, Escape) work while the focus is in a module's frame
 document.addEventListener('keydown', (e) => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName);
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); send('key', { key: 'k' }); }
-  else if (e.key === 'Escape' && !typing) send('key', { key: 'Escape' });
+  else if ((e.key === 'Escape' || e.key === '?') && !typing) send('key', { key: e.key });
 });

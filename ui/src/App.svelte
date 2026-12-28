@@ -6,13 +6,17 @@
   import ObjectPanel from './shell/ObjectPanel.svelte';
   import Palette from './shell/Palette.svelte';
   import Approvals from './shell/Approvals.svelte';
+  import Confirm from './shell/Confirm.svelte';
+  import Help from './shell/Help.svelte';
   import Login from './shell/Login.svelte';
   import Setup from './shell/Setup.svelte';
   import Enrol from './shell/Enrol.svelte';
   import Overview from './views/Overview.svelte';
+  import MyApps from './views/MyApps.svelte';
   import Wall from './views/Wall.svelte';
   import Map from './views/Map.svelte';
   import Log from './views/Log.svelte';
+  import AlertLog from './views/AlertLog.svelte';
   import People from './views/People.svelte';
   import Settings from './views/Settings.svelte';
   import ModuleHome from './views/ModuleHome.svelte';
@@ -21,14 +25,14 @@
   if (setupPage) lab.applyTheme(); else lab.boot();
 
   function onkey(e) {
+    if (lab.asking) { if (e.key === 'Escape') lab.asking.answer(false); return; }  // the open question comes first
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName);
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); lab.palette = !lab.palette; }
-    else if (!typing && e.key === '/' && lab.me) { e.preventDefault(); lab.palette = true; }
-    else if (e.key === 'Escape') { if (lab.palette) lab.palette = false; else if (lab.drawer) lab.drawer = null; else if (lab.panelOpen && lab.view !== 'map') lab.close(); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); lab.help = false; lab.palette = !lab.palette; }
+    else if (!typing && e.key === '/' && lab.me) { e.preventDefault(); lab.help = false; lab.palette = true; }
+    else if (!typing && e.key === '?' && lab.me && !lab.palette) { e.preventDefault(); lab.help = !lab.help; }
+    else if (e.key === 'Escape') { if (lab.help) lab.help = false; else if (lab.palette) lab.palette = false; else if (lab.drawer) lab.drawer = null; else if (lab.panelOpen && lab.view !== 'map') lab.close(); }
   }
-  // the map keeps its panel only while something is selected: an empty "select an object" column took 340px and
-  // the map got clipped on both sides
-  const showPanel = $derived(lab.view === 'map' ? !!lab.sel && lab.panelOpen : lab.panelOpen && !['log', 'people', 'settings'].includes(lab.view));
+  const showPanel = $derived(lab.panelOpen && !!lab.sel);
 </script>
 
 <svelte:window onkeydown={onkey} />
@@ -52,6 +56,7 @@
   <div class="shell">
     <Rail />
     <main class="main">
+      {#if !lab.nav.byId.get(lab.view)?.home}<h1 class="sr">{lab.nav.byId.get(lab.view)?.label || lab.view}</h1>{/if}
       <Topbar />
       <Ticker />
       {#if Object.keys(lab.errors).length}
@@ -60,8 +65,10 @@
       <div class="body">
         <div class="view">
           {#if lab.view === 'overview'}<Overview />
+          {:else if lab.view === 'my-apps'}<MyApps />
           {:else if lab.view === 'wall'}<Wall />
           {:else if lab.view === 'map'}<div class="scroll-x"><Map /></div>
+          {:else if lab.view === 'alert-log'}<AlertLog />
           {:else if lab.view === 'log'}<Log />
           {:else if lab.view === 'people'}<People />
           {:else if lab.view === 'settings'}<Settings />
@@ -78,6 +85,8 @@
   </div>
   <Palette />
   <Approvals />
+  <Help />
+  <Confirm />
   {#if lab.toast}<div class="toast mono" class:bad={lab.toast.kind === 'bad'} role="status">{lab.toast.msg}</div>{/if}
 {/if}
 

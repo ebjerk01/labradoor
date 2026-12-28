@@ -1,8 +1,9 @@
 <script>
-  // The left pane: core views, then every module grouped by category (infrastructure, network, … — routes.js buildNav),
-  // each module's views under it; a `$ grep` box; arrow keys move, ←/→ fold. On a phone it is the ☰ drawer.
+  // The left pane: core views, your pins, what you opened last, then every module grouped by category (infrastructure,
+  // network, … — routes.js buildNav), each module's views under it. Categories start closed when there are many modules; a `$ grep` box; arrow keys move, ←/→ fold. On a phone it is the ☰ drawer.
   import { lab } from '$lab/lab.svelte.js';
   import Icon from '$lab/Icon.svelte';
+  import Glyph from '$lab/Glyph.svelte';
   import { filterNav } from '$lab/routes.js';
   import { worst } from '$lab/fmt.js';
 
@@ -18,7 +19,7 @@
   // per module: worst alert + count, and backend health → one small mark next to its name
   const marks = $derived.by(() => {
     const out = {};
-    for (const a of lab.alerts) {
+    for (const a of lab.needs) {
       const m = (out[a.module] ||= { n: 0, s: 'unknown' });
       m.n++; m.s = worst(m.s, a.status);
     }
@@ -29,6 +30,10 @@
     return out;
   });
   const GL = { bad: '■', warn: '▲' };
+  const pinned = $derived(lab.pins.map((k) => lab.shortcut(k)).filter(Boolean));
+  const few = $derived(lab.nav.groups.reduce((n, g) => n + g.modules.length, 0) <= 8);  // a short menu needs no folding
+  const recent = $derived(few ? [] : lab.recent.filter((k) => !lab.pins.includes(k)).map((k) => lab.shortcut(k)).filter(Boolean).slice(0, 4));
+  const lists = $derived([{ key: 'pins', label: 'pinned', items: pinned }, { key: 'recent', label: 'recent', items: recent }].filter((l) => l.items.length));
   const isOpen = (key, dflt, active = false) => filtering || active || (st[key] ?? dflt);
   const toggle = (key, cur) => lab.savePref('rail.state', { ...st, [key]: !cur });
 
@@ -75,19 +80,29 @@
     {#each lab.nav.top as e (e.id)}
       <button data-nav class="item" aria-current={lab.view === e.id ? 'page' : undefined} onclick={() => pick(e.id)}>
         <Icon name={e.icon} /><span class="lbl">{e.label}</span>
-        {#if e.id === 'overview' && lab.alerts.length}<span class="mono cnt {worst(...lab.alerts.map((a) => a.status))}" title="{lab.alerts.length} open alerts">{lab.alerts.length}</span>{/if}
+        {#if e.id === 'overview' && lab.needs.length}<span class="mono cnt {worst(...lab.needs.map((a) => a.status))}" title="{lab.needs.length} open alerts">{lab.needs.length}</span>{/if}
       </button>
+    {/each}
+    {#each lists as l (l.key)}
+      <div class="cat mono" id="rail-{l.key}"><span class="chev"></span>~/{l.label}</div>
+      <div role="group" aria-labelledby="rail-{l.key}" class="list">
+        {#each l.items as s (s.key)}
+          <button data-nav class="item mod" aria-current={s.active ? 'page' : undefined} onclick={() => { s.run(); if (menu) lab.drawer = null; }}>
+            {#if s.icon}<Icon name={s.icon} size={15} />{:else}<span class="gl"><Glyph status={s.status} /></span>{/if}<span class="lbl">{s.label}</span>
+          </button>
+        {/each}
+      </div>
     {/each}
   {/if}
 
   {#each groups as g (g.key)}
     {@const gk = `cat:${g.key}`}
-    {@const gOpen = isOpen(gk, true)}
+    {@const gOpen = isOpen(gk, few, g.modules.some((m) => m.entries.some((e) => e.id === lab.view)))}
     {@const gMark = worst(...g.modules.map((m) => marks[m.id]?.s))}
     <button data-nav class="cat" aria-expanded={gOpen} onclick={() => !filtering && toggle(gk, gOpen)}>
       <span class="mono chev">{gOpen ? '▾' : '▸'}</span><span class="mono">~/{g.label}</span>
       {#if !gOpen}
-        <span class="mono faint n">{g.modules.length}</span>
+        <span class="mono dim n">{g.modules.length}</span>
         {#if GL[gMark]}<span class="mk {gMark}">{GL[gMark]}</span>{/if}
       {/if}
     </button>
@@ -98,7 +113,7 @@
         {#if m.single}
           {@const e = m.entries[0]}
           <button data-nav class="item mod" aria-current={lab.view === e.id ? 'page' : undefined} onclick={() => pick(e.id)} title={tip}>
-            <Icon name={e.icon} size={15} /><span class="lbl">{e.label}{#if e.hint}<span class="mono faint hint">{e.hint}</span>{/if}</span>
+            <Icon name={e.icon} size={15} /><span class="lbl">{e.label}{#if e.hint}<span class="mono dim hint">{e.hint}</span>{/if}</span>
             {#if GL[mk?.s]}<span class="mono mk {mk.s}">{mk.n || ''}{GL[mk.s]}</span>{/if}
           </button>
         {:else}
@@ -107,7 +122,7 @@
           <button data-nav class="item mod" class:hasact={active && !mOpen} aria-expanded={mOpen} onclick={() => toggle(`mod:${m.id}`, mOpen)} title={tip}>
             <Icon name={m.icon} size={15} /><span class="lbl">{m.name}</span>
             {#if GL[mk?.s]}<span class="mono mk {mk.s}">{mk.n || ''}{GL[mk.s]}</span>{/if}
-            <span class="mono faint chev2">{mOpen ? '▾' : `${m.entries.length}▸`}</span>
+            <span class="mono dim chev2">{mOpen ? '▾' : `${m.entries.length}▸`}</span>
           </button>
           {#if mOpen}
             {#each m.entries as e (e.id)}
@@ -135,7 +150,7 @@
   <div class="grow-space"></div>
   <div class="mono foot">
     {#if up.length}backends {upCount}/{up.length} up<br>{/if}
-    {lab.objects.size} objects · {lab.active.length} modules
+    {lab.objects.size} objects · {lab.active.length} module{lab.active.length === 1 ? '' : 's'}
   </div>
   <div class="tools">
     <div class="seg" role="group" aria-label="Theme">
@@ -143,6 +158,7 @@
         <button aria-pressed={lab.theme === t} aria-label="{t} theme" onclick={() => lab.setTheme(t)}><Icon name={ic} size={13} /></button>
       {/each}
     </div>
+    <button class="btn mono q" aria-label="Help: keys and signs" title="keys and signs (?)" onclick={() => { if (lab.drawer === 'menu') lab.drawer = null; lab.help = true; }}>?</button>
     <button class="btn" aria-label="Log out" title="log out" onclick={() => lab.logout()}><Icon name="logout" size={13} /></button>
   </div>
 </nav>
@@ -175,6 +191,8 @@
   .cat { display: flex; align-items: center; gap: 7px; padding: 10px 10px 3px; border: none; background: transparent; color: var(--dim);
     font-size: 11px; letter-spacing: .02em; text-align: left; }
   .cat:hover, .cat:focus-visible { color: var(--ink); }
+  .list { display: flex; flex-direction: column; gap: 1px; }
+  .gl { width: 15px; text-align: center; flex: none; }
   .chev { width: 8px; font-size: 9.5px; }
   .chev2 { font-size: 9.5px; }
   .n { margin-left: auto; font-size: 10.5px; }
@@ -185,6 +203,7 @@
   .grow-space { flex: 1; min-height: 8px; }
   .foot { padding: 10px 10px 0; font-size: 10.5px; color: var(--dim); line-height: 1.6; }
   .tools { display: flex; gap: 6px; padding: 10px 6px 0; border-top: 1px solid var(--line); margin-top: 10px; justify-content: space-between; }
+  .q { margin-left: auto; }
   .shade { display: none; }
   @media (max-width: 860px) {
     /* phone: the rail is the ☰ drawer (the burger lives in the top bar) */

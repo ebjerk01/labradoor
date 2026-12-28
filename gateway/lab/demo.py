@@ -166,6 +166,10 @@ class Demo:
             for k, v in (fx.get("settings") or {}).items():
                 store.set_module_setting(mid, k, v)
 
+        for r in ROLES:
+            u = self.user(r)
+            store.upsert_user(u["username"], u["name"], "", u["groups"], r)   # People, and who an alert can be assigned to
+
     def user(self, role):
         role = role if role in ROLES else "owner"
         return {"username": f"demo-{role}", "name": f"Demo {role}", "role": role, "groups": ["demo"], "via": "demo",

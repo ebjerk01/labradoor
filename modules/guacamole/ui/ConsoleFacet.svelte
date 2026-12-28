@@ -14,8 +14,8 @@
   let busy = $state('');
 
   async function open(c) {
-    if (ctx.role === 'owner' && isProtected(c, object, ctx) && !confirm(protectQuestion(c, object))) return;
-    const pre = preOpen(c);  // while the click is still a user gesture: no pop-up blocker
+    if (ctx.role === 'owner' && isProtected(c, object, ctx) && !await ctx.confirm(protectQuestion(c, object), { action: 'open' })) return;
+    const pre = preOpen(c);  // while the click (or the one in the dialog) is still a user gesture: no pop-up blocker
     busy = c.id;
     try {
       const r = await act(ctx, { path: openPath(c, object), label: `${kindOf(c)} on ${object.id}`, done: (res) => show(res, ctx, pre) });
@@ -46,7 +46,7 @@
         {:else if m === 'ask'}
           <button class="btn sm" onclick={() => ask(c)} title="the owner approves a {data.sessions?.grant_minutes || 30}-minute grant"><Icon name="lock" size={11} />ask owner</button>
         {:else}
-          <span class="mono faint">owner only</span>
+          <span class="mono dim">owner only</span>
         {/if}
       </div>
     {/each}

@@ -1,11 +1,12 @@
 <script>
-  // ~/settings — personal preferences for everyone; module switches + access + module settings for the owner
-  // (admins see them read-only). Changes save immediately and are audited.
+  // ~/settings — tabs (routes.js SETTINGS_TABS, #/settings-<tab>): personal preferences for everyone; module switches +
+  // access + module settings for the owner (admins see them read-only). Changes save immediately and are audited.
   import { lab } from '$lab/lab.svelte.js';
   import { api } from '$lab/api.js';
   import Icon from '$lab/Icon.svelte';
   import ModuleConfig from '../shell/ModuleConfig.svelte';
   import AccountSettings from '../shell/AccountSettings.svelte';
+  import PushSettings from '../shell/PushSettings.svelte';
   import LoginSettings from '../shell/LoginSettings.svelte';
   import UpdateSettings from '../shell/UpdateSettings.svelte';
   import ModuleStore from '../shell/ModuleStore.svelte';
@@ -32,6 +33,11 @@
       lab.refresh();
     } catch (e) { lab.notify(`${m.id}: ${e.message}`, 'bad'); }
   }
+  async function turn(m) {
+    if (m.enabled && !await lab.confirm(`Turn ${m.name} off for everyone? Its pages, tiles and alerts disappear until it is turned on again.`, { action: 'turn off' })) return;
+    if (!m.enabled && privileged(m) && !await lab.confirm(`Turn ${m.name} on? It is privileged: ${privileged(m)}.`, { action: 'turn on' })) return;
+    save(m, { enabled: !m.enabled }, m.enabled ? 'off' : 'on');
+  }
   const setVal = (m, key, value, label) => save(m, { values: { [key]: value } }, label || key);
   // what a module may do beyond its own routes (review 2026-11-15 L4 / owner decision #10): shown before it is turned on
   const privileged = (m) => [m.delegate ? 'its connector reads every module as the person using it (delegate)' : '',
@@ -54,6 +60,15 @@
 </script>
 
 <div class="st fade">
+  {#if lab.nav.tabs.length > 1}
+    <nav class="tabs mono" aria-label="Settings">
+      {#each lab.nav.tabs as t (t.id)}
+        <button aria-current={lab.tab === t.id ? 'page' : undefined} onclick={() => lab.go(t.id === 'you' ? 'settings' : `settings-${t.id}`)}>{t.label.toLowerCase()}</button>
+      {/each}
+    </nav>
+  {/if}
+
+  {#if lab.tab === 'you'}
   <section>
     <div class="sh"><span class="cap">~/you</span><span class="mono dim">only you · saved to your account</span></div>
     <div class="grid">
@@ -87,12 +102,12 @@
     </div>
   </section>
 
+  {#if lab.role === 'owner' && !lab.demo}<PushSettings />{/if}
   <AccountSettings />
-  {#if lab.role !== 'guest'}<LoginSettings />{/if}
-  {#if lab.role === 'owner'}<UpdateSettings />{/if}
-  {#if lab.role === 'owner'}<ModuleStore onchanged={load} />{/if}
-
-  {#if lab.role !== 'guest'}
+  {:else if lab.tab === 'login'}<LoginSettings />
+  {:else if lab.tab === 'updates'}<UpdateSettings />
+  {:else if lab.tab === 'catalogs'}<ModuleStore onchanged={load} />
+  {:else if lab.tab === 'modules'}
     <section>
       <div class="sh">
         <span class="cap">~/modules · {mods.length}</span>
@@ -101,7 +116,7 @@
       </div>
       {#each shown as m (m.id)}
         {@const v = m.values}
-        <div class="mod" class:off={!m.enabled}>
+        <div class="mod" class:disabled={!m.enabled}>
           <button class="mh lnk" aria-expanded={open === m.id} onclick={() => (open = open === m.id ? null : m.id)}>
             <span class="mono chev">{open === m.id ? '▾' : '▸'}</span>
             <span class={m.needsSetup ? 'warn' : m.health?.up === false ? 'bad' : m.enabled ? 'ok' : 'off'}>{m.needsSetup ? '▲' : '●'}</span>
@@ -117,7 +132,7 @@
             </span>
           </button>
           <button class="tog mono" aria-pressed={m.enabled} disabled={!editable} aria-label="{m.id} on/off"
-            onclick={() => { if (m.enabled && !confirm(`Turn ${m.id} off for everyone?`)) return; if (!m.enabled && privileged(m) && !confirm(`${m.id} is privileged: ${privileged(m)}. Turn it on?`)) return; save(m, { enabled: !m.enabled }, m.enabled ? 'off' : 'on'); }}>{m.enabled ? 'on' : 'off'}</button>
+            onclick={() => turn(m)}>{m.enabled ? 'on' : 'off'}</button>
         </div>
         {#if open === m.id}
           <div class="body">
@@ -166,6 +181,10 @@
 </div>
 
 <style>
+  .tabs { display: flex; gap: 2px; padding: 0 12px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  .tabs button { border: none; border-bottom: 2px solid transparent; background: none; padding: 11px 10px 9px; font-size: 12.5px; color: var(--dim); white-space: nowrap; }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button[aria-current] { color: var(--ink); border-bottom-color: var(--sig); }
   section { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
   .sh { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 14px 20px 10px; font-size: 11.5px; }
   .grid { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 10px 16px; align-items: center; padding: 6px 20px 12px; max-width: 900px; }
@@ -179,7 +198,7 @@
   .tog[aria-pressed="true"] { background: var(--sig); border-color: var(--sig); color: var(--sigink); }
   .tog:disabled { opacity: .6; cursor: default; }
   .mod { display: flex; align-items: center; gap: 10px; padding: 4px 20px 4px 12px; border-top: 1px solid var(--q); }
-  .mod.off .nm, .mod.off .id { color: var(--faint); }
+  .mod.disabled .nm, .mod.disabled .id { color: var(--dim); }
   .mh { flex: 1; display: flex; align-items: center; gap: 10px; padding: 6px 0; min-width: 0; }
   .mh > span:nth-child(2) { font-size: 9px; }
   .chev { width: 10px; font-size: 10px; color: var(--dim); }

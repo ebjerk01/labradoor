@@ -48,14 +48,14 @@
             <span class="mono dim meta">{#if c.running}<span class="spin"></span>{/if}{c.owner !== ctx.me?.username ? `${c.owner} · ` : ''}{ago(c.updated, ctx.now)}</span>
           </button>
           {#if c.owner === ctx.me?.username || ctx.role === 'owner'}
-            <button class="x mono faint" aria-label="Delete chat" title="delete" onclick={() => confirm('Delete this chat?') && remove(c.id)}>×</button>
+            <button class="x mono dim" aria-label="Delete chat" title="delete" onclick={async () => await ctx.confirm(`Delete the chat “${c.title || 'new chat'}”?`, { action: 'delete' }) && remove(c.id)}>×</button>
           {/if}
         </li>
       {:else}
         <li class="mono dim empty">no chats yet</li>
       {/each}
     </ul>
-    <div class="mono faint keep">kept {data.settings.retention_days} days</div>
+    <div class="mono dim keep">kept {data.settings.retention_days} days</div>
   </aside>
 
   <section class="thread">
@@ -63,14 +63,14 @@
       <button class="btn sm hb" onclick={() => (histOpen = !histOpen)} aria-expanded={histOpen}>☰</button>
       <span class="mono ttl"><span class="sig">~/ai</span> {ai.title || 'new chat'}{#if !mine}<span class="dim"> · {ai.owner} (read-only)</span>{/if}</span>
       {#if m}<span class="mono dim spend" title="this month: you ${m.mine.toFixed(2)} of ${m.myCap.toFixed(0)} · all ${m.spent.toFixed(2)} of ${m.cap}">
-        ${m.spent.toFixed(2)}<span class="faint">/{m.cap}</span></span>{/if}
+        ${m.spent.toFixed(2)}<span class="dim">/{m.cap}</span></span>{/if}
       {#if ai.running}<button class="btn sm" onclick={stop}><Icon name="close" size={11} />stop</button>{/if}
       <button class="btn sm" onclick={() => newChat()}><Icon name="play" size={11} />new</button>
     </div>
     {#if ai.context?.object}
       <div class="ctx mono"><span class="dim">about</span> <Glyph status={ai.context.object.status} /> {ai.context.object.name}
-        <span class="faint">{ai.context.object.kind || ai.context.object.type}</span>
-        <button class="x faint" aria-label="Drop context" onclick={() => (ai.context = null)}>×</button></div>
+        <span class="dim">{ai.context.object.kind || ai.context.object.type}</span>
+        <button class="x dim" aria-label="Drop context" onclick={() => (ai.context = null)}>×</button></div>
     {/if}
 
     <div class="msgs" bind:this={scroller}>
@@ -90,7 +90,7 @@
         {:else if it.t === 'tool'}
           <div class="step mono" title={it.err || ''}>
             {#if it.running}<span class="spin"></span>{:else if it.ok === false}<span class="bad">■</span>{:else}<span class="ok">●</span>{/if}
-            <span class="tn">{it.name}</span> <span class="dim">{it.args}</span>{#if it.size}<span class="faint"> · {kb(it.size)}</span>{/if}
+            <span class="tn">{it.name}</span> <span class="dim">{it.args}</span>{#if it.size}<span class="dim"> · {kb(it.size)}</span>{/if}
           </div>
         {:else if it.t === 'proposal'}<div class="prop"><Proposal p={it.p} {ctx} after={reload} /></div>
         {/if}

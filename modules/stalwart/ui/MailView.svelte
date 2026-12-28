@@ -23,7 +23,7 @@
     <span class="cap">~/mail</span>
     <div class="seg" role="group" aria-label="Section">
       {#each TABS as [t, n] (t)}
-        <button aria-pressed={tab === t} onclick={() => pick(t)}>{t} <span class="faint">{n}</span></button>
+        <button aria-pressed={tab === t} onclick={() => pick(t)}>{t} <span class="dim">{n}</span></button>
       {/each}
     </div>
     <span class="mono dim note">stalwart · fetched {ago(data.fetched, ctx.now)}{ctx.role === 'owner' ? '' : ' · owner-only changes ask the owner'}</span>

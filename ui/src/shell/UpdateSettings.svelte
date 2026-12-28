@@ -64,7 +64,7 @@
   }
 
   async function update(v) {
-    if (!confirm(`Install ${v}? The gateway restarts (about 10 seconds); the database is backed up first and a failed install rolls back by itself.`)) return;
+    if (!await lab.confirm(`Install ${v}? The gateway restarts (about 10 seconds); the database is backed up first and a failed install rolls back by itself.`, { action: 'install' })) return;
     busy = 'update'; progress = `downloading + verifying ${v} …`;
     try {
       await api.post('/api/update/stage', { version: v });
@@ -79,7 +79,7 @@
     const rel = target || previous;
     if (!rel) return;
     const msg = `Roll back to ${rel}? (If the live release changed the database, the older one can't start: the rollback then undoes itself. Restoring the database too is done as root on the host: lab-admin rollback --with-db)`;
-    if (!confirm(msg)) return;
+    if (!await lab.confirm(msg, { action: 'roll back' })) return;
     busy = 'rollback'; progress = `rolling back to ${rel} …`;
     try {
       const r = await api.post('/api/update/rollback', { release: rel });

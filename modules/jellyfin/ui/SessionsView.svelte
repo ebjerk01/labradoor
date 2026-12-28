@@ -111,7 +111,7 @@
     <div class="log mono">
       {#each shown as a (a.Id)}
         {@const st = sev(a)}
-        <span class="dim" title={new Date(a.Date).toLocaleString('nb-NO')}>{ago(Date.parse(a.Date) / 1000, ctx.now)} <span class="faint">{clock(Date.parse(a.Date) / 1000)}</span></span>
+        <span class="dim" title={new Date(a.Date).toLocaleString('nb-NO')}>{ago(Date.parse(a.Date) / 1000, ctx.now)} <span class="clk">{clock(Date.parse(a.Date) / 1000)}</span></span>
         <span class:bad={st === 'bad'} class:warn={st === 'warn'}>{st === 'bad' ? '■' : st === 'warn' ? '▲' : '·'}</span>
         <span class="ell" title={[a.Overview, a.ShortOverview].filter(Boolean).join('\n')}>
           {#if a.ItemId}<button class="lnk" onclick={() => ctx.open(IID(a.ItemId))}>{a.Name}</button>{:else}{a.Name}{/if}
@@ -160,7 +160,7 @@
     .ses { grid-template-columns: 18px minmax(0, 1fr) auto; }
     .ses .p { display: none; }
     .log { grid-template-columns: 54px 10px minmax(0, 1fr); }
-    .log .r, .log .faint { display: none; }
+    .log .r, .log .clk { display: none; }
     .note { text-align: left; }
   }
 </style>

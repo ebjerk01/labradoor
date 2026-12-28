@@ -50,17 +50,17 @@ export default {
     const waiting = (d.pending || []).filter((r) => now - ts(r.created) >= min * 60);
     if (d.counts && waiting.length) {
       out.push({ key: 'seerr:pending', status: 'warn', title: `${waiting.length} media request${waiting.length > 1 ? 's' : ''} waiting for approval`,
-        detail: waiting.slice(0, 3).map((r) => `${name(r)} (${r.by})`).join(', '), since: ts(waiting.at(-1).created), object: 'seerr' });
+        detail: waiting.slice(0, 3).map((r) => `${name(r)} (${r.by})`).join(', '), since: ts(waiting.at(-1).created), object: 'seerr', tile: 'requests' });
     }
     if (d.failed?.length) {
       out.push({ key: 'seerr:failed', status: 'warn', title: `${d.failed.length} media request${d.failed.length > 1 ? 's' : ''} failed`,
-        detail: d.failed.slice(0, 3).map((r) => name(r)).join(', '), since: ts(d.failed[0].updated), object: 'seerr' });
+        detail: d.failed.slice(0, 3).map((r) => name(r)).join(', '), since: ts(d.failed[0].updated), object: 'seerr', tile: 'requests' });
     }
     if (d.issues?.open) {
-      out.push({ key: 'seerr:issues', status: 'warn', title: `${d.issues.open} open Seerr issue${d.issues.open > 1 ? 's' : ''}`, detail: 'reported playback problems', since: null, object: 'seerr' });
+      out.push({ key: 'seerr:issues', status: 'warn', title: `${d.issues.open} open Seerr issue${d.issues.open > 1 ? 's' : ''}`, detail: 'reported playback problems', since: null, object: 'seerr', tile: 'requests' });
     }
     if (d.updateAvailable) {
-      out.push({ key: 'seerr:update', status: 'warn', title: `Seerr update available (v${d.version}, ${d.commitsBehind || '?'} behind)`, detail: 'rebuild or update the Seerr server', since: null, object: 'seerr' });
+      out.push({ key: 'seerr:update', status: 'warn', title: `Seerr update available (v${d.version}, ${d.commitsBehind || '?'} behind)`, detail: 'rebuild or update the Seerr server', since: null, object: 'seerr', tile: 'requests' });
     }
     return out;
   },
@@ -69,7 +69,7 @@ export default {
     if (!d.counts) return [];
     return [{ label: 'requests', value: `${d.counts.processing + d.counts.pending}`,
       sub: `open · ${d.counts.pending} to approve · ${d.failed?.length || 0} failed · ${d.issues?.open || 0} issues`,
-      status: d.counts.pending || d.failed?.length ? 'warn' : null, open: 'seerr' }];
+      status: d.counts.pending || d.failed?.length ? 'warn' : null, rank: 2, open: 'seerr' }];
   },
 
   ticker(d) {

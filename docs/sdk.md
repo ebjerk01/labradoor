@@ -26,8 +26,8 @@ The manifest (routes, config, access) is described in [modules.md](modules.md).
 | `id` | required | the module id (same as the folder and the manifest) |
 | `load(ctx)` | → data | called on every shell refresh (default 15 s); the result is the `data` every other hook and component gets. Throwing marks the module as failing; a 403 means "nothing for this user" and is retried every 5 min |
 | `objects(data, ctx)` | → `[{id, type, name, kind, status, parent?, meta?, cpu?, mem?, disk?}]` | objects with the same `id` from several modules merge into one, so one machine collects every module's facets |
-| `alerts(data, ctx)` | → `[{key, status: 'warn'\|'bad', title, detail?, since?, object?}]` | |
-| `kpis(data, ctx)` | → `[{label, value, sub?, status?}]` | overview numbers |
+| `alerts(data, ctx)` | → `[{key, status: 'warn'\|'bad', title, detail?, since?, object?, view?, tile?, personal?, partial?, snoozed?, snooze?, unsnooze?}]` | what is wrong now ([design.md](design.md#3-status-vocabulary)), always the complete list. `key` stays the same while the problem lasts: the gateway keeps since when, acknowledgements, notes and history by it ([below](#alerts-are-shared)) |
+| `kpis(data, ctx)` | → `[{label, value, sub?, status?, rank?, view?, open?}]` | overview numbers. `label` identifies the number (people pin it), so keep it stable |
 | `ticker(data, ctx)` | → `[{g, c, s, m}]` | glyph, colour, source, message |
 | `status(data, ref)` | → `'ok'\|'warn'\|'bad'\|null` | for map nodes that point at this module |
 | `actions(object, data, ctx)` | → `[{label, icon, method, path, body?, confirm?, done?} \| {label, icon, url}]` | buttons in the object panel; the shell hides/locks them from the manifest's verdict |
@@ -40,6 +40,18 @@ The manifest (routes, config, access) is described in [modules.md](modules.md).
 
 `min: 'admin'` or `'owner'` hides a tile or view from lower roles. That is for tidiness; the gateway decides what
 anyone may read or change.
+
+### Alerts are shared
+
+Browsers of admins and the owner report the open alerts to the gateway, which remembers when each was first seen and lets
+any admin acknowledge, snooze, assign or comment on it for everyone (`#/alert-log` shows the history). For a module:
+
+- An alert that is missing from the list has ended. When part of your data did not load, either throw in `load` or give the
+  alert that says so `partial: true`: then nothing is closed.
+- `personal: true` for something that concerns only this user (their parcel, their car): no one else gets to see it.
+- When your app can snooze by itself, keep the alert in the list with `snoozed: {by, until}` (`until: null` = until it ends)
+  and give `snooze` and `unsnooze` as `{method: 'POST', path, body}`. The shell's snooze then calls it too, with the chosen
+  `hours` in the body.
 
 ## `ctx`
 
@@ -58,14 +70,15 @@ Every hook and component gets a `ctx` bound to its module.
 | `data()` | this module's latest data |
 | `open(objectId)`, `close()`, `selected()` | open/close the object panel, the selected object id |
 | `go(viewId)`, `canGo(viewId)` | switch view; whether this user has that view |
-| `object(id)`, `objects()`, `alerts()`, `topology()` | one merged object (read-only), the map of all objects, all open alerts, the map's topology (nodes, links, zones; read-only) |
+| `object(id)`, `objects()`, `alerts()`, `topology()` | one merged object (read-only), the map of all objects, the open alerts nobody snoozed, the map's topology (nodes, links, zones; read-only) |
 | `prefs.get(key, default)`, `prefs.set(key, value)` | per-user preferences, stored server side and scoped to the module |
 | `peer(id)` | another module's loaded data, **read-only**, or `null` (not active for this user, not loaded yet). Needs `id` in `requires` |
 | `via(id)` | another module's `ctx`, to call **its** routes (the gateway checks them as usual). Needs `id` in `requires` |
 | `collection(key)` | this module's own config collection (manifest `config.collections`, [modules.md](modules.md)): `list()`, `test(values, id?)`, `add(values, {id?, force?})`, `edit(id, values, {force?})`, `remove(id)`. **Owner only** (the gateway refuses everyone else); secrets are write-only (`set: {field: bool}`); a failed test is a 422 whose body carries `test` |
 | `save(data, filename, type?)` | offer the viewer a file ([Files](#files)): `data` is a `Blob`, bytes, text or JSON-able value; resolves to `{name, size}` |
 | `image(src, query?)` | an image of this module's backend for `<img src>` ([Files](#files)): `await ctx.image('/api/img/poster/7.jpg')`; works sandboxed too |
-| `confirm(text)`, `sandboxed` | sandboxed modules only ([Sandbox](#sandbox)): ask the user through the shell (async, `true`/`false`; `act()` uses it), and `true` |
+| `confirm(text, {action, affects}?)` | "are you sure?" in the shell's own dialog: async, `true`/`false`. `action` is the button's text ("delete"), `affects` a list of names the action also hits. `act({confirm})`, `ActionButton` and an object action's `confirm` use it; don't call the browser's `confirm()` |
+| `sandboxed` | `true` in a sandboxed module ([Sandbox](#sandbox)) |
 
 Don't call `objects()`, `object()` or `alerts()` from inside the `objects`/`alerts` hooks: those lists are built from
 the hooks, so it would go round in circles. Read your own `data` there, and `peer()` for other modules.
@@ -116,7 +129,7 @@ If the gateway answers that the call needs approval after all, it is asked for. 
 | `path`, `query` | `query` (object or string) is added to the path; the verdict uses the bare path |
 | `body` | JSON body (`{}` when left out on POST/PUT/PATCH) |
 | `label` | what the user, the audit log and the approval request see (always give one for writes) |
-| `confirm` | `true` or a question: the browser asks first |
+| `confirm` | `true` or a question: the shell's dialog asks first (the label is its button) |
 | `ok` | the success toast: text or `(result) => text` |
 | `quiet` | no toast, no refresh (a read made with POST) |
 | `reason` | shown on an approval request |
@@ -451,7 +464,7 @@ The owner sees `ui.reads` in the install dialog ([catalog.md](catalog.md#trust-m
   results work where the SDK defines them (`search`/`lookup` entries' `run()`, `actions()`' `done()`): the shell calls
   back into the frame. Anything else (class instances, `Map`s, functions in data) is dropped.
 - No dialogs of its own: `act({confirm})` asks through `ctx.confirm(text)` (the shell shows it, with the module's name).
-  `ActionButton`'s two-click confirm works as is. `ctx.confirm`, `ctx.ask` (an owner approval) and links work only right
+  `ActionButton` does the same. `ctx.confirm`, `ctx.ask` (an owner approval) and links work only right
   after a click or key press in the module (or the shell), at most 3 questions per 10 s: from a timer or a hook they
   are refused, so a module can't lock the tab with questions or file approval requests nobody asked for.
 - What the browser blocks in the frame, and what to use instead:

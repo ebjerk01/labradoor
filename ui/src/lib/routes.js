@@ -29,9 +29,14 @@ export function verdict(module, method, path) {
 // gets one entry that opens the shell's generated module page (objects + tiles + alerts), id `mod-<module>`.
 export const CATEGORIES = ['infrastructure', 'network', 'monitoring', 'identity', 'media', 'apps', 'tools'];
 export const CORE = {
-  overview: { label: 'Overview', icon: 'overview' }, wall: { label: 'Wall', icon: 'wall' }, map: { label: 'Map', icon: 'map' },
-  log: { label: 'Log', icon: 'log' }, people: { label: 'People', icon: 'people' }, settings: { label: 'Settings', icon: 'wrench' },
+  'my-apps': { label: 'My apps', icon: 'house' }, overview: { label: 'Overview', icon: 'overview' }, wall: { label: 'Wall', icon: 'wall' }, map: { label: 'Map', icon: 'map' },
+  'alert-log': { label: 'Alert log', icon: 'bell' }, log: { label: 'Log', icon: 'log' }, people: { label: 'People', icon: 'people' }, settings: { label: 'Settings', icon: 'wrench' },
 };
+// the Settings page's tabs; each has its own address, #/settings-<tab> (the first one is plain #/settings)
+export const SETTINGS_TABS = [
+  { id: 'you', label: 'You' }, { id: 'modules', label: 'Modules', min: 'admin' }, { id: 'catalogs', label: 'Catalogs', min: 'owner' },
+  { id: 'login', label: 'Login', min: 'admin' }, { id: 'updates', label: 'Updates', min: 'owner' },
+];
 export const homeId = (mid) => `mod-${mid}`;
 const RANK_ROLE = { guest: 0, admin: 1, owner: 2 };
 
@@ -41,7 +46,7 @@ export function allowedViews(views, role) {
 }
 
 // modules: [{id, name, icon, category, views: [{id, label, icon, min?}]}] — the registry's modules this user may use.
-// core: the core view ids this role has (guest: wall + settings). Returns {entries, groups, top, bottom, byId, resolve, route}.
+// core: the core view ids this role has (guest: my apps, wall, settings). Returns {entries, groups, top, bottom, byId, resolve, route}.
 export function buildNav(modules, role = 'guest', core = Object.keys(CORE)) {
   const entries = [];
   const mods = [];
@@ -81,12 +86,15 @@ export function buildNav(modules, role = 'guest', core = Object.keys(CORE)) {
   const groups = [...new Set(mods.map((m) => m.category))].sort((a, b) => order(a) - order(b)).map((c) => ({
     key: c, label: c, modules: mods.filter((m) => m.category === c).sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })),
   }));
+  const tabs = core.includes('settings') ? allowedViews(SETTINGS_TABS, role) : [];
   return {
-    entries, groups, byId,
-    top: ['overview', 'wall', 'map'].filter((c) => core.includes(c)).map((c) => byId.get(c)),
-    bottom: ['log', 'people', 'settings'].filter((c) => core.includes(c)).map((c) => byId.get(c)),
+    entries, groups, byId, tabs,
+    // "settings-modules" → "modules", when this role has that tab
+    tab: (seg) => tabs.find((t) => seg === `settings-${t.id}`)?.id,
+    top: ['my-apps', 'overview', 'wall', 'map'].filter((c) => core.includes(c)).map((c) => byId.get(c)),
+    bottom: ['alert-log', 'log', 'people', 'settings'].filter((c) => core.includes(c)).map((c) => byId.get(c)),
     // hash segment → view id (view ids, short routes and module ids all work); undefined if unknown
-    resolve: (seg) => (byId.has(seg) ? seg : byRoute.get(seg) || alias.get(seg)),
+    resolve: (seg) => (byId.has(seg) ? seg : byRoute.get(seg) || alias.get(seg) || (/^settings-/.test(seg || '') && core.includes('settings') ? 'settings' : undefined)),
     route: (id) => byId.get(id)?.route || id,
   };
 }

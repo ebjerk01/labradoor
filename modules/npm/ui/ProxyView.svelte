@@ -116,7 +116,7 @@
   <div class="bar">
     <div class="seg" role="group" aria-label="Section">
       {#each [['hosts', data.hosts.length], ['certs', data.certs.length], ['access', data.accessLists.length], ['other', other.length]] as [t, n]}
-        <button aria-pressed={tab === t} onclick={() => (tab = t)}>{t} <span class="faint">{n}</span></button>
+        <button aria-pressed={tab === t} onclick={() => (tab = t)}>{t} <span class="dim">{n}</span></button>
       {/each}
     </div>
     {#if tab === 'hosts'}<input class="field mono s" placeholder="$ grep …" bind:value={q} aria-label="Search hosts" />{/if}

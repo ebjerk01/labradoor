@@ -64,6 +64,20 @@ MIGRATIONS = [
     (4, ["CREATE TABLE IF NOT EXISTS module_collection (module TEXT NOT NULL, collection TEXT NOT NULL, "
          "item TEXT NOT NULL, key TEXT NOT NULL, value TEXT NOT NULL, secret INTEGER NOT NULL DEFAULT 0, "
          "updated REAL NOT NULL, PRIMARY KEY (module, collection, item, key))"]),
+    # shared alert state (alerts.py): one row per episode of an alert
+    (5, ["CREATE TABLE IF NOT EXISTS alerts (id INTEGER PRIMARY KEY, module TEXT NOT NULL, key TEXT NOT NULL, "
+         "scope TEXT NOT NULL DEFAULT '', status TEXT NOT NULL, title TEXT NOT NULL, detail TEXT NOT NULL DEFAULT '', "
+         "object TEXT, view TEXT, first REAL NOT NULL, last REAL NOT NULL, resolved REAL, seen_role INTEGER NOT NULL, "
+         "acked_by TEXT, acked_at REAL, quiet_rank INTEGER NOT NULL DEFAULT 0, note TEXT NOT NULL DEFAULT '', note_by TEXT, "
+         "assignee TEXT, snooze_until REAL, snooze_by TEXT)",
+         "CREATE INDEX IF NOT EXISTS alerts_key ON alerts(module, scope, key)",
+         "CREATE INDEX IF NOT EXISTS alerts_resolved ON alerts(resolved)"]),
+    # guests asking for access (access.py)
+    (6, ["CREATE TABLE IF NOT EXISTS access_requests (id INTEGER PRIMARY KEY, created REAL NOT NULL, username TEXT NOT NULL, "
+         "text TEXT NOT NULL, status TEXT NOT NULL, reply TEXT NOT NULL DEFAULT '', decided_by TEXT, decided_at REAL)"]),
+    # devices the owner turned notifications on for (push.py); hash = SHA-256 of the endpoint, how a browser names itself
+    (7, ["CREATE TABLE IF NOT EXISTS push_devices (id INTEGER PRIMARY KEY, username TEXT NOT NULL, endpoint TEXT NOT NULL, "
+         "hash TEXT NOT NULL UNIQUE, label TEXT NOT NULL, created REAL NOT NULL, last_ok REAL, error TEXT, test_until REAL)"]),
 ]
 SCHEMA_VERSION = 1 + len(MIGRATIONS)
 
@@ -187,6 +201,8 @@ class Store:
     def delete_user(self, username):
         self.end_sessions_for(username)
         self.x("DELETE FROM prefs WHERE username=?", (username,))
+        self.x("DELETE FROM access_requests WHERE username=?", (username,))
+        self.x("DELETE FROM push_devices WHERE username=?", (username,))
         return self.x("DELETE FROM users WHERE username=?", (username,)).rowcount
 
     def active_owners(self):

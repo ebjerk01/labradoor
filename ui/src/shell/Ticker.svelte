@@ -4,8 +4,7 @@
   import { lab } from '$lab/lab.svelte.js';
   const target = (x) => {
     const id = x.object || x.open;
-    if (id && lab.objects.has(id)) return () => lab.open(id);
-    if (x.view && lab.views.includes(lab.nav.resolve(x.view))) return () => lab.go(x.view);
+    if ((id && lab.objects.has(id)) || x.view) return lab.target(x)?.run;
     if (x.audit) return lab.views.includes('log') ? () => lab.go('log') : null;
     return null;
   };

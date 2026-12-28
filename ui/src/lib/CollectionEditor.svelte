@@ -5,7 +5,8 @@
   //   coll: the gateway's view ({key, label, fields, items, ...}); api: collectionApi(mid, key) / ctx.collection(key)
   import ConfigField from './ConfigField.svelte';
   import { shownValue, changedValues, missingFields, itemSummary, resultText } from './collection.js';
-  let { coll, api, editable = false, onchanged = undefined, notify = undefined } = $props();
+  //   confirm: (question, {action}) → a promise of true/false (ctx.confirm); without it the browser asks
+  let { coll, api, editable = false, onchanged = undefined, notify = undefined, confirm = (q) => globalThis.confirm(q) } = $props();
 
   let cur = $state(null);           // the collection view (updated by every save)
   let editing = $state(null);       // null | 'new' | item id
@@ -56,7 +57,7 @@
   }
 
   async function remove(it) {
-    if (!confirm(`Remove ${itemSummary(view, it).title} (${it.id})? Its stored secrets are deleted too.`)) return;
+    if (!await confirm(`Remove ${itemSummary(view, it).title} (${it.id})? Its stored secrets are deleted too.`, { action: 'remove' })) return;
     busy = 'remove';
     try { cur = await api.remove(it.id); say(`${view.label}: ${it.id} removed`); editing = null; onchanged?.(cur); }
     catch (e) { say(`${view.label}: ${e.message}`, 'bad'); }

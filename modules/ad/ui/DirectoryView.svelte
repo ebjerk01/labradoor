@@ -45,7 +45,7 @@
   <div class="bar">
     <div class="seg" role="group" aria-label="Section">
       {#each [['users', users.length], ['groups', groups.length], ['computers', comps.length], ['OUs', data.ous.length]] as [t, n]}
-        <button aria-pressed={tab === t} onclick={() => (tab = t)}>{t} <span class="faint">{n}</span></button>
+        <button aria-pressed={tab === t} onclick={() => (tab = t)}>{t} <span class="dim">{n}</span></button>
       {/each}
     </div>
     <input class="field mono s" placeholder="$ grep …" bind:value={q} aria-label="Search" />
@@ -77,7 +77,7 @@
     {#snippet userCell(u)}<span class="nm">{u.name}</span> <span class="dim">{u.sam}</span>{#if u.locked}<span class="bad tag">LOCKED</span>{/if}{#if !u.enabled}<span class="dim tag">disabled</span>{/if}{#if u.protected}<span class="warn tag" title="adminCount=1 (AdminSDHolder-protected)">admin</span>{/if}{/snippet}
     {#snippet groupCell(u)}<span class="gs">{#each u.groups.slice(0, 4) as g}<span class="chip">{g.name}</span>{/each}{#if u.groups.length > 4}<span class="dim">+{u.groups.length - 4}</span>{/if}</span>{/snippet}
     {#snippet pwCell(u)}{@const p = pwState(u, days)}<span class:warn={p.s === 'warn'} class:bad={p.s === 'bad'} class:dim={!p.s}>{p.t}</span>{/snippet}
-    {#snippet akCell(u)}{@const ak = authentikUser(u, ctx)}{#if ak}<button class="lnk" onclick={(e) => { e.stopPropagation(); ctx.open(ak.id); }} title={ak.linked ? `synced from AD${akSource(ctx) ? ` (LDAP source ${akSource(ctx)})` : ''}` : 'same username, not linked yet'}>{ak.username}{ak.linked ? '' : ' ?'}</button>{:else if u.managed && authentikLoaded(ctx)}<span class="faint">not synced yet</span>{/if}{/snippet}
+    {#snippet akCell(u)}{@const ak = authentikUser(u, ctx)}{#if ak}<button class="lnk" onclick={(e) => { e.stopPropagation(); ctx.open(ak.id); }} title={ak.linked ? `synced from AD${akSource(ctx) ? ` (LDAP source ${akSource(ctx)})` : ''}` : 'same username, not linked yet'}>{ak.username}{ak.linked ? '' : ' ?'}</button>{:else if u.managed && authentikLoaded(ctx)}<span class="dim">not synced yet</span>{/if}{/snippet}
 
   {:else if tab === 'groups'}
     <Table rows={groups} key="dn" {ctx} object={(g) => `adgroup:${g.name}`} label="AD groups" empty="no groups match"

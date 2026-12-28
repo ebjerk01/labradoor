@@ -2,7 +2,7 @@
   "manifest": 2,
   "id": "proxmox",
   "name": "Proxmox VE",
-  "version": "2.1.1",
+  "version": "2.1.2",
   "kind": "community",
   "category": "infrastructure",
   "icon": "node",

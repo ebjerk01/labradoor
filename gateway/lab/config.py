@@ -55,6 +55,10 @@ SETUP_LINK_FILE = _s("LAB_SETUP_LINK_FILE", "/etc/lab/setup-link")  # first run:
 MASTER_KEY = _s("LAB_MASTER_KEY", "/etc/lab/master.key")  # seals module secrets (secretbox.py); keep a copy in the vault
 DELEGATION_KEY = _s("LAB_DELEGATION_KEY", os.path.join(os.path.dirname(DB) or ".", "delegation.key"))
 
+PUSH_KEY = _s("LAB_PUSH_KEY", os.path.join(os.path.dirname(DB) or ".", "push-vapid.pem"))  # made on first use (push.py)
+# the contact in every push message's signature; the push services want one and can read it: no real address by default
+PUSH_CONTACT = _s("LAB_PUSH_CONTACT", "mailto:webpush@example.com")
+
 SMTP_HOST = _s("LAB_SMTP_HOST")
 SMTP_PORT = int(_s("LAB_SMTP_PORT", "587"))
 SMTP_USER = _s("LAB_SMTP_USER")

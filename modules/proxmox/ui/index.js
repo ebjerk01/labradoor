@@ -54,14 +54,14 @@ export default {
   alerts(d) {
     const out = [];
     const c = d.cluster.find((x) => x.type === 'cluster');
-    if (c && !c.quorate) out.push({ key: 'pve:quorum', status: 'bad', title: 'Proxmox cluster has no quorum', detail: `${d.cluster.filter((x) => x.type === 'node' && x.online).length}/${c.nodes} nodes`, since: d.at, object: null });
+    if (c && !c.quorate) out.push({ key: 'pve:quorum', status: 'bad', title: 'Proxmox cluster has no quorum', detail: `${d.cluster.filter((x) => x.type === 'node' && x.online).length}/${c.nodes} nodes`, object: null, tile: 'cluster' });
     for (const h of d.ha || []) {
-      if (h.state === 'error') out.push({ key: `pve:ha:${h.sid}`, status: 'bad', title: `HA ${h.sid} in error`, detail: h.comment || '', since: d.at, object: guestByVmid(d, h.sid.split(':')[1])?.name || null });
+      if (h.state === 'error') out.push({ key: `pve:ha:${h.sid}`, status: 'bad', title: `HA ${h.sid} in error`, detail: h.comment || '', tile: 'cluster', object: guestByVmid(d, h.sid.split(':')[1])?.name || null });
     }
     const since = d.at - DAY;
     for (const t of d.tasks.filter((x) => x.endtime && x.endtime > since && !taskOk(x)).slice(0, 6)) {
       out.push({ key: `pve:task:${t.upid}`, status: 'warn', title: `${t.type} ${t.id || ''} failed on ${t.node}`.replace('  ', ' '),
-        detail: String(t.status).slice(0, 160), since: t.endtime, object: taskObject(d, t) });
+        detail: String(t.status).slice(0, 160), since: t.endtime, object: taskObject(d, t), tile: 'tasks' });
     }
     return out;
   },
@@ -71,7 +71,7 @@ export default {
     const nodes = d.cluster.filter((x) => x.type === 'node');
     const on = nodes.filter((x) => x.online).length;
     const running = d.tasks.filter((t) => !t.endtime).length;
-    return [{ label: 'cluster', value: `${on}/${nodes.length}`, sub: c?.quorate ? `quorate${running ? ` · ${running} tasks` : ''}` : 'NO QUORUM',
+    return [{ label: 'cluster', value: `${on}/${nodes.length}`, sub: c?.quorate ? `quorate${running ? ` · ${running} tasks` : ''}` : 'NO QUORUM', rank: 1,
       status: !c?.quorate ? 'bad' : on < nodes.length ? 'warn' : null }];
   },
 

@@ -4,14 +4,16 @@
 
 Labradoor is a self-hosted control room for your homelab. You open one site and manage Proxmox, backups, DNS, the reverse proxy, the media stack, identity and more. Each service is a module, and every machine and service is one object with everything about it in one panel.
 
-> **Status: v0.2.0.** Install it with the one-liner below; the signed release tarball and index are attached to the [latest GitHub release](../../releases/latest). Labradoor started as one person's homelab dashboard with ~40 modules and has been cleaned of everything specific to that lab. Progress and plans: the [roadmap](#roadmap) and the [issues](../../issues).
+> **Status: v0.3.0.** Install it with the one-liner below; the signed release tarball and index are attached to the [latest GitHub release](../../releases/latest). Labradoor started as one person's homelab dashboard with ~40 modules and has been cleaned of everything specific to that lab. Progress and plans: the [roadmap](#roadmap) and the [issues](../../issues).
 
 ## What it does
 
 - **Object-based navigation.** A container, a host, a domain or a Jellyfin title is one object, whichever service reports it. Its panel shows status, metrics, backups, logs, alerts and the actions every module offers for it.
-- **Overview, wall and map.** The overview is a dense status table. The wall is a grid of tiles. The map shows the topology from the internet edge down to every guest, laid out automatically with no crossing lines.
+- **What needs you comes first.** The overview starts with the alerts nobody has taken care of. Acknowledge, snooze, assign or comment, and everyone sees it; the alert log keeps 90 days.
+- **Overview, wall and map.** Below the alerts, the overview is a dense status table. The wall is a grid of tiles. The map shows the topology from the internet edge down to every guest, laid out automatically with no crossing lines.
 - **Modules for the services you already run:** Proxmox VE, Proxmox Backup Server, Nginx Proxy Manager, Cloudflare, UniFi, Technitium DNS, MikroTik, Guacamole, Graylog, Authentik, Active Directory, Jellyfin, Sonarr, Radarr, Prowlarr, Bazarr, qBittorrent and Seerr. More can be added.
-- **Roles.** The owner can do everything. Admins can do everything except actions the owner marks "owner only"; for those they can ask the owner for a one-time approval. Guests see only the modules you give them.
+- **Roles.** The owner can do everything. Admins can do everything except actions the owner marks "owner only"; for those they can ask the owner for a one-time approval. Guests get a page with only the apps you give them, and can ask for more.
+- **On your phone.** Put it on the home screen like an app; the owner can get a notification when an admin asks for approval.
 - **Ctrl-K finds everything.** Search across modules and live lookups, and jump to any object or view.
 - **Optional AI assistant** (bring your own Claude API key). It reads your lab *as you*, with your permissions, and investigates new alerts. It can only *propose* changes: nothing runs until you click.
 - **Security first.** The gateway signs every request to a backend with HMAC, enforces each route's role rules, keeps an audit log, and holds third-party credentials server-side, never in the browser.
@@ -19,9 +21,9 @@ Labradoor is a self-hosted control room for your homelab. You open one site and 
 
 ## Screenshots
 
-From a real homelab, with host names, addresses and people replaced by examples.
+From the [demo](docs/demo.md), which runs on sample data.
 
-![Overview: one dense status table across every module](docs/screenshots/overview.png)
+![Overview: what needs you, then every machine in one table](docs/screenshots/overview.png)
 
 | | |
 |---|---|
@@ -31,6 +33,8 @@ From a real homelab, with host names, addresses and people replaced by examples.
 | **Proxmox VE**: nodes, tasks and every guest as an object | **Backups**: every guest's last backup at a glance |
 | ![Ctrl-K command palette](docs/screenshots/command-palette.png) | ![Light theme](docs/screenshots/overview-light.png) |
 | **Ctrl-K**: jump to any object, view or action | **Light theme**: follows your system setting |
+| ![A guest's page: their apps, and a form to ask for more](docs/screenshots/guest.png) | ![On a phone](docs/screenshots/phone.png) |
+| **Guests**: their apps, and a way to ask for more | **Phone**: alerts first, one tap to acknowledge |
 
 ## Install
 

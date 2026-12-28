@@ -17,7 +17,7 @@
 
   async function create(e) {
     e.preventDefault();
-    if (akTwin && !confirm(`Authentik already has a user "${akTwin.username}". The next LDAP sync LINKS it to this AD account, and the first sync after linking WIPES their Authentik password (they must then log in with the AD password). Create anyway?`)) return;
+    if (akTwin && !await ctx.confirm(`Create ${nu.sam.trim()} although Authentik already has a user "${akTwin.username}"? The next LDAP sync links it to this AD account, and the first sync after linking wipes their Authentik password: they must then log in with the AD password.`, { action: 'create' })) return;
     const body = { sam: nu.sam.trim(), given: nu.given.trim(), sn: nu.sn.trim(), mail: nu.mail.trim(), description: nu.description.trim(),
       groups: nu.groups, mustChange: nu.mustChange, enabled: nu.enabled };
     if (v === 'yes' && nu.password) body.password = nu.password;  // never put a password into an approval request

@@ -29,7 +29,7 @@ export default {
 
   alerts(d) {
     if (d.month.spent < d.month.cap) return [];
-    return [{ key: 'ai:cap', status: 'warn', title: 'AI budget used up', since: d.month.start,
+    return [{ key: 'ai:cap', status: 'warn', title: 'AI budget used up', since: d.month.start, view: 'ai-usage', tile: 'spend',
       detail: `${money(d.month.spent)} of $${d.month.cap}: the assistant refuses until the reset` }];
   },
 

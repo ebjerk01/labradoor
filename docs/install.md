@@ -151,6 +151,23 @@ static `--ip`. If it does change, run the installer again with `--public-url htt
 **Commands inside the container.** `lab-admin` runs as root in the container. From the Proxmox host, either open a
 shell in it (`pct enter 210`) or run one command: `pct exec 210 -- lab-admin …`.
 
+## On your phone
+
+Labradoor can sit on a phone's home screen like an app: Android and desktop Chrome offer **Install** in the browser menu, on
+an iPhone or iPad it is Share → **Add to Home Screen**. It needs https (see [behind a reverse proxy](#behind-a-reverse-proxy)).
+
+The owner can get a notification when an admin asks for an approval: Settings → `~/notifications` → **turn on for this
+device**, then **send a test**. A tap opens the approvals. On an iPhone or iPad this works only from the home-screen app.
+
+- Nothing else sends notifications, and every device is turned on by itself.
+- The message travels through the browser maker's push service (Google, Apple, Mozilla or Microsoft), so the server must be
+  able to reach it over https. It is empty: the text is fetched from your Labradoor with the login on that device. Without
+  a login it only says that something waits.
+- The server needs the `openssl` program. Its key is made on first use, `push-vapid.pem` next to the database
+  (`LAB_PUSH_KEY`). Without it every device has to be turned on again.
+- Push services want a contact address in each message's signature. Labradoor sends a placeholder; set `LAB_PUSH_CONTACT`
+  (`mailto:…` or `https://…`) if you want to be reachable there.
+
 ## Updates
 
 Updates are off until a release index is set. The installer writes the index it installed from to `/etc/lab/lab.env`
@@ -169,7 +186,7 @@ From the command line in the container (as root; `pct enter ID`, or `pct exec ID
 ```
 lab-admin update --check     # what is available
 lab-admin update             # install the newest allowed release (asks first; --yes to skip)
-lab-admin update 0.2.0       # install that version
+lab-admin update 0.3.0       # install that version
 lab-admin update --status    # installed version, releases on disk, the last update job
 ```
 

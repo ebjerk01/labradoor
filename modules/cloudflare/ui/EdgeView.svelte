@@ -123,7 +123,7 @@
   <div class="bar">
     <div class="seg" role="group" aria-label="Section">
       {#each [['dns', data.records.length], ['access', data.apps.length], ['zones', zones.length]] as [t, n]}
-        <button aria-pressed={tab === t} onclick={() => (tab = t)}>{t} <span class="faint">{n}</span></button>
+        <button aria-pressed={tab === t} onclick={() => (tab = t)}>{t} <span class="dim">{n}</span></button>
       {/each}
     </div>
     {#if tab === 'dns'}

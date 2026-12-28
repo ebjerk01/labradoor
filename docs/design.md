@@ -84,8 +84,19 @@ Status is always **shape + colour**, so it still reads in grayscale and for colo
 - These five are the only statuses. Map whatever your backend says onto them.
 - An object is never shown greener than its worst open alert. The shell enforces this.
 - Use `--warn`/`--bad` only for status. A big number that is fine stays `--ink`.
-- An alert has a `title` (what is wrong, in words), a `detail` (the evidence), `since`, an optional `object`, and an
-  optional `snooze` action.
+- **Amber and red mean "someone should look at this".** Give a kpi `status: 'warn' | 'bad'` only when the number itself
+  is the problem, normally one the module also raises an alert for. Normal activity (a transcoding stream), routine
+  work (pending updates, a parcel to pick up) and an alert about something else (a slow port next to a port count) stay
+  uncoloured: say it in `sub`. The shell never paints a number green.
+- An alert has a `title` (what is wrong, in words), a `detail` (the evidence), and:
+  - `since`: when it started. Leave it out when you don't know; never use "now" (the shell then shows no age).
+  - `object`: what it is about, when a module emits that object; and `view`: the page to open when nobody does.
+  - `tile`: the id of your wall tile that shows it. The wall marks that tile; without it only a module with one tile
+    gets a mark.
+  - `personal: true` when it concerns only this user.
+  - `snooze` / `unsnooze`: only when the app behind the module snoozes by itself; the shell has its own for all alerts.
+- An alert someone acknowledged or snoozed no longer counts or colours anything in the shell. It returns by itself when it
+  gets worse.
 
 ## 4. Wording and density
 
@@ -131,6 +142,8 @@ Status is always **shape + colour**, so it still reads in grayscale and for colo
   alerts, tiles and objects. Add views only when that generated page is not enough.
 - Links: `#/<module>` opens a one-view module (or the module page), `#/<view-id>` opens a view, and
   `#/<view>/<object-id>` opens an object in the panel.
+- **KPIs rank.** `rank: 1` is a number you check the lab's health by (hosts up, backups fresh), `2` a useful one; leave
+  it out for the rest. The overview shows the lowest ranks first.
 - **KPIs jump.** Give every kpi a `view` (a view id or a module id) or `open` (an object id). Without either, the
   shell sends it to the module's first page. A kpi that goes nowhere renders as plain text with no hover and no
   arrow.
@@ -154,7 +167,7 @@ Status is always **shape + colour**, so it still reads in grayscale and for colo
 - Tiles declare `w` (columns of 12) and `h` (rows of about 136px). `h` is a **maximum**. A tile is as tall as its
   content, so keep the content natural-height. A list that should scroll inside the tile must fill it
   (`flex: 1; min-height: 0; overflow: auto`). The wall then gives it the full declared height.
-- The wall sorts tiles worst-first, using the module's backend health and its worst open alert, and keeps the
+- The wall sorts tiles worst-first, using the module's backend health and the tile's worst open alert (`alert.tile`), and keeps the
   user's order within each band. Tiles do not need to signal urgency themselves.
 - One idea per tile: a big value, its unit and one sub-line, and optionally a sparkline or a short list (at most
   about 8 rows).
@@ -184,9 +197,10 @@ All of it stops under `prefers-reduced-motion`. Nothing moves to decorate.
 ## 9. Checklist before you ship a module page
 
 - [ ] Uses only tokens and shared components. Both themes checked.
-- [ ] Every status uses ● ▲ ■ ○ with its colour. No colour without a shape.
+- [ ] Every status uses ● ▲ ■ ○ with its colour. No colour without a shape. No amber for normal activity.
+- [ ] Asks with `ctx.confirm` (or `confirm:` on `act`/`ActionButton`/actions), never the browser's `confirm()`.
 - [ ] No cryptic labels. Every button names its verb (and amount).
-- [ ] KPIs have `view`/`open`. Alerts have `object` when they are about one.
+- [ ] KPIs have `view`/`open`. Alerts have `object` or `view`, a true `since` or none, and `tile` if you have several.
 - [ ] Actions are in `actions()` and not repeated as facet buttons. Labels start with the verb.
 - [ ] Works at 390px with no horizontal scroll. Works as admin (ask-owner verdicts) and, if the module allows guests,
       as a guest.

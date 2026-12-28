@@ -4,21 +4,14 @@
   import { lab } from '$lab/lab.svelte.js';
   import Icon from '$lab/Icon.svelte';
   import Glyph from '$lab/Glyph.svelte';
-  import { worst, RANK } from '$lab/fmt.js';
+  import { RANK } from '$lab/fmt.js';
+  import { tileSeverity } from '../shell/severity.js';
 
   let edit = $state(false);
   const hidden = $derived(lab.prefs['wall.hidden'] || []);
-  // a tile's severity = its module's: backend down → bad, load error → warn, else its worst open alert
-  const sev = $derived.by(() => {
-    const out = {};
-    for (const a of lab.alerts) out[a.module] = worst(out[a.module], a.status);
-    for (const m of lab.active) {
-      if (lab.registry?.health?.[m.id]?.up === false) out[m.id] = 'bad';
-      else if (lab.errors[m.id]) out[m.id] = worst(out[m.id], 'warn');
-    }
-    return out;
-  });
-  const band = (t) => { const s = sev[t.module]; return s === 'bad' ? 2 : s === 'warn' ? 1 : 0; };
+  // a tile's severity: backend down → bad, load error → warn, else the worst open alert about this tile
+  const sev = $derived(tileSeverity(lab.tiles, lab.alerts, (m) => lab.registry?.health?.[m]?.up === false, (m) => !!lab.errors[m]));
+  const band = (t) => { const s = sev[t.key]; return s === 'bad' ? 2 : s === 'warn' ? 1 : 0; };
   const shown = $derived.by(() => {
     const list = lab.tiles.filter((t) => edit || !hidden.includes(t.key)).map((t, i) => ({ t, i }));
     if (!edit) list.sort((a, b) => band(b.t) - band(a.t) || a.i - b.i);
@@ -69,8 +62,8 @@
 <section class="wall fade" aria-label="Wall">
   {#each shown as t (t.key)}
     {@const C = t.component}
-    {@const s = sev[t.module]}
-    <article class="tile" class:off={hidden.includes(t.key)} class:bad={s === 'bad'} class:warn={s === 'warn'}
+    {@const s = sev[t.key]}
+    <article class="tile" class:gone={hidden.includes(t.key)} data-s={s}
       style:grid-column="span {t.w || 2}" style:grid-row="span {span(t)}" style:max-height="{maxPx(t)}px">
       <div class="th"><span class="cap">{#if RANK[s] >= RANK.warn}<Glyph status={s} size={10} /> {/if}<span class="faint">~/</span>{t.label}</span>
         {#if edit}
@@ -79,7 +72,7 @@
             <button class="btn" aria-label="Move right" onclick={() => move(t.key, 1)}>›</button>
             <button class="btn" onclick={() => toggle(t.key)}>{hidden.includes(t.key) ? 'show' : 'hide'}</button>
           </span>
-        {:else}<span class="mono faint src">{t.module}</span>{/if}
+        {:else}<span class="mono dim src">{t.module}</span>{/if}
       </div>
       <div class="body">
         <div class="fit" class:full={full[t.key]} use:fit={t}>
@@ -103,9 +96,10 @@
   .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; display: flex; flex-direction: column;
     gap: 8px; min-width: 0; overflow: hidden; margin-bottom: 10px; height: calc(100% - 10px); }
   .tile:hover { border-color: var(--faint); }
-  .tile.warn { border-top: 2px solid var(--warn); }
-  .tile.bad { border-top: 2px solid var(--bad); }
-  .tile.off { opacity: .4; border-style: dashed; }
+  /* not class:warn / class:bad: those are app.css's text colours, and every number in the tile would inherit them */
+  .tile[data-s="warn"] { border-top: 2px solid var(--warn); }
+  .tile[data-s="bad"] { border-top: 2px solid var(--bad); }
+  .tile.gone { opacity: .4; border-style: dashed; }
   .th { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex: none; }
   .src { font-size: 10px; }
   .ed { display: flex; gap: 4px; }

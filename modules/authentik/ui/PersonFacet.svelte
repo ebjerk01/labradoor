@@ -102,5 +102,5 @@
   .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .row .field { flex: 1; min-width: 120px; padding: 5px 8px; font-size: 12px; }
   .app { font-size: 11px; color: var(--ok); }
-  .app.no { color: var(--faint); }
+  .app.no { color: var(--dim); }
 </style>

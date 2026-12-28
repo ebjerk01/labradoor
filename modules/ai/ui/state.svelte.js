@@ -156,8 +156,8 @@ export async function runProposal(p, after) {
   const verdict = c.can(p.method, p.path);
   if (verdict === 'no') { C.notify(`not allowed: ${p.label}`, 'bad'); return; }
   const body = p.body == null ? undefined : p.body;
-  const shown = `${p.label}\n\n${p.method} ${p.module} ${full}${body !== undefined ? `\n${JSON.stringify(body)}` : ''}\n\n`;
-  if (!confirm(shown + (verdict === 'ask' ? 'This needs the owner\'s approval. Send the request?' : 'Run it?'))) return;
+  const shown = `${p.method} ${p.module} ${full}${body !== undefined ? `\n${JSON.stringify(body)}` : ''}`;
+  if (!await C.confirm(`${verdict === 'ask' ? 'Ask the owner to approve' : 'Run'} “${p.label}”? \n${shown}`, { action: verdict === 'ask' ? 'ask owner' : 'run' })) return;
   const report = (outcome, extra = {}) => api().post(`/api/proposals/${p.id}/result`, { outcome, ...extra })
     .then((r) => { if (r.running && ai.conv === r.conversation) { seen = 0; ai.running = true; ai.live = []; poll(); } else after?.(); })
     .catch((e) => C.notify(e.message, 'bad'));

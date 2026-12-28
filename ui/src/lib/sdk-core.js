@@ -72,7 +72,7 @@ function confirmed(q) {
 //   'yes' → call it, toast "<label> ✓" (or `ok`), refresh;  'ask' → a one-time approval request to the owner;
 //   'no' → refuse with a toast. A call the gateway turns into an approval (403 {approval}) is asked for too.
 // Options: method (POST), path (may carry ?query), body, query (object or string), label (required for writes),
-//   confirm (true or a question: a browser confirm() first), ok (text or (result) => text for the success toast),
+//   confirm (true or a question: the shell's dialog first, ctx.confirm), ok (text or (result) => text for the success toast),
 //   quiet (no toast, no refresh: a read made with POST), reason (shown on the approval request),
 //   done(result, ctx): runs after success; return true when it handled the follow-up itself (no toast/refresh), e.g.
 //   watch() on a background task.
@@ -85,8 +85,7 @@ export async function act(ctx, opts) {
   if (v !== 'yes' && v !== 'ask') { ctx.notify(`${label}: not allowed`, 'bad'); return null; }
   if (opts?.confirm) {
     const q = typeof opts.confirm === 'string' ? opts.confirm : `${label}?`;
-    // a sandboxed module has no dialogs of its own: ctx.confirm asks the shell (docs/sdk.md#sandbox)
-    if (!(typeof ctx.confirm === 'function' ? await ctx.confirm(q) : confirmed(q))) return null;
+    if (!(typeof ctx.confirm === 'function' ? await ctx.confirm(q, { action: label }) : confirmed(q))) return null;
   }
   if (v === 'ask') { await ctx.ask(method, full, body, label, reason); return null; }
   let r;

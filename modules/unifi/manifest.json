@@ -2,7 +2,7 @@
   "manifest": 2,
   "id": "unifi",
   "name": "UniFi",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "kind": "community",
   "category": "network",
   "icon": "router",

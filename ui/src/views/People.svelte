@@ -18,7 +18,11 @@
   const owner = $derived(lab.role === 'owner');
 
   async function load() { try { const r = await api.get('/api/users'); users = r.users; sessions = r.sessions; } catch (e) { lab.notify(e.message, 'bad'); } }
-  $effect(() => { load(); });
+  $effect(() => { load(); lab.loadAccess(); });
+  // guests asking for access: the owner gives the account a group (or doesn't) and says so
+  const asks = $derived(lab.access.filter((r) => r.status === 'open'));
+  let reply = $state({});
+  const answer = (r, what) => run(async () => { lab.access = (await api.post(`/api/access/${r.id}`, { do: what, reply: reply[r.id] || '' })).requests; }, `${r.username}: ${what === 'done' ? 'marked done' : 'declined'}`);
 
   const split = (s) => s.split(',').map((x) => x.trim()).filter(Boolean);
   async function run(fn, ok) {
@@ -37,12 +41,12 @@
     }
   }
   const revoke = (u) => run(() => api.post(`/api/users/${encodeURIComponent(u.username)}/logout`), (r) => `${u.username}: ${r.ended} session(s) ended`);
-  function remove(u) {
-    if (!confirm(`Delete ${u.username}? Their prefs and sessions go too.${u.sso ? ' An SSO account comes back at its next SSO login: disable it instead to keep it out.' : ''}`)) return;
+  async function remove(u) {
+    if (!await lab.confirm(`Delete ${u.username}? Their prefs and sessions go too.${u.sso ? ' An SSO account comes back at its next SSO login: disable it instead to keep it out.' : ''}`, { action: 'delete' })) return;
     run(() => api.post(`/api/users/${encodeURIComponent(u.username)}/delete`), `${u.username}: deleted`).then(() => (open = null));
   }
   const shown = $derived(users.filter((u) => !q || `${u.username} ${u.name} ${u.email} ${u.role} ${u.groups.join(' ')}`.toLowerCase().includes(q.toLowerCase())));
-  const RC = { owner: 'sig', admin: 'ok', guest: 'dim' };
+  const RC = { owner: 'sig', admin: 'ink', guest: 'dim' };
   const nsess = (u) => sessions.filter((s) => s.username === u.username).length;
 </script>
 
@@ -54,9 +58,27 @@
   </div>
   <p class="mono dim intro">
     {#if lab.sso}SSO accounts get their role from {lab.ssoName || 'the login service'}'s groups at each login:
-      <span class="sig">{lab.roleGroups?.owner || '–'}</span> → owner, <span class="ok">{lab.roleGroups?.admin || '–'}</span> → admin,
+      <span class="sig">{lab.roleGroups?.owner || '–'}</span> → owner, <span class="ink">{lab.roleGroups?.admin || '–'}</span> → admin,
       anyone else → guest. Local accounts keep the role set here.{:else}Local accounts: the role and guest groups are set here (guests see the modules their groups unlock).{/if}
   </p>
+
+  {#if asks.length}
+    <section class="asks" aria-label="Access requests">
+      <h2 class="cap">~/access requests · {asks.length}</h2>
+      {#each asks as r (r.id)}
+        <div class="ask">
+          <span class="tx"><b>{r.username}</b>: “{r.text}” <span class="mono dim">{ago(r.created, lab.now)} ago</span></span>
+          {#if owner}
+            <button class="btn" onclick={() => { q = r.username; open = r.username; pw = ''; }}>edit account</button>
+            <input class="field" maxlength="500" placeholder="answer (optional)" aria-label="Answer to {r.username}" bind:value={reply[r.id]} />
+            <button class="btn" disabled={busy} title="you gave them access" onclick={() => answer(r, 'done')}>done</button>
+            <button class="btn" disabled={busy} onclick={() => answer(r, 'decline')}>decline</button>
+          {/if}
+        </div>
+      {/each}
+      {#if owner}<p class="dim note2">Asking grants nothing. Give the account a group that a module lets in{#if lab.sso} (SSO accounts: in {lab.ssoName || 'the login service'}){/if}, then mark it done.</p>{/if}
+    </section>
+  {/if}
 
   {#if adding && owner}
     <form class="add" onsubmit={create}>
@@ -65,21 +87,21 @@
       <div class="f"><PasswordField bind:value={draft.password} id="np" label="first password" /></div>
       <div class="f"><span class="cap">role</span>
         <div class="seg" role="group" aria-label="Role">{#each ROLES as r}<button type="button" aria-pressed={draft.role === r} onclick={() => (draft.role = r)}>{r}</button>{/each}</div></div>
-      <div class="f"><label class="cap" for="ng">groups <span class="faint">· comma separated</span></label><input id="ng" class="field mono" bind:value={draft.groups} placeholder="media, family" /></div>
+      <div class="f"><label class="cap" for="ng">groups <span>· comma separated</span></label><input id="ng" class="field mono" bind:value={draft.groups} placeholder="media, family" /></div>
       {#if lab.sso}<label class="chk mono"><input type="checkbox" bind:checked={draft.sso} /> may also log in with {lab.ssoName || 'SSO'} (same username)</label>{/if}
       <button class="btn primary" disabled={busy || !draft.username || !draft.password}>create</button>
     </form>
   {/if}
 
   {#each shown as u (u.username)}
-    <div class="u row" class:off={u.disabled}>
-      <span class="mono role {u.disabled ? 'faint' : RC[u.role]}">{u.role}</span>
+    <div class="u row" class:disabled={u.disabled}>
+      <span class="mono role {u.disabled ? 'dim' : RC[u.role]}">{u.role}</span>
       <div class="who"><span>{u.name || u.username}</span><span class="mono dim">{u.username}{u.email ? ' · ' + u.email : ''}</span></div>
       <span class="mono flags">
         {#if u.disabled}<span class="bad" title="disabled: can't log in">■ disabled</span>{/if}
         {#if u.local}<span class="dim" title="has a local password">pw</span>{/if}
         {#if u.sso}<span class="dim" title="may log in with SSO">sso</span>{/if}
-        {#if u.local}<span class={u.totp ? 'ok' : 'faint'} title={u.totp ? `2FA on · ${u.recovery_left} recovery codes left` : 'no 2FA'}>{u.totp ? '● 2fa' : '○ 2fa'}</span>{/if}
+        {#if u.local}<span class={u.totp ? 'ok' : 'dim'} title={u.totp ? `2FA on · ${u.recovery_left} recovery codes left` : 'no 2FA'}>{u.totp ? '● 2fa' : '○ 2fa'}</span>{/if}
       </span>
       <span class="mono dim grp" title={u.groups.join(' ')}>{u.groups.join(' ')}</span>
       <span class="mono dim seen" title="last seen">{u.last_seen ? ago(u.last_seen, lab.now) : 'never'}</span>
@@ -106,7 +128,7 @@
           <button class="btn" disabled={busy || pw.length < 12} onclick={() => change(u, { password: pw }, 'password').then(() => (pw = ''))}>save password</button></div>
         {#if u.totp}
           <span class="k">2fa</span>
-          <button class="btn" disabled={busy} onclick={() => confirm(`Turn 2FA off for ${u.username}? (lost phone) They can enrol again in Settings.`) && change(u, { totp_reset: true }, '2FA reset')}>reset 2FA (lost phone)</button>
+          <button class="btn" disabled={busy} onclick={async () => await lab.confirm(`Turn 2FA off for ${u.username}? For a lost phone. They can enrol again in Settings.`, { action: 'turn 2FA off' }) && change(u, { totp_reset: true }, '2FA reset')}>reset 2FA (lost phone)</button>
         {/if}
         <span class="k">access</span>
         <div class="acts">
@@ -123,11 +145,17 @@
 </div>
 
 <style>
+  .asks { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 20px; }
+  .asks h2 { margin: 0 0 4px; font-weight: 400; }
+  .ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 0; font-size: 13px; }
+  .ask .tx { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+  .ask .field { flex: 0 1 220px; padding: 5px 9px; font-size: 12px; }
+  .note2 { margin: 4px 0 0; font-size: 12px; }
   .head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 14px 20px 4px; font-size: 11.5px; }
   .s { max-width: 220px; padding: 5px 8px; font-size: 12px; }
   .intro { padding: 6px 20px 12px; font-size: 12px; max-width: 900px; margin: 0; }
   .u { display: grid; grid-template-columns: 52px minmax(160px, 1.2fr) minmax(90px, auto) minmax(0, 1.5fr) 64px 24px auto; gap: 12px; align-items: center; padding: 9px 20px; border-top: 1px solid var(--q); }
-  .u.off .who span:first-child { color: var(--faint); }
+  .u.disabled .who span:first-child { color: var(--dim); }
   .role { font-size: 11.5px; }
   .who { display: flex; flex-direction: column; min-width: 0; }
   .who span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

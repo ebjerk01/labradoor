@@ -10,7 +10,7 @@
 #              plus a UTC timestamp when it is a pre-release (0.1.0-dev → 0.1.0-dev.20261115120000), so every build
 #              from the repository is newer than the one before
 #   modules    make-module.sh for each private module (default: every one whose files changed since its newest
-#              published package; --all: every one, e.g. after the core moved to a new Svelte minor) into
+#              published package, never published ones only when named; --all: every published one, e.g. after the core moved to a new Svelte minor) into
 #              DIST/modules (catalog.json). Version: the manifest's, or the newest published one's patch + 1 when the
 #              manifest was not bumped
 #   --install HOST   then install it there over ssh as root: `lab-admin update V --yes` (core) or
@@ -140,13 +140,17 @@ if [ "$WHAT" = core ]; then
 fi
 
 # modules
-if [ ${#IDS[@]} -eq 0 ]; then IDS=($PRIVATE); else
+NAMED=${#IDS[@]}
+if [ $NAMED -eq 0 ]; then IDS=($PRIVATE); else
   for id in "${IDS[@]}"; do case " $PRIVATE " in *" $id "*) ;; *) echo "$id is not a private module (kind \"private\")"; exit 1 ;; esac; done
 fi
 cache_pass LAB_MODULE_KEY_PASS_CMD
 DONE=()
 for id in "${IDS[@]}"; do
   read -r pv pc < <(published "$id"; echo) || true
+  if [ -z "${pv:-}" ] && [ $NAMED -eq 0 ]; then   # e.g. one that ships with the core: a first package is a decision
+    echo "$id: never published, left out (name it to publish it: publish.sh modules $id)"; continue
+  fi
   if [ -n "${pv:-}" ] && [ "$ALL" != 1 ] && ! changed_since "$id" "${pc:-}"; then
     echo "$id $pv: unchanged since it was published"; continue
   fi
@@ -162,10 +166,12 @@ echo "published: ${DONE[*]}${URL:+ → $URL/modules/catalog.json}"
 if [ -n "$HOST" ]; then
   [ -n "$URL" ] || { echo "--install needs LAB_DIST_URL (the catalog's URL as the host fetches it)"; exit 1; }
   ssh "$HOST" "lab-admin package check '$URL/modules/catalog.json' >/dev/null"   # the helper installs from checked catalogs
-  for iv in "${DONE[@]}"; do
+  FAILED=()
+  for iv in "${DONE[@]}"; do   # one the host refuses must not keep the others from being installed
     id="${iv%%:*}" v="${iv#*:}"
     # update when the host has it from a catalog, install otherwise
     ssh "$HOST" "if lab-admin package status | grep -q '^installed $id '; then lab-admin package update '$id' '$v' --yes;
-                 else lab-admin package install '$id' '$v' --catalog '$URL/modules/catalog.json' --yes; fi"
+                 else lab-admin package install '$id' '$v' --catalog '$URL/modules/catalog.json' --yes; fi" || FAILED+=("$iv")
   done
+  [ ${#FAILED[@]} -eq 0 ] || { echo "NOT installed on $HOST: ${FAILED[*]} (see above)"; exit 1; }
 fi

@@ -33,7 +33,8 @@ export default {
 
   kpis(d, ctx) {
     const up = d.ports.filter((p) => p.up).length;
-    return [{ label: d.system.name || 'hp switch', value: `${up}/${d.ports.length}`, view: 'hp1810g', status: siteStatus(probs(d, ctx)),
+    // a slow port is an alert of its own; it doesn't colour the port count
+    return [{ label: d.system.name || 'hp switch', value: `${up}/${d.ports.length}`, view: 'hp1810g', status: siteStatus(probs(d, ctx).filter((p) => !p.port || p.status === 'bad')),
       sub: `ports up · ${d.devices.length} devices` }];
   },
 

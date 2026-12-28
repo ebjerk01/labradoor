@@ -23,7 +23,7 @@
     <div class="rows mono">
       {#each Object.entries(m.byUser).sort((a, b) => b[1] - a[1]) as [who, c]}
         <div class="r"><span class="w">{who}</span><span>${c.toFixed(2)}</span>
-          {#if !who.startsWith('(')}<span class="faint">{who === ctx.me?.username ? `of $${m.myCap.toFixed(0)}` : ''}</span>{/if}</div>
+          {#if !who.startsWith('(')}<span class="dim">{who === ctx.me?.username ? `of $${m.myCap.toFixed(0)}` : ''}</span>{/if}</div>
       {/each}
       {#each Object.entries(m.byKind) as [kind, c]}<div class="r dim"><span class="w">{kind}</span><span>${c.toFixed(2)}</span></div>{/each}
     </div>
@@ -32,7 +32,7 @@
     <section class="sec">
       <div class="cap">~/per day</div>
       <div class="days">
-        {#each u.days as d}<div class="d" title="{d.day}: ${d.c.toFixed(3)} · {d.n} calls"><div class="col" style:height="{Math.max(2, (60 * d.c) / maxDay)}px"></div><span class="mono faint">{d.day.slice(8)}</span></div>{/each}
+        {#each u.days as d}<div class="d" title="{d.day}: ${d.c.toFixed(3)} · {d.n} calls"><div class="col" style:height="{Math.max(2, (60 * d.c) / maxDay)}px"></div><span class="mono dim">{d.day.slice(8)}</span></div>{/each}
       </div>
     </section>
   {/if}

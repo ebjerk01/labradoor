@@ -43,7 +43,7 @@
           {#if ['queued', 'running'].includes(t.status)}<span class="spin"></span>{:else}<Glyph status={t.alert?.status || 'warn'} />{/if}
           {#if t.object}<button class="lnk" onclick={() => ctx.open(t.object)}>{t.object}</button>{/if}
           <span>{t.alert?.title}</span>
-          <span class="faint">{t.alert?.module} · {t.status} · {ago(t.updated, ctx.now)}{t.runs > 1 ? ` · ${t.runs} runs` : ''}</span>
+          <span class="dim">{t.alert?.module} · {t.status} · {ago(t.updated, ctx.now)}{t.runs > 1 ? ` · ${t.runs} runs` : ''}</span>
         </div>
         {#if t.text}<Md text={t.text} />{/if}
         <div class="props">{#each t.proposals || [] as p (p.id)}<Proposal {p} {ctx} after={() => ctx.refresh()} />{/each}</div>
@@ -58,7 +58,7 @@
       <div class="sh"><span class="cap">~/alerts without triage</span></div>
       {#each open.slice(0, 30) as a (keyOf(a))}
         <div class="oa mono">
-          <Glyph status={a.status} /><span class="ot">{a.title}</span><span class="faint">{a.module}</span>
+          <Glyph status={a.status} /><span class="ot">{a.title}</span><span class="dim">{a.module}</span>
           <button class="btn sm" disabled={busy === keyOf(a)} onclick={() => triageNow(a)}><Icon name="search" size={11} />triage</button>
         </div>
       {/each}

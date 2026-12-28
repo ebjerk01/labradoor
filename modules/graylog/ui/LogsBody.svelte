@@ -74,8 +74,12 @@
 
   // pins: per user, in lab prefs
   const pins = $derived(ctx.prefs.get('pins', []));
-  function pin() {
-    const name = prompt('name for this search', logq.q.slice(0, 40));
+  let naming = $state(null);   // the name being typed for a new pin
+  const focus = (n) => { n.focus(); n.select(); };
+  function pin(e) {
+    e.preventDefault();
+    const name = naming.trim();
+    naming = null;
     if (!name) return;
     ctx.prefs.set('pins', [...pins.filter((p) => p.name !== name), { name, q: logq.q, range: logq.range, sources: logq.sources, stream: logq.stream }]);
   }
@@ -155,7 +159,9 @@
           <span>{short(total)} lines</span><span class="dim">· {took}ms</span>{/if}
         {#each logq.sources as s}<button class="chip on" onclick={() => toggleSrc(s)} title="remove filter">{s} ×</button>{/each}
         <span class="sp"></span>
-        <button class="lnk dim" onclick={pin} title="pin this search">pin</button>
+        {#if naming != null}<form class="pinf" onsubmit={pin}><input class="field mono" bind:value={naming} use:focus maxlength="60" aria-label="Name for this search"
+            onkeydown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); naming = null; } }} /><button class="btn sm">pin</button></form>
+        {:else}<button class="lnk dim" onclick={() => (naming = logq.q.slice(0, 40))} title="pin this search">pin</button>{/if}
         {#if webUrl(cfg, full, logq.range)}<a class="dim" href={webUrl(cfg, full, logq.range)} target="_blank" rel="noopener">open in graylog ↗</a>{/if}
       </div>
       <Spark values={hist} color="var(--sig)" height={34} area />
@@ -199,7 +205,7 @@
           {#each srcList as s (s.src)}
             <div class="src" class:on={logq.sources.includes(s.src)}>
               <button class="lnk mono" onclick={() => toggleSrc(s.src)} title="filter on {s.src}">{s.src}</button>
-              {#if s.known}<button class="lnk faint o" onclick={() => ctx.open(s.id)} title="open {s.id}" aria-label="open {s.id}">→</button>{:else}<span class="faint o" title="no lab object">?</span>{/if}
+              {#if s.known}<button class="lnk dim o" onclick={() => ctx.open(s.id)} title="open {s.id}" aria-label="open {s.id}">→</button>{:else}<span class="dim o" title="no lab object">?</span>{/if}
               <span class="mono dim n">{short(s.n1h)}</span>
             </div>
           {/each}
@@ -209,10 +215,10 @@
       <section>
         <div class="h"><span class="cap">~/pinned</span></div>
         {#each pins as p}
-          <div class="it"><button class="lnk mono" onclick={() => search(p)}>{p.name}</button><button class="lnk faint" onclick={() => unpin(p)} aria-label="unpin {p.name}">×</button></div>
-        {:else}<span class="mono faint small">pin a search to keep it here (yours only)</span>{/each}
+          <div class="it"><button class="lnk mono" onclick={() => search(p)}>{p.name}</button><button class="lnk dim" onclick={() => unpin(p)} aria-label="unpin {p.name}">×</button></div>
+        {:else}<span class="mono dim small">pin a search to keep it here (yours only)</span>{/each}
         {#each saved as v}
-          <div class="it"><button class="lnk mono" onclick={() => loadSaved(v)}>{v.title}</button>{#if cfg.web}<a class="faint" href="{cfg.web}/search/{v.id}" target="_blank" rel="noopener">↗</a>{/if}</div>
+          <div class="it"><button class="lnk mono" onclick={() => loadSaved(v)}>{v.title}</button>{#if cfg.web}<a class="dim" href="{cfg.web}/search/{v.id}" target="_blank" rel="noopener">↗</a>{/if}</div>
         {/each}
         {#each dashboards as v}
           {#if cfg.web}<div class="it"><a class="mono" href="{cfg.web}/dashboards/{v.id}" target="_blank" rel="noopener">▦ {v.title}</a></div>{/if}
@@ -236,7 +242,7 @@
           <div class="it">
             <span style:color={s.disabled ? 'var(--faint)' : 'var(--ok)'}>{s.disabled ? '○' : '●'}</span>
             <button class="lnk mono" onclick={() => search({ q: '*', range: logq.range, stream: s.id })}>{s.title}</button>
-            <span class="mono faint small r">{ruleText(s) || (s.is_default ? 'default' : '')}</span>
+            <span class="mono dim small r">{ruleText(s) || (s.is_default ? 'default' : '')}</span>
           </div>
         {/each}
       </section>
@@ -251,13 +257,13 @@
             {:else}<span class="mono small r">{sec[s.id] ? short(sec[s.id].n) : ''}</span>{/if}
           </div>
           {#if sec[s.id]?.who.length}
-            <div class="who mono faint">{sec[s.id].who.map(([k, n]) => `${k} ${n}`).join(' · ')}</div>
+            <div class="who mono dim">{sec[s.id].who.map(([k, n]) => `${k} ${n}`).join(' · ')}</div>
           {/if}
         {/each}
       </section>
 
       <section>
-        <div class="h"><span class="cap">~/events 7d</span><span class="mono faint small">{data.defs.length} definitions · {data.defs.filter((x) => x.alert).length} alerting</span></div>
+        <div class="h"><span class="cap">~/events 7d</span><span class="mono dim small">{data.defs.length} definitions · {data.defs.filter((x) => x.alert).length} alerting</span></div>
         <Lines items={data.events.slice(0, 8).map((e) => ({ p: e.alert ? '▲' : '●', s: e.alert ? 'warn' : null, c: 'var(--dim)',
           t: `${ago(ts(e.timestamp))} · ${one(defsById[e.event_definition_id]?.title || '', 30)} · ${one(e.message, 160)}` }))} empty="no events" />
       </section>
@@ -304,6 +310,8 @@
   .it .r { margin-left: auto; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 55%; }
   .it a { text-decoration: none; }
   .small { font-size: 10.5px; }
+  .pinf { display: inline-flex; gap: 4px; }
+  .pinf .field { width: 180px; padding: 3px 7px; font-size: 11px; }
   .who { font-size: 10.5px; padding-left: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ns { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
   .ns .field { padding: 5px 8px; font-size: 12px; }

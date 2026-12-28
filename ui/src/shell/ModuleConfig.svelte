@@ -85,7 +85,7 @@
       </label>
     {/each}
     {#each cfg.collections || [] as c (c.key)}
-      <CollectionEditor coll={c} api={collectionApi(m.id, c.key)} {editable} notify={(t, k) => lab.notify(t, k)} />
+      <CollectionEditor coll={c} api={collectionApi(m.id, c.key)} {editable} notify={(t, k) => lab.notify(t, k)} confirm={(q, o) => lab.confirm(q, o)} />
     {/each}
     {#if editable && cfg.fields.length}
       <div class="acts">

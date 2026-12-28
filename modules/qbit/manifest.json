@@ -2,7 +2,7 @@
   "manifest": 2,
   "id": "qbit",
   "name": "qBittorrent",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "kind": "community",
   "category": "media",
   "icon": "download",

@@ -24,5 +24,5 @@
 <style>
   .p { display: block; aspect-ratio: 2 / 3; background: var(--track); border-radius: 3px; overflow: hidden; flex: none; }
   img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .none { display: flex; height: 100%; align-items: center; justify-content: center; color: var(--faint); font-size: 11px; }
+  .none { display: flex; height: 100%; align-items: center; justify-content: center; color: var(--dim); font-size: 11px; }
 </style>

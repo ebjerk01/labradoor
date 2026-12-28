@@ -1,6 +1,7 @@
 <script>
   import { lab } from '$lab/lab.svelte.js';
   import Icon from '$lab/Icon.svelte';
+  import Pin from './Pin.svelte';
   import Glyph from '$lab/Glyph.svelte';
   import Section from '$lab/Section.svelte';
   import Lines from '$lab/Lines.svelte';
@@ -40,6 +41,7 @@
         <Glyph status={obj.status} size={13} />
         <h2>{obj.name}</h2>
         {#if obj.kind}<span class="mono kind">{obj.kind}</span>{/if}
+        <Pin id="o:{obj.id}" name={obj.name} />
         <button class="btn x" class:phone-only={!closable} aria-label="Close" onclick={() => lab.close()}><Icon name="close" size={12} /></button>
       </div>
       <span class="mono dim meta">{[obj.meta, obj.parent && `on ${obj.parent}`, obj.sources?.join(' + ')].filter(Boolean).join(' · ')}</span>
@@ -67,7 +69,7 @@
       <div class="fade">
         {#if objAlerts.length}
           <Section title="alerts" src={[...new Set(objAlerts.map((a) => a.module))].join(' ')}>
-            <Lines items={objAlerts.map((a) => ({ p: a.status === 'bad' ? '■' : '▲', s: a.status, t: `${a.title} · ${ago(a.since, lab.now)}` }))} />
+            <Lines items={objAlerts.map((a) => ({ p: a.status === 'bad' ? '■' : '▲', s: a.status, t: a.since ? `${a.title} · ${ago(a.since, lab.now)}` : a.title }))} />
           </Section>
         {/if}
         {#each facets as f (f.module)}

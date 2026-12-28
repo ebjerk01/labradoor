@@ -57,7 +57,7 @@
     } catch (e) { addErr = { error: e.message, signer: e.body?.signer }; } finally { busy = ''; }
   }
   async function removeCatalog(url) {
-    if (!confirm(`Remove the catalog ${url}? Installed modules stay installed.`)) return;
+    if (!await lab.confirm(`Remove the catalog ${url}? Installed modules stay installed.`, { action: 'remove catalog' })) return;
     try { const r = await api.post('/api/modules/catalogs', { url, remove: true }); info.catalogs = r.catalogs; results = (results || []).filter((x) => x.url !== url); }
     catch (e) { lab.notify(e.message, 'bad'); }
   }
@@ -84,7 +84,7 @@
     } catch (e) { lab.notify(`${s.id}: ${e.message}`, 'bad'); } finally { busy = ''; }
   }
   async function rollback(m) {
-    if (!confirm(`Roll ${m.id} back from ${m.version} to ${m.previous}?`)) return;
+    if (!await lab.confirm(`Roll ${m.id} back from ${m.version} to ${m.previous}?`, { action: 'roll back' })) return;
     busy = `rb:${m.id}`;
     try { const r = await api.post('/api/modules/rollback', { id: m.id }); lab.notify(`${m.id}: back to ${r.version} ✓`); await after(); }
     catch (e) { lab.notify(`${m.id}: ${e.message}`, 'bad'); } finally { busy = ''; }

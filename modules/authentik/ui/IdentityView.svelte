@@ -48,7 +48,7 @@
   <div class="bar">
     <div class="seg" role="group" aria-label="Section">
       {#each [['people', humans(data.users).length], ['groups', data.groups.length], ['apps', data.appsReady ? data.apps.length : '…'], ['access', data.appsReady ? data.apps.length : '…'], ['events', (data.log || []).length]] as [t, n]}
-        <button aria-pressed={tab === t} onclick={() => (tab = t)}>{t} <span class="faint">{n}</span></button>
+        <button aria-pressed={tab === t} onclick={() => (tab = t)}>{t} <span class="dim">{n}</span></button>
       {/each}
     </div>
     <input class="field mono s" placeholder="$ grep …" bind:value={q} aria-label="Search" />

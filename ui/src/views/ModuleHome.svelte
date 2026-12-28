@@ -4,7 +4,9 @@
   import { lab } from '$lab/lab.svelte.js';
   import Icon from '$lab/Icon.svelte';
   import Glyph from '$lab/Glyph.svelte';
-  import { ago, statusVar, RANK } from '$lab/fmt.js';
+  import AlertList from '../shell/AlertList.svelte';
+  import { statusVar, RANK } from '$lab/fmt.js';
+  import { alarm } from '../shell/severity.js';
 
   let { module: mid } = $props();
   const m = $derived(lab.active.find((x) => x.id === mid));
@@ -37,7 +39,7 @@
       <section class="kpis" aria-label="Summary">
         {#each kpis as k}
           <div class="kpi"><span class="cap">{k.label}</span>
-            <span><span class="mono v" style:color={k.status ? statusVar(k.status) : 'var(--ink)'}>{k.value}</span> <span class="mono dim s">{k.sub || ''}</span></span></div>
+            <span><span class="mono v" style:color={alarm(k.status) ? statusVar(k.status) : 'var(--ink)'}>{k.value}</span> <span class="mono dim s">{k.sub || ''}</span></span></div>
         {/each}
       </section>
     {/if}
@@ -45,14 +47,7 @@
     {#if alerts.length}
       <section>
         <div class="sh"><span class="cap">~/alerts · {alerts.length}</span></div>
-        {#each alerts as a (a.key)}
-          <div class="al row">
-            <Glyph status={a.status} />
-            <button class="lnk" onclick={() => a.object && lab.open(a.object)} disabled={!a.object}>{a.title}</button>
-            <span class="mono dim d">{a.detail || ''}</span>
-            <span class="mono dim">{ago(a.since, lab.now)} ago</span>
-          </div>
-        {/each}
+        <AlertList {alerts} source={false} />
       </section>
     {/if}
 
@@ -111,10 +106,6 @@
   .s { font-size: 12px; }
   .sh { display: flex; align-items: center; gap: 12px; padding: 12px 20px 8px; }
   .f { max-width: 240px; padding: 5px 9px; font-size: 12px; }
-  .al { display: grid; grid-template-columns: 14px minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 10px; padding: 6px 20px; align-items: baseline; font-size: 13px; border-top: 1px solid var(--q); }
-  .al .lnk { overflow-wrap: anywhere; }
-  .al .lnk:disabled { cursor: default; color: var(--ink); }
-  .d { font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; padding: 14px 20px; align-items: start; }
   .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; overflow: hidden; }
   .tb { display: flex; flex-direction: column; min-height: 0; overflow: auto; }
@@ -126,5 +117,5 @@
   .nm { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .grid > .mono { font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pad { padding: 14px 20px; font-size: 12px; }
-  @media (max-width: 900px) { .tile { grid-column: span 12 !important; } .al { grid-template-columns: 14px minmax(0, 1fr) auto; } .al .d { display: none; } }
+  @media (max-width: 900px) { .tile { grid-column: span 12 !important; } }
 </style>

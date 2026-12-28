@@ -15,7 +15,7 @@
 </script>
 
 <div class="seg" role="group" aria-label="Report kind">
-  {#each KINDS as k (k.id)}<button aria-pressed={kind === k.id} onclick={() => pick(k.id)}>{k.label} <span class="faint">{reportCount(data, k.id)}</span></button>{/each}
+  {#each KINDS as k (k.id)}<button aria-pressed={kind === k.id} onclick={() => pick(k.id)}>{k.label} <span class="dim">{reportCount(data, k.id)}</span></button>{/each}
 </div>
 <Lazy of={list} empty="no reports">
   {#snippet children(r)}

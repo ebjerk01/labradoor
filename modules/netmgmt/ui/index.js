@@ -22,7 +22,7 @@ export default {
   kpis(d) {
     if (!d.rows.length) return [];
     const bad = d.rows.filter((r) => r.status === 'error').length;
-    return [{ label: 'network devices', value: `${d.rows.length - bad}/${d.rows.length}`, view: 'netmgmt', sub: 'reachable',
+    return [{ label: 'network devices', value: `${d.rows.length - bad}/${d.rows.length}`, view: 'netmgmt', sub: 'reachable', rank: 2,
       status: siteStatus(problems(d.rows)) }];
   },
 

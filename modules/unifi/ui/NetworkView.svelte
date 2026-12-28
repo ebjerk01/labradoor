@@ -61,9 +61,13 @@
     if (!Object.keys(b).length) { edit = null; return; }
     if (await act(ctx, { method: 'PUT', path: `/api/reservations/${c.mac}`, body: b, label: `change reservation of ${label(c)}` })) edit = null;
   }
-  async function rename(c) {
-    const n = prompt(`Name for ${c.mac}`, c.name || c.hostname || '');
-    if (n != null && n.trim() !== (c.name || '')) await act(ctx, { method: 'PUT', path: `/api/clients/${c.mac}/name`, body: { name: n.trim() }, label: `rename ${c.mac}` });
+  let ren = $state(null);   // the client being renamed {mac, name}
+  const focus = (n) => { n.focus(); n.select(); };
+  async function rename(e, c) {
+    e.preventDefault();
+    const n = ren.name;
+    ren = null;
+    if (n.trim() !== (c.name || '')) await act(ctx, { method: 'PUT', path: `/api/clients/${c.mac}/name`, body: { name: n.trim() }, label: `rename ${c.mac}` });
   }
   function startPf() {
     pf = pf ? null : { name: '', proto: 'tcp', dstPort: '', fwdPort: '', fwdIp: '' };
@@ -122,12 +126,13 @@
 </script>
 
 {#snippet nameCell(c)}
-  <button class="lnk" onclick={(e) => { e.stopPropagation(); ctx.open(`client:${c.mac}`); }}>{label(c)}</button>{#if c.hostname && c.name && c.hostname !== c.name}<span class="mono dim hn">{c.hostname}</span>{/if}{#if c.blocked} <span class="bad">blocked</span>{/if}
+  {#if ren?.mac === c.mac}<form class="ren" onsubmit={(e) => rename(e, c)}><input class="field" bind:value={ren.name} use:focus aria-label="Name for {c.mac}"
+      onkeydown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); ren = null; } }} /><button class="btn sm">save</button></form>{:else}<button class="lnk" onclick={(e) => { e.stopPropagation(); ctx.open(`client:${c.mac}`); }}>{label(c)}</button>{/if}{#if c.hostname && c.name && c.hostname !== c.name}<span class="mono dim hn">{c.hostname}</span>{/if}{#if c.blocked} <span class="bad">blocked</span>{/if}
 {/snippet}
 {#snippet ipCell(c)}{c.ip || '–'}{#if c.reserved}<span class="sig" title="reserved {c.fixedIp}"> ◆{c.fixedIp !== c.ip ? ' ' + c.fixedIp : ''}</span>{/if}{/snippet}
 {#snippet clientActs(c)}
   <span class="acts">
-    {#if ctx.can('PUT', '/api/clients/x/name') !== 'no'}<button class="btn sm" onclick={() => rename(c)} title="rename {label(c)}">rename</button>{/if}
+    {#if ctx.can('PUT', '/api/clients/x/name') !== 'no'}<button class="btn sm" onclick={() => (ren = { mac: c.mac, name: c.name || c.hostname || '' })} title="rename {label(c)}">rename</button>{/if}
     {#if !c.reserved && c.ip && c.online}<ActionButton {ctx} path="/api/reservations" body={{ mac: c.mac, ip: c.ip }} label={`reserve ${c.ip}`} small>reserve ip</ActionButton>{/if}
     {#if c.blocked}
       <ActionButton {ctx} path={`/api/clients/${c.mac}/unblock`} label={`unblock ${label(c)}`} small>unblock</ActionButton>
@@ -169,7 +174,7 @@
   <div class="bar">
     <div class="seg" role="group" aria-label="Section">
       {#each [['clients', data.clients.filter((c) => c.online).length], ['reservations', data.clients.filter((c) => c.reserved).length], ['networks', lans.length], ['devices', data.devices.length], ['forwards', null], ['dns', null]] as [t, n]}
-        <button aria-pressed={tab === t} onclick={() => (tab = t)}>{t === 'forwards' ? 'port forwards' : t === 'dns' ? 'local dns' : t}{#if n != null} <span class="faint">{n}</span>{/if}</button>
+        <button aria-pressed={tab === t} onclick={() => (tab = t)}>{t === 'forwards' ? 'port forwards' : t === 'dns' ? 'local dns' : t}{#if n != null} <span class="dim">{n}</span>{/if}</button>
       {/each}
     </div>
     {#if tab === 'clients' || tab === 'reservations'}
@@ -245,6 +250,8 @@
 {/if}
 
 <style>
+  .ren { display: inline-flex; gap: 4px; }
+  .ren .field { width: 150px; padding: 3px 7px; font-size: 12px; }
   .pad { padding: 16px 20px; }
   .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--line); }
   .s { max-width: 200px; padding: 6px 10px; font-size: 12px; }

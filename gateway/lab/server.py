@@ -16,7 +16,9 @@ from concurrent.futures import ThreadPoolExecutor
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from . import auth, config, notify, redact
+from . import access, auth, config, notify, redact
+from .access import AccessRoutes
+from .alerts import AlertRoutes, Alerts
 from .delegate import ACT_HEADER, ACT_TTL, ACT_VERSION, HEADER as DELEGATION_HEADER, Delegation, lower_role, session_hash
 from .health import Health, probe
 from .events import Events
@@ -25,6 +27,7 @@ from .connectors import CALL_PREFIX as CONNECTOR_CALL_PREFIX, CONFIG_PATH as CON
     SCRAPE_USER, Connectors, call_scope
 from . import oidc as oidc_mod
 from .oidc import MESSAGES as OIDC_MESSAGES, OIDC, OIDCError
+from .push import Push, PushRoutes
 from .proxy import BackendError, Keys, forward as _backend_forward
 from .registry import Registry, check_value, protect_routes, ManifestError
 from .secretbox import SecretBox
@@ -69,7 +72,7 @@ _UNSET = object()
 PROXY_SECRET_HEADER = "X-Lab-Proxy-Secret"
 DEMO_ROLES = ("owner", "admin", "guest")
 DEMO_ROLE_COOKIE = "lab_demo_role"
-DEMO_WRITES = re.compile(r"^/api/(m/.*|prefs|approvals(/\d+/(approve|deny|cancel))?|settings/module)$")
+DEMO_WRITES = re.compile(r"^/api/(m/.*|prefs|approvals(/\d+/(approve|deny|cancel))?|settings/module|alerts/(report|act)|access(/\d+)?)$")
 
 
 def forward(*args, **kw):
@@ -134,6 +137,8 @@ class App:
         self.registry.sandbox_all = config.SANDBOX_ALL
         self.events = Events(session_alive=self.store.session_alive, user_lookup=self.store.user)
         self.cache = ProxyCache()
+        self.alerts = Alerts(self.store)
+        self.push = Push(self.store, config.PUSH_KEY)
         self.box = SecretBox.from_file(config.MASTER_KEY)  # None until install.sh made /etc/lab/master.key
         self._cfg_lock = threading.Lock()
         self._cfg = {}
@@ -283,7 +288,7 @@ def sso_name_problem(store, name):
     return None
 
 
-class Handler(LoginRoutes, UpdateRoutes, ModuleStoreRoutes, BaseHTTPRequestHandler):
+class Handler(LoginRoutes, UpdateRoutes, ModuleStoreRoutes, AlertRoutes, AccessRoutes, PushRoutes, BaseHTTPRequestHandler):
     server_version = "lab"
     sys_version = ""
     # HTTP/1.0 = one request per connection. With 1.1 keep-alive every idle upstream connection from the proxy held a
@@ -421,9 +426,9 @@ class Handler(LoginRoutes, UpdateRoutes, ModuleStoreRoutes, BaseHTTPRequestHandl
                 REAPER.done(self.connection)
         return self.rfile.read(n)
 
-    def _body(self):
+    def _body(self, limit=SMALL_BODY):
         try:
-            data = json.loads(self._raw_body() or b"{}")
+            data = json.loads(self._raw_body(limit) or b"{}")
         except (ValueError, RecursionError):
             raise HTTPError(400, "invalid JSON") from None
         if not isinstance(data, dict):
@@ -571,6 +576,15 @@ class Handler(LoginRoutes, UpdateRoutes, ModuleStoreRoutes, BaseHTTPRequestHandl
         r = self._modstore_get(path)
         if r is not NOT_MINE:
             return r
+        r = self._alerts_get(path, q)
+        if r is not NOT_MINE:
+            return r
+        r = self._access_get(path)
+        if r is not NOT_MINE:
+            return r
+        r = self._push_get(path, q)
+        if r is not NOT_MINE:
+            return r
 
         u = self._need()
         if path == "/api/registry":
@@ -580,7 +594,8 @@ class Handler(LoginRoutes, UpdateRoutes, ModuleStoreRoutes, BaseHTTPRequestHandl
             return self._json(200, {"user": _public_user(u), "modules": a.registry.visible(u),
                                     "health": {k: v for k, v in a.health.state.items()
                                                if a.registry.get(k) and a.registry.can_use(a.registry.get(k), u)},
-                                    "approvalsPending": pending, "errors": a.registry.errors if u["role"] != "guest" else {},
+                                    "approvalsPending": pending, "accessPending": access.pending(a.store) if u["role"] != "guest" else 0,
+                                    "errors": a.registry.errors if u["role"] != "guest" else {},
                                     "serverTime": time.time()})
         if path == "/api/health":
             return self._json(200, {"modules": {k: v for k, v in a.health.state.items()
@@ -706,6 +721,15 @@ class Handler(LoginRoutes, UpdateRoutes, ModuleStoreRoutes, BaseHTTPRequestHandl
         if r is not NOT_MINE:
             return r
         r = self._modstore_post(path)
+        if r is not NOT_MINE:
+            return r
+        r = self._alerts_post(path)
+        if r is not NOT_MINE:
+            return r
+        r = self._access_post(path)
+        if r is not NOT_MINE:
+            return r
+        r = self._push_post(path)
         if r is not NOT_MINE:
             return r
         u = self._need()
@@ -1084,6 +1108,7 @@ class Handler(LoginRoutes, UpdateRoutes, ModuleStoreRoutes, BaseHTTPRequestHandl
                                   str(data.get("reason") or ""), config.APPROVAL_HOURS)
         a.store.audit(u, "approval-asked", mod["id"], f"{method} {path}", ap["id"], ap["label"])
         a.approvals_changed()
+        a.push.approval_asked()
         notify.send(f"[lab] {u['username']} asks: {ap['label']}",
                     f"{u.get('name') or u['username']} asks for a one-time approval on {config.BRAND} ({config.PUBLIC_URL}):\n\n"
                     f"  {ap['label']}\n  route: {route.get('label') or '-'}\n"
@@ -1349,6 +1374,14 @@ class Handler(LoginRoutes, UpdateRoutes, ModuleStoreRoutes, BaseHTTPRequestHandl
 
     # --- static UI -------------------------------------------------------------------------------------------
     def _static(self, path):
+        if path == "/manifest.webmanifest":   # what a phone needs to put the app on its home screen, with this site's name
+            return self._send(200, json.dumps({
+                "name": config.BRAND, "short_name": config.BRAND[:12], "id": "/", "start_url": "/", "scope": "/", "display": "standalone",
+                "background_color": "#0F0E14", "theme_color": "#0F0E14",
+                "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
+                          {"src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}],
+                "shortcuts": [{"name": "Approvals", "url": "/?approvals=1"}, {"name": "Wall", "url": "/#/wall"}],
+            }).encode(), "application/manifest+json", {"Cache-Control": "no-cache"})
         root = os.path.realpath(config.STATIC_DIR)
         rel = path.lstrip("/") or "index.html"
         full = os.path.realpath(os.path.join(root, rel))
@@ -1510,6 +1543,9 @@ REAPER = Reaper()
 
 
 class PooledHTTPServer(ThreadingHTTPServer):
+    # the kernel's queue of connections not accepted yet. Python's default is 5: a page that loads 100 things at once lost
+    # most of its connections and waited for the client's TCP retries (1, 3, 7 s): the first load took 10 s
+    request_queue_size = 256
     daemon_threads = True
 
     def __init__(self, addr, handler, app, workers=64):
@@ -1553,6 +1589,8 @@ def serve():
         while True:
             try:
                 app.store.prune()
+                app.alerts.prune()
+                access.prune(app.store)
             except Exception:  # noqa: BLE001
                 log.exception("prune failed")
             time.sleep(3600)

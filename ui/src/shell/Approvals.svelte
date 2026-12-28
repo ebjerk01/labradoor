@@ -2,6 +2,7 @@
   import { lab } from '$lab/lab.svelte.js';
   import Icon from '$lab/Icon.svelte';
   import { ago } from '$lab/fmt.js';
+  import { trap } from './trap.js';
   const ST = { pending: 'sig', done: 'ok', denied: 'bad', failed: 'bad', expired: 'faint', cancelled: 'faint', invalid: 'faint', running: 'sig' };
   // admins: their own requests (past ones too) by default, everyone's on "all" (results stay owner-only)
   let who = $state('mine');
@@ -9,7 +10,7 @@
 </script>
 
 {#if lab.drawer === 'approvals'}
-  <div class="drawer" role="dialog" aria-label="Approvals">
+  <div class="drawer" role="dialog" aria-modal="true" aria-label="Approvals" use:trap>
     <div class="h"><span class="cap">~/approvals</span><button class="btn" aria-label="Close" onclick={() => (lab.drawer = null)}><Icon name="close" size={12} /></button></div>
     {#if lab.role === 'owner'}
       <p class="mono dim intro">admins ask for one-time approval of owner-only actions</p>

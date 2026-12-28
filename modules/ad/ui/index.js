@@ -55,15 +55,15 @@ export default {
       if (u.locked) {
         out.push({ key: `ad:locked:${u.sam}`, status: 'bad', title: `AD account ${u.sam} is locked out`,
           detail: `${u.badPwdCount || 0} bad passwords${u.badPasswordTime ? ', last ' + ago(u.badPasswordTime, ctx.now) + ' ago' : ''} · unlock in its panel`,
-          since: u.lockoutTime, object: `aduser:${u.sam}` });
+          since: u.lockoutTime, object: `aduser:${u.sam}`, tile: 'locked' });
       }
       if (u.mustChange) continue; // a fresh/reset account waiting for its first logon is not "expiring"
       const left = pwLeft(u);
       if (left == null) continue;
       if (left <= 0) out.push({ key: `ad:pwexpired:${u.sam}`, status: 'warn', title: `AD password of ${u.sam} has expired`,
-        detail: `expired ${ago(u.pwdExpires, ctx.now)} ago${u.service ? ' — a service account: whatever binds with it now fails' : ''}`, since: u.pwdExpires, object: `aduser:${u.sam}` });
+        detail: `expired ${ago(u.pwdExpires, ctx.now)} ago${u.service ? ' — a service account: whatever binds with it now fails' : ''}`, since: u.pwdExpires, object: `aduser:${u.sam}`, tile: 'expiring' });
       else if (left < days * DAY) out.push({ key: `ad:pwexpiry:${u.sam}`, status: 'warn', title: `AD password of ${u.sam} expires in ${day(left)}`,
-        detail: `set ${u.pwdLastSet ? ago(u.pwdLastSet, ctx.now) + ' ago' : '–'} · the user changes it (Authentik writes it back) or reset it here`, since: null, object: `aduser:${u.sam}` });
+        detail: `set ${u.pwdLastSet ? ago(u.pwdLastSet, ctx.now) + ' ago' : '–'} · the user changes it (Authentik writes it back) or reset it here`, since: u.pwdExpires ? u.pwdExpires - days * DAY : null, object: `aduser:${u.sam}`, tile: 'expiring' });
     }
     return out;
   },

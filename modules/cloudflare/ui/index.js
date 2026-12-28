@@ -19,7 +19,7 @@ export default {
 
   alerts(d) {
     return staleA(d.records).map((r) => ({ key: `cloudflare:stale:${r.name}`, status: 'warn', title: `${r.name} A ${r.content} ≠ apex`,
-      detail: 'explicit A record differs from the zone apex: add it to your dynamic-DNS updater or make it a CNAME → apex', object: r.name }));
+      detail: 'explicit A record differs from the zone apex: add it to your dynamic-DNS updater or make it a CNAME → apex', object: r.name, view: 'edge' }));
   },
 
   kpis(d) {

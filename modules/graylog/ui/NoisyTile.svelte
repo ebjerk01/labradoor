@@ -10,7 +10,7 @@
 <div class="rows">
   {#each top as s (s.src)}
     <button class="r lnk" onclick={() => open(s)} title={s.known ? `open ${s.id}` : `search ${s.src}`}>
-      <span class="mono nm">{s.src}{#if !s.known}<span class="faint"> ?</span>{/if}</span>
+      <span class="mono nm">{s.src}{#if !s.known}<span class="dim"> ?</span>{/if}</span>
       <Bar value={(100 * s.n1h) / max} color="var(--sig2)" />
       <span class="mono n">{short(s.n1h)}</span>
     </button>

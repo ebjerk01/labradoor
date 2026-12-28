@@ -5,6 +5,7 @@
   import Glyph from '$lab/Glyph.svelte';
   import Icon from '$lab/Icon.svelte';
   import { itemAction, rankPalette } from '$lab/palette.js';
+  import { trap } from './trap.js';
 
   let q = $state('');
   let i = $state(0);
@@ -35,9 +36,11 @@
     { label: 'refresh now', keys: 'reload sync', run: () => lab.refresh() },
     ...(lab.role !== 'guest' ? [{ label: 'approvals', sub: lab.role === 'owner' ? 'decide requests' : 'your requests',
       keys: 'approve approval deny request ask owner', run: () => { lab.drawer = 'approvals'; lab.loadApprovals(); } }] : []),
+    { label: 'help: keys and signs', sub: '?', keys: 'help shortcuts keyboard legend what', run: () => { lab.help = true; } },
     { label: 'log out', keys: 'logout sign out', run: () => lab.logout() },
   ]);
-  const views = $derived([...lab.nav.top, ...lab.nav.entries, ...lab.nav.bottom]);
+  const views = $derived([...lab.nav.top, ...lab.nav.entries, ...lab.nav.bottom,
+    ...lab.nav.tabs.slice(1).map((t) => ({ id: `settings-${t.id}`, label: `Settings · ${t.label}`, category: 'lab' }))]);
   const items = $derived(lab.palette ? rankPalette({
     q, views, objects: [...lab.objects.values()], search, lookups: found, commands, catOf, actionsFor: (o) => lab.actions(o),
   }) : []);
@@ -64,9 +67,9 @@
 
 {#if lab.palette}
   <div class="shade" role="presentation" onclick={() => (lab.palette = false)}></div>
-  <div class="pal" role="dialog" aria-label="Jump to or run">
+  <div class="pal" role="dialog" aria-modal="true" aria-label="Jump to or run" use:trap>
     <div class="in"><span class="mono sig">$</span>
-      <input bind:this={input} bind:value={q} onkeydown={key} oninput={() => (i = 0)} spellcheck="false"
+      <input data-first bind:this={input} bind:value={q} onkeydown={key} oninput={() => (i = 0)} spellcheck="false"
         placeholder="name, view — or a task: restart …, console …, new record" aria-label="Search or run" />
     </div>
     <ul bind:this={list}>
@@ -74,7 +77,7 @@
         <li><button class:on={n === i} onmouseenter={() => (i = n)} onclick={() => pick(it)}>
           {#if it.kind === 'task'}<Icon name={it.verdict === 'ask' ? 'lock' : it.pick.action.icon || 'play'} size={13} />
           {:else if it.status}<Glyph status={it.status} />
-          {:else}<span class="mono faint k">{KIND[it.kind] || '›'}</span>{/if}
+          {:else}<span class="mono dim k">{KIND[it.kind] || '›'}</span>{/if}
           <span class="l">{it.label}</span>
           {#each it.badges.slice(0, 4) as b}<span class="mono badge">{b.label}</span>{/each}
           {#if it.kind === 'task'}<span class="mono vd" class:ask={it.verdict === 'ask'}>{it.verdict === 'ask' ? 'ask owner' : 'yes'}</span>{/if}

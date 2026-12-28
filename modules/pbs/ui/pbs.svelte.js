@@ -1,5 +1,5 @@
 // pbs — shared helpers: datastore paths, task watching, guest <-> backup group, job/usage status.
-import { watch, forget } from '$lab/sdk.js';
+import { ago, watch, forget } from '$lab/sdk.js';
 
 export const STALE_S = 36 * 3600;
 export const DAY = 86400;
@@ -24,6 +24,19 @@ export function groupObject(type, id, ctx) {
   const kind = `${type === 'ct' ? 'CT' : 'VM'} ${id}`;
   for (const o of ctx.objects().values()) if (o.kind === kind) return o.id;
   return null;
+}
+
+// The overview's backup column for guests nobody else reports a backup for (a monitoring module may know the schedules, so its
+// age wins): [{id, backup, backupStale}], merged into Proxmox' guest objects. A stopped guest's backup never gets stale.
+export function guestAges(d, ctx) {
+  const known = new Set((ctx.peer('drift')?.overview?.guests || []).filter((g) => g.backupTracked).map((g) => g.name));
+  const last = new Map((d.groups || []).map((g) => [`${g['backup-type']}/${g['backup-id']}`, g['last-backup']]));
+  const out = [];
+  for (const g of ctx.peer('proxmox')?.resources || []) {
+    const at = !known.has(g.name) && !g.template && last.get(`${g.type === 'lxc' ? 'ct' : g.type === 'qemu' ? 'vm' : ''}/${g.vmid}`);
+    if (at) out.push({ id: g.name, backup: ago(at, d.at), backupStale: g.status === 'running' && d.at - at > STALE_S });
+  }
+  return out;
 }
 
 export const snapQuery = (s) => ({ 'backup-type': s['backup-type'], 'backup-id': s['backup-id'], 'backup-time': s['backup-time'] });

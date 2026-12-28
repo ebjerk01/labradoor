@@ -2,7 +2,7 @@
   "manifest": 2,
   "id": "guacamole",
   "name": "Guacamole",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "kind": "community",
   "category": "infrastructure",
   "icon": "shell",

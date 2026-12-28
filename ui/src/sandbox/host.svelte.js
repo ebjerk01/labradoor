@@ -180,7 +180,7 @@ export class Host {
       }
       case 'confirm':
         this.#gesture('a question');
-        return globalThis.confirm(`${this.name}: ${clip(a.text, 300)}`);
+        return c.confirm(clip(a.text, 300), { from: this.name, action: clip(a.action, 60) || 'continue' });
       case 'notify': {
         const now = Date.now();
         this.#notes = this.#notes.filter((t) => now - t < 10000);
@@ -218,7 +218,7 @@ export class Host {
       }
       case 'key':
         if (a.key === 'k') window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }));
-        else if (a.key === 'Escape') window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+        else if (a.key === 'Escape' || a.key === '?') window.dispatchEvent(new KeyboardEvent('keydown', { key: a.key }));
         return;
       case 'save': {
         // a file for the viewer (ctx.save): checked name/type/size, offered by the shell. Right after a click or key in
@@ -226,7 +226,7 @@ export class Host {
         // shell asks first, naming the module, the file and its size
         this.#saves();
         const f = checkSave(a);
-        if (!activated() && (this.#asks(), !globalThis.confirm(`${this.name} wants to save a file: "${f.name}" (${size(f.blob.size)}). Save it?`))) {
+        if (!activated() && (this.#asks(), !await c.confirm(`Save the file "${f.name}" (${size(f.blob.size)})?`, { from: this.name, action: 'save' }))) {
           throw new Refused('not saved');
         }
         download(f.blob, f.name, f.type);

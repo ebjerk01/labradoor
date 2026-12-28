@@ -63,6 +63,15 @@ assert.ok(guest.byId.has(homeId('monitor')));
 assert.equal(guest.byId.get('req-discover').label, 'Requests');  // its only remaining view → module name
 assert.deepEqual(allowedViews([{ id: 'a' }, { id: 'b', min: 'admin' }, { id: 'c', min: 'owner' }], 'admin').map((v) => v.id), ['a', 'b']);
 
+// the Settings tabs: each role gets its own, and their addresses all open Settings
+assert.deepEqual(owner.tabs.map((t) => t.id), ['you', 'modules', 'catalogs', 'login', 'updates']);
+assert.deepEqual(admin.tabs.map((t) => t.id), ['you', 'modules', 'login']);
+assert.deepEqual(guest.tabs.map((t) => t.id), ['you']);
+assert.equal(owner.resolve('settings-modules'), 'settings');
+assert.equal(owner.tab('settings-modules'), 'modules');
+assert.equal(admin.tab('settings-updates'), undefined);
+assert.equal(owner.tab('settings'), undefined);
+
 // the $ grep box
 const f = filterNav(owner.groups, 'jobs');
 assert.deepEqual(f.flatMap((g) => g.modules.flatMap((m) => m.entries.map((e) => e.id))), ['deploy-jobs', 'fleet-jobs']);

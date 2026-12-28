@@ -3,6 +3,7 @@
   // Phone: ONE row — brand · view switch (icons) · live dot · approvals · search · ☰ (the rail opens as a drawer).
   import { lab } from '$lab/lab.svelte.js';
   import Icon from '$lab/Icon.svelte';
+  import Pin from './Pin.svelte';
   import { ago } from '$lab/fmt.js';
   const sel = $derived(lab.panelOpen && lab.sel ? lab.objects.get(lab.sel) : null);
   const LENSES = ['status', 'ram', 'updates', 'backup'];
@@ -21,7 +22,9 @@
   <span class="brand mono" aria-hidden="true"><span class="word">{lab.brand}</span><span class="sig word">/</span></span>
   <nav class="mono path" aria-label="Path">
     <span class="dim">~</span><span class="faint">/</span>{#if entry?.module}<span class="dim">{entry.module}</span><span class="faint">/</span>{/if}<span class="sig">{(entry?.home ? 'home' : entry?.short || lab.view).toLowerCase()}</span>
+    {#if lab.view === 'settings' && lab.tab !== 'you'}<span class="faint">/</span><span class="sig">{lab.tab}</span>{/if}
     {#if sel}<span class="faint">/</span><span class="obj">{sel.name}</span>{/if}
+    {#if entry && !entry.core}<Pin id="v:{entry.id}" name={entry.label} />{/if}
   </nav>
   {#if switchable.length > 1}
     <div class="seg views" role="group" aria-label="View">
@@ -47,7 +50,7 @@
     </button>
   {/if}
   <button class="jump" onclick={() => (lab.palette = true)} aria-label="Search and run (Ctrl K)">
-    <Icon name="search" size={15} /><span class="ph">$ jump · restart · new…</span><kbd class="mono">Ctrl K</kbd>
+    <Icon name="search" size={15} /><span class="ph">{lab.role === 'guest' ? '$ jump to…' : '$ jump · restart · new…'}</span><kbd class="mono">Ctrl K</kbd>
   </button>
   <button class="btn burger" aria-label="Menu" aria-expanded={lab.drawer === 'menu'} onclick={() => (lab.drawer = lab.drawer === 'menu' ? null : 'menu')}>☰</button>
 </header>

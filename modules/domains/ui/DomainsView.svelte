@@ -38,7 +38,7 @@
   {#if r.access.length}<span class="chip sig" title={r.access.map((a) => `${a.path || '/'}: ${a.policies.join(', ')}`).join('\n')}>access{r.access.length > 1 ? ` ×${r.access.length}` : ''}</span>{/if}
 {/snippet}
 {#snippet npmCol(r)}
-  {#if r.npm}<span class:dim={!r.npm.enabled} class:bad={r.npm.online === false}>#{r.npm.id}</span>{#if r.npm.originLock}<span class="chip sig" title="origin lock: only the CDN may connect">cf-only</span>{/if}{#if r.npm.accessLists.length}<span class="chip">acl</span>{/if}{:else}<span class="faint">–</span>{/if}
+  {#if r.npm}<span class:dim={!r.npm.enabled} class:bad={r.npm.online === false}>#{r.npm.id}</span>{#if r.npm.originLock}<span class="chip sig" title="origin lock: only the CDN may connect">cf-only</span>{/if}{#if r.npm.accessLists.length}<span class="chip">acl</span>{/if}{:else}<span class="dim">–</span>{/if}
 {/snippet}
 {#snippet backendCol(r)}
   {#if r.npm}
@@ -48,17 +48,17 @@
   {/if}
 {/snippet}
 {#snippet checksCol(r)}
-  {#if r.checks.total}<span class:ok={r.checks.passing === r.checks.total} class:warn={r.checks.passing && r.checks.passing < r.checks.total} class:bad={!r.checks.passing}>{r.checks.passing}/{r.checks.total}</span>{:else}<span class="faint">none</span>{/if}
+  {#if r.checks.total}<span class:ok={r.checks.passing === r.checks.total} class:warn={r.checks.passing && r.checks.passing < r.checks.total} class:bad={!r.checks.passing}>{r.checks.passing}/{r.checks.total}</span>{:else}<span class="dim">none</span>{/if}
 {/snippet}
 {#snippet certCol(r)}<span class:warn={certLevel(r.cert?.days) === 'warn'} class:bad={certLevel(r.cert?.days) === 'bad'} class:faint={!r.cert}>{r.cert ? dayTxt(r.cert.days) : r.npm ? 'none' : ''}</span>{/snippet}
 {#snippet notesCol(r)}
-  <span class="rs">{#if r.dead || r.dnsOnly}<span class="chip warn">{r.dead ? 'dead?' : 'dns only'}</span>{/if}<span class="dim">{r.reasons.filter((x) => !x.startsWith('DEAD')).join(' · ')}</span>{#if r.refs.length}<span class="faint" title={r.refs.join('\n')}> · ref {r.refs.slice(0, 2).join(', ')}{r.refs.length > 2 ? ` +${r.refs.length - 2}` : ''}</span>{/if}</span>
+  <span class="rs">{#if r.dead || r.dnsOnly}<span class="chip warn">{r.dead ? 'dead?' : 'dns only'}</span>{/if}<span class="dim">{r.reasons.filter((x) => !x.startsWith('DEAD')).join(' · ')}</span>{#if r.refs.length}<span class="dim" title={r.refs.join('\n')}> · ref {r.refs.slice(0, 2).join(', ')}{r.refs.length > 2 ? ` +${r.refs.length - 2}` : ''}</span>{/if}</span>
 {/snippet}
 
 <div class="dv fade">
   <div class="bar">
     <div class="seg" role="group" aria-label="Filter">
-      {#each FILTERS as [f, fn]}<button aria-pressed={filter === f} onclick={() => (filter = f)}>{f} <span class="faint">{all.filter(fn).length}</span></button>{/each}
+      {#each FILTERS as [f, fn]}<button aria-pressed={filter === f} onclick={() => (filter = f)}>{f} <span class="dim">{all.filter(fn).length}</span></button>{/each}
     </div>
     <input class="field mono s" placeholder="$ grep …" bind:value={q} aria-label="Search hostnames" />
     <span class="note mono dim">{missing.length ? `waiting for ${missing.join(', ')} · ` : ''}cleanup = backend silent + no passing check + nothing references it · read-only</span>

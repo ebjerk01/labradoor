@@ -47,7 +47,7 @@ first match wins, and `query` (optional) must match too. Strings like `"$now-300
 `"$iso-300"` and `"$date+86400"` become times relative to now, so the sample lab always looks current.
 `demo/topology.json` is the map's outer part. A module that only reads others (the `arr` media hub) needs a fixture
 too, with no answers (`{"config": {}, "settings": {}, "answers": []}`): without one it is off. Answers don't vary by
-role (a guest gets the same sample answer as the owner), and counters don't move (rates computed from them stay 0).
+role (a guest gets the same sample answer as the owner; `"settings": {"_groups": ["demo"]}` lets the demo guest use the module), and counters don't move (rates computed from them stay 0).
 
 Sample data must be **obviously fictional**: names under `example.com` (or `.example`, `.test`), addresses from
 RFC 5737 (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`) and RFC 3849 (`2001:db8::/32`), MACs from RFC 7042

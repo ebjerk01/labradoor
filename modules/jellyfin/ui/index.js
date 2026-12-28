@@ -89,7 +89,7 @@ export default {
     const playing = d.sessions.filter((s) => s.playing);
     const tc = playing.filter((s) => s.method === 'Transcode').length;
     return [
-      { label: 'jellyfin streams', value: String(playing.length), sub: tc ? `${tc} transcoding` : 'all direct', status: tc ? 'warn' : null, open: 'jellyfin' },
+      { label: 'jellyfin streams', value: String(playing.length), sub: tc ? `${tc} transcoding` : 'all direct', rank: 2, open: 'jellyfin' },
       { label: 'jellyfin library', value: String(d.counts.MovieCount ?? '–'), sub: `movies · ${d.counts.SeriesCount ?? '–'} series · ${d.counts.EpisodeCount ?? '–'} ep`, open: 'jellyfin' },
     ];
   },

@@ -8,7 +8,7 @@ import ServiceFacet from './ServiceFacet.svelte';
 import GuestBackups from './GuestBackups.svelte';
 import BackupsView from './BackupsView.svelte';
 import PbsTile from './PbsTile.svelte';
-import { DAY, storeOf, dsOf, jobOk, jobsOf, usageLevel, fullSoon, pbsStatus, growthPerDay, taskOk, hostOf } from './pbs.svelte.js';
+import { DAY, storeOf, dsOf, jobOk, jobsOf, usageLevel, fullSoon, pbsStatus, growthPerDay, taskOk, hostOf, guestAges } from './pbs.svelte.js';
 
 export default {
   id: 'pbs',
@@ -43,15 +43,15 @@ export default {
     const h = hostOf(d);
     const u = h?.total ? h.used / h.total : 0;
     return [{ id: 'pbs', type: 'service', name: 'pbs', kind: 'backup server', parent: ctx.settings?.host_object || undefined, status: pbsStatus(d),
-      meta: h ? `${d.store} ${Math.round(u * 100)}% · ${d.groups.length} guests · ${bytes(h.avail, 0)} free` : `${d.store} missing` }];
+      meta: h ? `${d.store} ${Math.round(u * 100)}% · ${d.groups.length} guests · ${bytes(h.avail, 0)} free` : `${d.store} missing` }, ...guestAges(d, ctx)];
   },
 
   alerts(d) {
     const out = [];
     for (const s of d.usage) {
       const u = s.total ? s.used / s.total : 0;
-      if (usageLevel(u) !== 'ok') out.push({ key: `pbs:usage:${s.store}`, status: usageLevel(u), title: `PBS ${s.store} ${Math.round(u * 100)}% full`, detail: `${bytes(s.avail, 0)} free`, since: d.at, object: 'pbs' });
-      else if (s.store === d.store && fullSoon(s, d.at)) out.push({ key: `pbs:full:${s.store}`, status: 'warn', title: `PBS ${s.store} full in ~${Math.max(0, Math.round((s['estimated-full-date'] - d.at) / DAY))} d (estimate)`, detail: `${Math.round(u * 100)}% used · ${bytes(s.avail, 0)} free`, since: d.at, object: 'pbs' });
+      if (usageLevel(u) !== 'ok') out.push({ key: `pbs:usage:${s.store}`, status: usageLevel(u), title: `PBS ${s.store} ${Math.round(u * 100)}% full`, detail: `${bytes(s.avail, 0)} free`, object: 'pbs' });
+      else if (s.store === d.store && fullSoon(s, d.at)) out.push({ key: `pbs:full:${s.store}`, status: 'warn', title: `PBS ${s.store} full in ~${Math.max(0, Math.round((s['estimated-full-date'] - d.at) / DAY))} d (estimate)`, detail: `${Math.round(u * 100)}% used · ${bytes(s.avail, 0)} free`, object: 'pbs' });
     }
     for (const j of jobsOf(d)) {
       if (jobOk(j.raw) || (j.kind === 'sync' && !j.schedule)) continue; // a manual sync job is the owner's call
@@ -65,7 +65,7 @@ export default {
     if (!h) return [];
     const u = h.used / h.total;
     const left = h['estimated-full-date'] > 0 ? Math.round((h['estimated-full-date'] - d.at) / DAY) : null;
-    return [{ label: 'pbs', value: `${Math.round(u * 100)}%`, sub: left != null ? `full ~${left}d` : `${bytes(h.avail, 0)} free`, open: 'pbs',
+    return [{ label: 'pbs', value: `${Math.round(u * 100)}%`, sub: left != null ? `full ~${left}d` : `${bytes(h.avail, 0)} free`, open: 'pbs', rank: 1,
       status: usageLevel(u) !== 'ok' ? usageLevel(u) : fullSoon(h, d.at) ? 'warn' : null }];
   },
 

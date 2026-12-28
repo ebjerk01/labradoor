@@ -26,7 +26,7 @@
 
   async function reset() {
     const yes = can('POST', `${UP(u.sam)}/password`) === 'yes';
-    if (ak && !confirm(`${u.sam} is used by Authentik user "${ak.username}". A reset makes AD's password newer than Authentik's: on the next LDAP sync Authentik marks their own password unusable and they must log in with this AD password${must ? ' — and with "must change" on, AD refuses it for Authentik logins until it is changed on a Windows machine' : ''}. Continue?`)) return;
+    if (ak && !await ctx.confirm(`Reset the AD password of ${u.sam}? It is used by Authentik user "${ak.username}". A reset makes AD's password newer than Authentik's: on the next LDAP sync Authentik marks their own password unusable and they must log in with this AD password${must ? ' — and with "must change" on, AD refuses it for Authentik logins until it is changed on a Windows machine' : ''}.`, { action: 'reset password' })) return;
     const body = { mustChange: must };
     if (yes && pw) body.password = pw;  // typed passwords only on the owner's direct call, never into an approval
     const r = await act(ctx, { path: `${UP(u.sam)}/password`, body, label: `reset AD password of ${u.sam}` });
@@ -46,7 +46,7 @@
   }
   async function remove() {
     if (del !== u.sam) return;
-    if (!confirm(`Delete AD user ${u.sam} for good? (AD recycle bin is not enabled.)${ak ? ` Authentik keeps its user "${ak.username}" but AD logins stop.` : ''}`)) return;
+    if (!await ctx.confirm(`Delete AD user ${u.sam} for good? The AD recycle bin is not enabled.${ak ? ` Authentik keeps its user "${ak.username}" but AD logins stop.` : ''}`, { action: 'delete' })) return;
     const r = await act(ctx, { method: 'DELETE', path: UP(u.sam), query: { confirm: u.sam }, label: `delete AD user ${u.sam}` });
     if (r) del = '';
   }

@@ -95,4 +95,4 @@ export function dropPre(w) {
   try { if (w.location.href === 'about:blank') w.close(); } catch { /* cross-origin: a live console, keep it */ }
 }
 
-export const protectQuestion = (c, obj) => `${obj.id} is protected in this lab (owner only). Open a ${kindOf(c)} (${c.protocol}) on it?`;
+export const protectQuestion = (c, obj) => `Open a ${kindOf(c)} (${c.protocol}) on ${obj.id}? It is protected in this lab (owner only).`;

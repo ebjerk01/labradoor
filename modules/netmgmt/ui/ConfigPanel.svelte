@@ -44,7 +44,7 @@
     busy = false;
   }
   async function markGood(commit) {
-    if (!confirm(`Mark ${shortSha(commit)} as ${dev.name}'s known-good config? Drift alerts compare the running config with it.`)) return;
+    if (!await ctx.confirm(`Mark ${shortSha(commit)} as ${dev.name}'s known-good config? Drift alerts compare the running config with it.`, { action: 'mark known-good' })) return;
     busy = true;
     try { await ctx.api.post(`${base}/known-good`, { commit }); ctx.notify(`${dev.name}: ${shortSha(commit)} is known-good`); hist.reload(); }
     catch (e) { ctx.notify(errText(e), 'bad'); }

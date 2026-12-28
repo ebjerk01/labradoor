@@ -69,17 +69,17 @@ export default {
 
   alerts(d) {
     const out = d.silent.map((x) => ({
-      key: `graylog:silent:${x.src}`, status: 'warn', title: `no logs from ${x.src} for 30m+`,
+      key: `graylog:silent:${x.src}`, tile: 'noisy', view: 'graylog-logs', status: 'warn', title: `no logs from ${x.src} for 30m+`,
       detail: `${short(x.n24h)} lines in 24h, now quiet: rsyslog/forwarding stopped?`, since: x.last || null, object: x.known ? x.id : null,
     }));
-    if (d.journal?.uncommitted > 100000) out.push({ key: 'graylog:journal', status: 'warn', title: `Graylog journal backlog ${short(d.journal.uncommitted)}`,
+    if (d.journal?.uncommitted > 100000) out.push({ key: 'graylog:journal', tile: 'rate', status: 'warn', title: `Graylog journal backlog ${short(d.journal.uncommitted)}`,
       detail: 'messages wait to be indexed (OpenSearch/datanode slow or down)', object: d.cfg.self });
-    if (d.indexer?.health && d.indexer.health !== 'green') out.push({ key: 'graylog:indexer', status: d.indexer.health === 'red' ? 'bad' : 'warn',
+    if (d.indexer?.health && d.indexer.health !== 'green') out.push({ key: 'graylog:indexer', tile: 'rate', status: d.indexer.health === 'red' ? 'bad' : 'warn',
       title: `Graylog index cluster ${d.indexer.health}`, object: d.cfg.self });
     const alerting = new Set(d.defs.filter((x) => x.alert).map((x) => x.id));
     const hour = Date.now() / 1000 - 3600;
     for (const e of d.events.filter((x) => alerting.has(x.event_definition_id) && ts(x.timestamp) > hour)) {
-      out.push({ key: `graylog:event:${e.event_definition_id}`, status: e.priority >= 3 ? 'bad' : 'warn', title: one(e.message, 120),
+      out.push({ key: `graylog:event:${e.event_definition_id}`, tile: 'errors', view: 'graylog-logs', status: e.priority >= 3 ? 'bad' : 'warn', title: one(e.message, 120),
         detail: 'Graylog event', since: ts(e.timestamp), object: null });
     }
     return out.filter((a, i) => out.findIndex((b) => b.key === a.key) === i);

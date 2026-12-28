@@ -48,7 +48,8 @@ export default {
 
   kpis(d, ctx) {
     const up = d.ports.filter((p) => p.running).length;
-    return [{ label: 'switch', value: `${up}/${d.ports.length}`, view: 'mikrotik', status: siteStatus(probs(d, ctx)),
+    // a slow port is an alert of its own; it doesn't colour the port count
+    return [{ label: 'switch', value: `${up}/${d.ports.length}`, view: 'mikrotik', status: siteStatus(probs(d, ctx).filter((p) => !p.port || p.status === 'bad')),
       sub: `ports up${d.health.poeW != null ? ` · poe ${d.health.poeW} W` : ''}${d.health.temp != null ? ` · ${d.health.temp}°C` : ''}` }];
   },
 

@@ -2,7 +2,7 @@
   "manifest": 2,
   "id": "authentik",
   "name": "Authentik",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "kind": "community",
   "category": "identity",
   "icon": "shield",

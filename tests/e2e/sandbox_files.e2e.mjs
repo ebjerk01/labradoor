@@ -41,9 +41,21 @@ const page = await bctx.newPage();
 const errors = [];
 const dialogs = [];
 const downloads = [];
-let onDialog = (d) => d.dismiss();
+let answer = false;   // what the shell's question (shell/Confirm.svelte) gets
 page.on('pageerror', (e) => errors.push(e.message));
-page.on('dialog', (d) => { dialogs.push(d.message()); onDialog(d); });
+page.on('dialog', (d) => { errors.push(`a browser dialog: ${d.message()}`); d.dismiss(); });
+await page.exposeFunction('__asked', (text) => { dialogs.push(text); return answer; });
+await page.addInitScript(() => {
+  if (location.pathname === '/sandbox.html') return;
+  let seen = null;
+  setInterval(async () => {
+    const d = document.querySelector('.dlg');
+    if (!d || d === seen) return;
+    seen = d;
+    const yes = await globalThis.__asked(d.innerText);
+    d.querySelector(yes ? '.yes' : '[data-first]').click();
+  }, 100);
+});
 page.on('download', (d) => downloads.push(d));
 const sleep = (ms) => page.waitForTimeout(ms);
 async function until(fn, ms, what) {
@@ -89,14 +101,14 @@ if (!IN_PAGE) {
   // no fresh click (a timer, after the last activation lapsed): the shell asks, naming the module, file and size
   await sleep(5500);
   const before = downloads.length;
-  onDialog = (d) => d.dismiss();
+  answer = false;
   await dns.evaluate(() => setTimeout(() => document.querySelector('button.export').click(), 5500));
   await until(() => dialogs.length === 1, 15000, 'the save question');
-  assert.match(dialogs[0], /wants to save a file: "[^"]+\.csv" \(\d+ KB\)\. Save it\?/);
+  assert.match(dialogs[0], /Save the file "[^"]+\.csv" \(\d+ KB\)\?/);
   await sleep(1500);
   assert.equal(downloads.length, before, 'a "no" saves nothing');
   ok('without a click the shell asks first; "no" saves nothing');
-  onDialog = (d) => d.accept();
+  answer = true;
   await dns.evaluate(() => setTimeout(() => document.querySelector('button.export').click(), 5500));
   await until(() => downloads.length === before + 1, 15000, 'the download after "yes"');
   assert.equal(dialogs.length, 2);
@@ -126,7 +138,6 @@ if (!IN_PAGE) {
 
   // a name made safe, a type made inert (after the limit's window)
   await sleep(10500);
-  onDialog = (d) => d.accept();
   const r = await raw(dns, 'save', { __blob: { text: '<script>alert(1)</script>', type: 'text/html' }, name: '../../.hidden‮txt.html.csv' });
   assert.equal(r.ok, true, JSON.stringify(r));
   assert.equal(r.v.name, 'hidden_txt.html.csv');

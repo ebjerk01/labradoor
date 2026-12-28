@@ -2,7 +2,7 @@
   "manifest": 2,
   "id": "pbs",
   "name": "Proxmox Backup Server",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "kind": "community",
   "category": "infrastructure",
   "icon": "archive",
@@ -10,6 +10,10 @@
   "requires": [
     {
       "id": "proxmox",
+      "optional": true
+    },
+    {
+      "id": "drift",
       "optional": true
     }
   ],

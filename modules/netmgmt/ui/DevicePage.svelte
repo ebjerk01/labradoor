@@ -53,7 +53,7 @@
   }
 
   async function remove() {
-    if (!confirm(`Remove ${dev.name} (${dev.address}) from the device list? Its stored credentials are deleted; the switch itself is not touched.`)) return;
+    if (!await ctx.confirm(`Remove ${dev.name} (${dev.address}) from the device list? Its stored credentials are deleted; the switch itself is not touched.`, { action: 'remove' })) return;
     try { await ctx.collection('devices').remove(dev.id); ctx.notify(`${dev.name} removed`); ctx.refresh(); onclose?.(); }
     catch (e) { ctx.notify(errText(e), 'bad'); }
   }

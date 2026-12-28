@@ -23,7 +23,7 @@
   async function revoke(k) {
     const used = USED[String(k.AppName).toLowerCase()];
     const txt = `Revoke the Jellyfin API key “${k.AppName}”?${used ? `\n\nIt is used by ${used}: that stops working until it gets a new key.` : ''}`;
-    if (used && String(k.AppName).toLowerCase() === 'lab' && !confirm('This is LAB\'S OWN key. Lab loses Jellyfin until a new key is set in its connection settings. Continue?')) return;
+    if (used && String(k.AppName).toLowerCase() === 'lab' && !await ctx.confirm('Revoke this module\'s own key? Labradoor loses Jellyfin until a new key is set in its connection settings.', { action: 'revoke' })) return;
     if (await write(ctx, [], { method: 'DELETE', path: `/Auth/Keys/${k.AccessToken}`, label: `jellyfin: revoke API key ${k.AppName}`, confirm: txt })) keys.reload();
   }
   const copy = async (t) => { try { await navigator.clipboard.writeText(t); ctx.notify('copied'); } catch { ctx.notify('copy failed', 'bad'); } };

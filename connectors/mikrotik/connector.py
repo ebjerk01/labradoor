@@ -180,6 +180,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 class PooledHTTPServer(ThreadingHTTPServer):
+    request_queue_size = 128   # Python's default is 5: a burst of requests waited seconds for TCP retries
     daemon_threads = True
     pool = ThreadPoolExecutor(max_workers=8)
 

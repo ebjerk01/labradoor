@@ -65,7 +65,7 @@ export default {
     const hour = Date.now() / 1000 - 3600;
     const fails = d.events.filter((e) => e.action === 'login_failed' && Date.parse(e.created) / 1000 > hour);
     return fails.length >= 5 ? [{ key: 'authentik:login_failed', status: 'warn', title: `${fails.length} failed Authentik logins in the last hour`,
-      detail: [...new Set(fails.map((e) => e.context?.username || e.user?.username))].join(', '), since: Date.parse(fails.at(-1).created) / 1000, object: null }] : [];
+      detail: [...new Set(fails.map((e) => e.context?.username || e.user?.username))].join(', '), since: Date.parse(fails.at(-1).created) / 1000, view: 'identity', tile: 'logins' }] : [];
   },
 
   kpis(d) {

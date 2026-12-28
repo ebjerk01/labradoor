@@ -2,7 +2,7 @@
   "manifest": 2,
   "id": "hp1810g",
   "name": "HP 1810G switch",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "kind": "community",
   "category": "network",
   "icon": "switch",

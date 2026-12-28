@@ -94,7 +94,7 @@
       <span class="acts">
         {#if repoVerdict !== 'no'}
           <button class="btn x" onclick={() => saveRepos(repos.data.map((x, j) => (j === i ? { ...x, Enabled: !x.Enabled } : x)))}>{#if repoVerdict === 'ask'}<Icon name="lock" size={10} />{/if}{r.Enabled ? 'disable' : 'enable'}</button>
-          <button class="btn x danger" aria-label="remove {r.Name}" onclick={() => confirm(`Remove the repository ${r.Name}?`) && saveRepos(repos.data.filter((_, j) => j !== i))}><Icon name={repoVerdict === 'ask' ? 'lock' : 'close'} size={11} /></button>
+          <button class="btn x danger" aria-label="remove {r.Name}" onclick={async () => await ctx.confirm(`Remove the repository ${r.Name}?`, { action: 'remove' }) && saveRepos(repos.data.filter((_, j) => j !== i))}><Icon name={repoVerdict === 'ask' ? 'lock' : 'close'} size={11} /></button>
         {/if}
       </span>
     </div>

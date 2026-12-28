@@ -85,6 +85,8 @@ and writes it to `/etc/lab/setup-link`.
 
 Owners manage local accounts in **People**:
 
+- **access requests** (when a guest asked for something on their **My apps** page): give the account a group that a module
+  lets in, then mark the request done, or decline it; the guest sees your answer. Asking never grants anything.
 - **+ local account**: enter a username, display name, first password, role, and guest groups (comma separated).
 - **edit** an account to:
   - change its role or groups;

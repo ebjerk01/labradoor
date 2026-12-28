@@ -103,7 +103,7 @@
           <Act {ctx} method="PUT" path="{p}/config" body={() => changes} label="change {g.name} config" text="save" disabled={!changes}
             done={() => cfg.reload()} />
         </div>
-        {#if changes && run && (changes.cores || changes.memory)}<span class="mono faint small">running: may apply on next boot (hotplug)</span>{/if}
+        {#if changes && run && (changes.cores || changes.memory)}<span class="mono dim small">running: may apply on next boot (hotplug)</span>{/if}
       {/if}
     {/if}
 
@@ -115,7 +115,7 @@
         {#each snapList as s (s.name)}
           <div class="r">
             <span class="mono nm">{s.name}<span class="dim"> · {s.snaptime ? ago(s.snaptime) : '?'}{s.vmstate ? ' · ram' : ''}</span>
-              {#if s.description}<span class="faint d">{s.description.trim()}</span>{/if}</span>
+              {#if s.description}<span class="dim d">{s.description.trim()}</span>{/if}</span>
             <span class="b">
               <Act {ctx} path="{p}/snapshot/{encodeURIComponent(s.name)}/rollback" label="roll back {g.name} to {s.name}" text="rollback" confirm done={() => snaps.reload()} />
               <Act {ctx} method="DELETE" path="{p}/snapshot/{encodeURIComponent(s.name)}" label="delete snapshot {s.name} of {g.name}" text="delete" confirm done={() => snaps.reload()} />
@@ -156,7 +156,7 @@
       <Act {ctx} method="PUT" path="{p}/resize" label="grow {g.name} {disk} by {grow}G" text="grow" confirm
         body={() => ({ disk, size: `+${grow}G` })} disabled={!disk || !(grow > 0)} done={() => cfg.reload()} />
     </div>
-    <span class="mono faint small">grow only — shrinking is not possible</span>
+    <span class="mono dim small">grow only — shrinking is not possible</span>
   {/if}
 </Section>
 

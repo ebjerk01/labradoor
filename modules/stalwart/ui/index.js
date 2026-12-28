@@ -27,7 +27,7 @@ export default {
   kpis(d, ctx) {
     const c = d.counts;
     return [{ label: 'mail queue', value: String(c.queue), sub: `${c.failing} failing · ${c.blocked} blocked IPs`,
-      status: c.failing ? 'warn' : null, open: objId(ctx?.settings) }];
+      status: c.failing ? 'warn' : null, rank: 2, open: objId(ctx?.settings) }];
   },
 
   status(d, ref) {
